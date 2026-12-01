@@ -19,7 +19,10 @@ export class PersonasService {
     return { nombre: usuario?.nombre ?? '', telefono: '', direccion: '' };
   }
 
-  /** Actualiza el perfil. findIndex() busca la ficha; si no existe, la crea. */
+  /** Actualiza el perfil. findIndex() busca la ficha; si no existe, la crea.
+   * @param correo Correo que identifica al cliente.
+   * @param datos Nombre, teléfono y dirección nuevos.
+   * @returns Nada; guarda los cambios en localStorage. */
   guardarPerfil(correo: string, datos: { nombre: string; telefono: string; direccion: string }): void {
     const lista = this.clientes();
     const posicion = lista.findIndex(c => c.correo === correo);

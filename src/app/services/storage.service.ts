@@ -27,7 +27,7 @@ export class StorageService {
 
   /** Borra todos los cambios de demostración (no usa localStorage.clear(), que borraría datos ajenos). */
   restablecer(): void {
-    ['productos', 'carrito', 'pedidos', 'clientes', 'usuarios', 'ultimoPedido']
+    ['productos', 'carrito', 'pedidos', 'clientes', 'usuarios', 'ultimoPedido', 'cuentas']
       .forEach(clave => localStorage.removeItem(this.prefijo + clave));
   }
 }

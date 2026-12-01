@@ -53,7 +53,10 @@
                   <strong>{{juego.stock}}</strong>
                   <button class="btn-mini" type="button" (click)="stock(juego, 1)">+</button>
                 </td>
-                <td><button class="btn-mini peligro" type="button" (click)="eliminarJuego(juego.id)">Eliminar</button></td>
+                <td>
+                  <button class="btn-mini" type="button" (click)="editar(juego)">Editar</button>
+                  <button class="btn-mini peligro" type="button" (click)="eliminarJuego(juego.id)">Eliminar</button>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -61,7 +64,7 @@
       </div>
 
       <form [formGroup]="formulario" (ngSubmit)="guardarJuego()" class="register-panel mt-4" novalidate>
-        <h2 class="section-label">AGREGAR JUEGO</h2>
+        <h2 class="section-label">{{ editandoId !== null ? 'EDITAR JUEGO' : 'AGREGAR JUEGO' }}</h2>
         <label class="form-label" for="nNombre">Nombre *</label>
         <input id="nNombre" class="form-control mb-1" formControlName="nombre">
         <small class="field-error" *ngIf="mensajeDe('nombre', 'El nombre') as m">{{m}}</small>
@@ -78,7 +81,7 @@
         <label class="form-label" for="nOferta">Precio de oferta (vacío = sin oferta)</label>
         <input id="nOferta" class="form-control mb-1" type="number" formControlName="precioOferta">
         <small class="field-error" *ngIf="formulario.hasError('ofertaInvalida') && formulario.controls.precioOferta.touched">
-          El precio de oferta debe ser menor que el precio normal.
+          El precio de oferta debe ser mayor que cero y menor que el precio normal.
         </small>
 
         <label class="form-label" for="nStock">Stock *</label>
@@ -90,7 +93,7 @@
         <small class="field-error" *ngIf="mensajeDe('descripcion', 'La descripción') as m">{{m}}</small>
 
         <div class="form-buttons">
-          <button class="cta border-0" type="submit">Guardar juego</button>
+          <button class="cta border-0" type="submit">{{ editandoId !== null ? 'Guardar cambios' : 'Guardar juego' }}</button>
           <button class="cta cta-secondary" type="button" (click)="limpiarJuego()">Limpiar</button>
         </div>
       </form>

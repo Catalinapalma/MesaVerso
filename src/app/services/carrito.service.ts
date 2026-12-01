@@ -59,10 +59,21 @@ export class CarritoService {
 
   vaciar(): void { this.storage.guardar('carrito', [] as ItemCarrito[]); }
 
-  /** Simula el pago: crea el pedido, descuenta stock y vacía el carrito. */
+  /** Revisa si alguna línea pide más unidades de las que quedan en stock.
+   * @returns Nombre del primer juego sin stock suficiente, o null si todo está disponible. */
+  productoSinStock(): string | null {
+    const malo = this.lineas().find(l => l.cantidad > l.juego.stock);
+    return malo ? malo.juego.nombre : null;
+  }
+
+  /** Simula el pago: crea el pedido, descuenta stock y vacía el carrito.
+   * @param correo Correo del cliente que compra.
+   * @param despacho Dirección de despacho escrita por el cliente.
+   * @param pago Medio de pago simulado.
+   * @returns true si se creó el pedido; false si el carrito estaba vacío. */
   confirmar(correo: string, despacho: string, pago: string): boolean {
     const lineas = this.lineas();
-    if (!lineas.length) return false;
+    if (!lineas.length || this.productoSinStock()) return false;
     this.pedidos.agregar({
       correo,
       cliente: correo,

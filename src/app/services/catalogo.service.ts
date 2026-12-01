@@ -22,15 +22,22 @@ export class CatalogoService {
 
   categoriaPorSlug(slug: string): Categoria | undefined { return this.categorias.find(c => c.slug === slug); }
 
-  /** Precio que realmente paga el cliente: la oferta si existe, o el precio normal. */
+  /** Precio que realmente paga el cliente: la oferta si existe, o el precio normal.
+   * @param juego Juego a revisar.
+   * @returns Precio final en pesos. */
   precioFinal(juego: Juego): number { return juego.precioOferta ?? juego.precio; }
 
-  /** Porcentaje de descuento redondeado (ej.: 34.990 -> 27.992 = 20). 0 si no hay oferta. */
+  /** Porcentaje de descuento redondeado (ej.: 34.990 -> 27.992 = 20). 0 si no hay oferta.
+   * @param juego Juego a revisar.
+   * @returns Porcentaje entero entre 0 y 100. */
   descuentoPorcentaje(juego: Juego): number {
     return juego.precioOferta === null ? 0 : Math.round((1 - juego.precioOferta / juego.precio) * 100);
   }
 
-  /** Suma (o resta, con delta negativo) unidades al stock de un juego. */
+  /** Suma (o resta, con delta negativo) unidades al stock de un juego. No baja de cero.
+   * @param id Identificador del juego.
+   * @param delta Unidades a sumar (negativo para restar).
+   * @returns Nada; guarda el cambio en localStorage. */
   ajustarStock(id: number, delta: number): void {
     const datos = this.todos().map(j => j.id === id ? { ...j, stock: Math.max(0, j.stock + delta) } : j);
     this.storage.guardar('productos', datos);

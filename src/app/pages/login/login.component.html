@@ -25,8 +25,16 @@
             placeholder="nombre@correo.cl" autocomplete="username" formControlName="correo">
           <small class="field-error" *ngIf="mensajeDe('correo', 'El correo') as m">{{m}}</small>
           <label class="form-label" for="clave">Contraseña *</label>
-          <input id="clave" name="clave" class="form-control mb-3" type="password"
-            placeholder="Tu contraseña" autocomplete="current-password" formControlName="clave">
+          <div class="campo-clave mb-3">
+            <input id="clave" name="clave" class="form-control" [type]="ver['clave'] ? 'text' : 'password'"
+              placeholder="Tu contraseña" autocomplete="current-password" formControlName="clave">
+            <button type="button" class="btn-ojo" (click)="alternarVer('clave')" [attr.aria-label]="ver['clave'] ? 'Ocultar clave' : 'Mostrar clave'" [attr.aria-pressed]="ver['clave']">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>
+                <line *ngIf="ver['clave']" x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
           <small class="field-error" *ngIf="mensajeDe('clave', 'La contraseña') as m">{{m}}</small>
           <div class="form-buttons">
             <button class="cta border-0" type="submit">Iniciar sesión</button>

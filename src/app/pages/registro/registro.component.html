@@ -43,21 +43,38 @@
 
             <div class="col-12 col-md-6">
               <label class="form-label" for="clave">Contraseña *</label>
-              <input id="clave" class="form-control" type="password" autocomplete="new-password" formControlName="clave">
+<div class="campo-clave">
+                <input id="clave" class="form-control" [type]="ver['clave'] ? 'text' : 'password'" autocomplete="new-password" formControlName="clave">
+                <button type="button" class="btn-ojo" (click)="alternarVer('clave')" [attr.aria-label]="ver['clave'] ? 'Ocultar clave' : 'Mostrar clave'" [attr.aria-pressed]="ver['clave']">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>
+                  <line *ngIf="ver['clave']" x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+                </button>
+              </div>
               <small class="field-error" *ngIf="mensajeDe('clave', 'La contraseña') as m">{{m}}</small>
               <small class="field-hint">Entre 6 y 18 caracteres, con al menos una mayúscula y un número.</small>
             </div>
 
             <div class="col-12 col-md-6">
               <label class="form-label" for="repeticion">Repite la contraseña *</label>
-              <input id="repeticion" class="form-control" type="password" autocomplete="new-password" formControlName="repeticion">
+<div class="campo-clave">
+                <input id="repeticion" class="form-control" [type]="ver['repeticion'] ? 'text' : 'password'" autocomplete="new-password" formControlName="repeticion">
+                <button type="button" class="btn-ojo" (click)="alternarVer('repeticion')" [attr.aria-label]="ver['repeticion'] ? 'Ocultar clave' : 'Mostrar clave'" [attr.aria-pressed]="ver['repeticion']">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>
+                  <line *ngIf="ver['repeticion']" x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+                </button>
+              </div>
               <small class="field-error" *ngIf="mensajeDe('repeticion', 'Repetir la contraseña') as m">{{m}}</small>
               <small class="field-error" *ngIf="clavesDistintas">Las contraseñas no coinciden.</small>
             </div>
 
             <div class="col-12 col-md-6">
-              <label class="form-label" for="telefono">Teléfono</label>
+              <label class="form-label" for="telefono">Teléfono *</label>
               <input id="telefono" class="form-control" type="tel" autocomplete="tel" formControlName="telefono">
+              <small class="field-error" *ngIf="mensajeDe('telefono', 'El teléfono') as m">{{m}}</small>
             </div>
 
             <div class="col-12">

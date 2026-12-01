@@ -1,5 +1,5 @@
-import { Injectable } from '@angular/core';
-import { CUENTAS_DEMO } from '../data/datos-iniciales';
+import { Injectable, inject } from '@angular/core';
+import { CuentasService } from './cuentas.service';
 import { SesionDemo } from '../models/usuario';
 
 /** S4 · Sesión de PRUEBA guardada en sessionStorage (igual que S3).
@@ -7,6 +7,7 @@ import { SesionDemo } from '../models/usuario';
 @Injectable({ providedIn: 'root' })
 export class SesionService {
   private readonly prefijo = 'mv_s4_';
+  private readonly cuentas = inject(CuentasService);
 
   get rol(): string { return sessionStorage.getItem(this.prefijo + 'rol') || ''; }
   get correo(): string { return sessionStorage.getItem(this.prefijo + 'correo') || ''; }
@@ -15,11 +16,14 @@ export class SesionService {
   get esCliente(): boolean { return this.rol === 'cliente'; }
   get esAdmin(): boolean { return this.rol === 'administrador'; }
 
-  /** Busca la cuenta de demostración; si coincide, inicia la sesión. */
-  entrar(correo: string, clave: string): boolean {
-    const cuenta = CUENTAS_DEMO.find(c => c.correo === correo.trim().toLowerCase() && c.clave === clave);
-    if (!cuenta) return false;
-    this.iniciar({ rol: cuenta.rol, correo: cuenta.correo, nombre: cuenta.nombre });
+  /** Verifica la cuenta (demo o registrada); si coincide, inicia la sesión.
+   * @param correo Correo escrito en el login.
+   * @param clave Clave escrita en el login.
+   * @returns Promesa con true si la sesión quedó iniciada; false en otro caso. */
+  async entrar(correo: string, clave: string): Promise<boolean> {
+    const sesionNueva = await this.cuentas.verificar(correo, clave);
+    if (!sesionNueva) return false;
+    this.iniciar(sesionNueva);
     return true;
   }
 

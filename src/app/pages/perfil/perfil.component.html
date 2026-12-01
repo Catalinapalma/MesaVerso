@@ -15,7 +15,7 @@
   </div>
 
   <section class="section row g-4" aria-labelledby="titulo-perfil">
-    <div class="col-12 col-lg-8" *ngIf="sesion.activa; else sinSesion">
+    <div class="col-12 col-lg-8 stack-panels" *ngIf="sesion.activa; else sinSesion">
       <div class="register-panel">
         <h2 id="titulo-perfil" class="section-label">DATOS PERSONALES</h2>
         <p class="register-intro">Cuenta: <strong>{{sesion.correo}}</strong> · Rol: {{sesion.rol}}.</p>
@@ -37,6 +37,62 @@
         </form>
         <p class="form-status exito" *ngIf="mensaje" role="status">{{mensaje}}</p>
       </div>
+
+      <div class="register-panel mt-4" *ngIf="puedeCambiarClave; else claveDemo">
+        <h2 class="section-label">CAMBIAR CLAVE</h2>
+        <p class="register-intro">Escribe tu clave actual y luego la nueva, dos veces.</p>
+        <form [formGroup]="claves" (ngSubmit)="cambiarClave()" novalidate>
+          <label class="form-label" for="claveActual">Clave actual *</label>
+<div class="campo-clave">
+            <input id="claveActual" class="form-control mb-1" [type]="ver['claveActual'] ? 'text' : 'password'" autocomplete="current-password" formControlName="claveActual">
+            <button type="button" class="btn-ojo" (click)="alternarVer('claveActual')" [attr.aria-label]="ver['claveActual'] ? 'Ocultar clave' : 'Mostrar clave'" [attr.aria-pressed]="ver['claveActual']">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>
+              <line *ngIf="ver['claveActual']" x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+            </button>
+          </div>
+          <small class="field-error" *ngIf="mensajeDeClave('claveActual', 'La clave actual') as m">{{m}}</small>
+
+          <label class="form-label mt-3" for="claveNueva">Clave nueva *</label>
+<div class="campo-clave">
+            <input id="claveNueva" class="form-control mb-1" [type]="ver['clave'] ? 'text' : 'password'" autocomplete="new-password" formControlName="clave">
+            <button type="button" class="btn-ojo" (click)="alternarVer('clave')" [attr.aria-label]="ver['clave'] ? 'Ocultar clave' : 'Mostrar clave'" [attr.aria-pressed]="ver['clave']">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>
+              <line *ngIf="ver['clave']" x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+            </button>
+          </div>
+          <small class="field-hint">De 6 a 18 caracteres, con una mayúscula y un número.</small>
+          <small class="field-error" *ngIf="mensajeDeClave('clave', 'La clave nueva') as m">{{m}}</small>
+
+          <label class="form-label mt-3" for="claveRepite">Repite la clave nueva *</label>
+<div class="campo-clave">
+            <input id="claveRepite" class="form-control mb-1" [type]="ver['repeticion'] ? 'text' : 'password'" autocomplete="new-password" formControlName="repeticion">
+            <button type="button" class="btn-ojo" (click)="alternarVer('repeticion')" [attr.aria-label]="ver['repeticion'] ? 'Ocultar clave' : 'Mostrar clave'" [attr.aria-pressed]="ver['repeticion']">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>
+              <line *ngIf="ver['repeticion']" x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+            </button>
+          </div>
+          <small class="field-error" *ngIf="clavesDistintas">Las claves nuevas no coinciden.</small>
+
+          <div class="form-buttons">
+            <button class="cta border-0" type="submit">Guardar clave</button>
+            <button class="cta cta-secondary" type="button" (click)="limpiarClave()">Limpiar</button>
+          </div>
+        </form>
+        <p class="form-status" [class.exito]="claveOk" [class.error]="!claveOk && mensajeClave" *ngIf="mensajeClave" role="status">{{mensajeClave}}</p>
+      </div>
+
+      <ng-template #claveDemo>
+        <div class="register-panel mt-4">
+          <h2 class="section-label">CAMBIAR CLAVE</h2>
+          <p class="register-intro">Las cuentas de demostración tienen clave fija. Para probar el cambio, crea una cuenta desde el registro.</p>
+        </div>
+      </ng-template>
     </div>
 
     <aside class="col-12 col-lg-4" *ngIf="sesion.activa" aria-label="Resumen de la cuenta">

@@ -1,0 +1,855 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>mesaverso-s6 documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">mesaverso-s6 documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content miscellaneous-variables">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Miscellaneous</li>
+  <li class="breadcrumb-item">Variables</li>
+</ol>
+
+<section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#appConfig" title="src/app/app.config.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>appConfig</b>&nbsp;&nbsp;&nbsp;(src/.../app.config.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#CATEGORIAS" title="src/app/data/datos-iniciales.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>CATEGORIAS</b>&nbsp;&nbsp;&nbsp;(src/.../datos-iniciales.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#clavesCoinciden" title="src/app/validadores.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>clavesCoinciden</b>&nbsp;&nbsp;&nbsp;(src/.../validadores.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#CLIENTES_INICIALES" title="src/app/data/datos-iniciales.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>CLIENTES_INICIALES</b>&nbsp;&nbsp;&nbsp;(src/.../datos-iniciales.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#CUENTAS_DEMO" title="src/app/data/datos-iniciales.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>CUENTAS_DEMO</b>&nbsp;&nbsp;&nbsp;(src/.../datos-iniciales.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#edadMinima13" title="src/app/validadores.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>edadMinima13</b>&nbsp;&nbsp;&nbsp;(src/.../validadores.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#Handlebars" title="documentation/template-playground/hbs-render.service.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>Handlebars</b>&nbsp;&nbsp;&nbsp;(documentation/.../hbs-render.service.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#JSZip" title="documentation/template-playground/zip-export.service.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>JSZip</b>&nbsp;&nbsp;&nbsp;(documentation/.../zip-export.service.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#JUEGOS_INICIALES" title="src/app/data/datos-iniciales.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>JUEGOS_INICIALES</b>&nbsp;&nbsp;&nbsp;(src/.../datos-iniciales.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#monaco" title="documentation/template-playground/template-editor.service.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>monaco</b>&nbsp;&nbsp;&nbsp;(documentation/.../template-editor.service.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#noSoloEspacios" title="src/app/validadores.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>noSoloEspacios</b>&nbsp;&nbsp;&nbsp;(src/.../validadores.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#ofertaMenorQueNormal" title="src/app/validadores.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>ofertaMenorQueNormal</b>&nbsp;&nbsp;&nbsp;(src/.../validadores.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#PEDIDOS_INICIALES" title="src/app/data/datos-iniciales.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>PEDIDOS_INICIALES</b>&nbsp;&nbsp;&nbsp;(src/.../datos-iniciales.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#routes" title="src/app/app.routes.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>routes</b>&nbsp;&nbsp;&nbsp;(src/.../app.routes.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#USUARIOS_INICIALES" title="src/app/data/datos-iniciales.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>USUARIOS_INICIALES</b>&nbsp;&nbsp;&nbsp;(src/.../datos-iniciales.ts)</span></a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <h3>src/app/app.config.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="appConfig"></a>
+                    <span class="name">
+                        <span ><b>appConfig</b></span>
+                        <a href="#appConfig"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/core/ApplicationConfig" target="_blank" >ApplicationConfig</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  providers: [
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(routes)
+  ]
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>S4 · Configuración global: activa el enrutador con las rutas de app.routes.ts.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/data/datos-iniciales.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="CATEGORIAS"></a>
+                    <span class="name">
+                        <span ><b>CATEGORIAS</b></span>
+                        <a href="#CATEGORIAS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Categoria.html" target="_self" >Categoria[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  { slug: &#x27;estrategia&#x27;,   nombre: &#x27;Estrategia&#x27;,   descripcion: &#x27;Planifica cada jugada y piensa dos pasos antes que tus rivales.&#x27;, imagen: &#x27;img/catan.png&#x27; },
+  { slug: &#x27;familiares&#x27;,   nombre: &#x27;Familiares&#x27;,   descripcion: &#x27;Juegos para compartir en casa con todas las edades.&#x27;,            imagen: &#x27;img/dixit.png&#x27; },
+  { slug: &#x27;cartas&#x27;,       nombre: &#x27;Cartas&#x27;,       descripcion: &#x27;Partidas rápidas, fáciles de llevar y de aprender.&#x27;,              imagen: &#x27;img/uno.png&#x27; },
+  { slug: &#x27;cooperativos&#x27;, nombre: &#x27;Cooperativos&#x27;, descripcion: &#x27;Ganan o pierden juntos: la mesa es el equipo.&#x27;,                  imagen: &#x27;img/pandemic.png&#x27; }
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Las cuatro categorías. &quot;nombre&quot; debe coincidir con el campo &quot;categoria&quot; de cada juego.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="CLIENTES_INICIALES"></a>
+                    <span class="name">
+                        <span ><b>CLIENTES_INICIALES</b></span>
+                        <a href="#CLIENTES_INICIALES"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Cliente.html" target="_self" >Cliente[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  { id: 1, nombre: &#x27;Cliente de prueba&#x27;, correo: &#x27;cliente@mesaverso.cl&#x27;, telefono: &#x27;+56912345678&#x27;, direccion: &#x27;Av. Siempre Viva 123, Santiago&#x27; },
+  { id: 2, nombre: &#x27;Andrea Rojas&#x27;,      correo: &#x27;andrea@ejemplo.cl&#x27;,    telefono: &#x27;+56987654321&#x27;, direccion: &#x27;Los Aromos 45, Valparaíso&#x27; }
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Clientes de ejemplo (datos de contacto y despacho).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="CUENTAS_DEMO"></a>
+                    <span class="name">
+                        <span ><b>CUENTAS_DEMO</b></span>
+                        <a href="#CUENTAS_DEMO"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/CuentaDemo.html" target="_self" >CuentaDemo[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  { correo: &#x27;cliente@mesaverso.cl&#x27;, clave: &#x27;Cliente123!&#x27;, rol: &#x27;cliente&#x27;,       nombre: &#x27;Cliente de prueba&#x27; },
+  { correo: &#x27;admin@mesaverso.cl&#x27;,   clave: &#x27;Admin123!&#x27;,   rol: &#x27;administrador&#x27;, nombre: &#x27;Administradora MesaVerso&#x27; }
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Las DOS cuentas públicas de demostración (una por rol). Ficticias: no usar claves reales.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="JUEGOS_INICIALES"></a>
+                    <span class="name">
+                        <span ><b>JUEGOS_INICIALES</b></span>
+                        <a href="#JUEGOS_INICIALES"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Juego.html" target="_self" >Juego[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  { id: 1,  nombre: &#x27;Catan&#x27;,           categoria: &#x27;Estrategia&#x27;,   precio: 34990, precioOferta: 27992, stock: 8,  imagen: &#x27;img/catan.png&#x27;,       descripcion: &#x27;Comercia, construye y desarrolla asentamientos.&#x27; },
+  { id: 2,  nombre: &#x27;Ticket to Ride&#x27;,  categoria: &#x27;Estrategia&#x27;,   precio: 39990, precioOferta: 35991, stock: 5,  imagen: &#x27;img/ticket.png&#x27;,      descripcion: &#x27;Conecta ciudades y completa rutas ferroviarias.&#x27; },
+  { id: 3,  nombre: &#x27;Ajedrez Clásico&#x27;, categoria: &#x27;Estrategia&#x27;,   precio: 15990, precioOferta: null,  stock: 12, imagen: &#x27;img/ajedrez.png&#x27;,     descripcion: &#x27;Anticipa cada movimiento para lograr el jaque mate.&#x27; },
+  { id: 4,  nombre: &#x27;Dixit&#x27;,           categoria: &#x27;Familiares&#x27;,   precio: 29990, precioOferta: 25492, stock: 6,  imagen: &#x27;img/dixit.png&#x27;,       descripcion: &#x27;Imaginación y pistas para toda la familia.&#x27; },
+  { id: 5,  nombre: &#x27;Carcassonne&#x27;,     categoria: &#x27;Familiares&#x27;,   precio: 24990, precioOferta: null,  stock: 7,  imagen: &#x27;img/carcassonne.png&#x27;, descripcion: &#x27;Crea paisajes y suma puntos con tus fichas.&#x27; },
+  { id: 6,  nombre: &#x27;Aventureros&#x27;,     categoria: &#x27;Familiares&#x27;,   precio: 19990, precioOferta: 18990, stock: 3,  imagen: &#x27;img/aventureros.png&#x27;, descripcion: &#x27;Explora caminos y cumple desafíos en grupo.&#x27; },
+  { id: 7,  nombre: &#x27;UNO&#x27;,             categoria: &#x27;Cartas&#x27;,       precio: 7990,  precioOferta: null,  stock: 20, imagen: &#x27;img/uno.png&#x27;,         descripcion: &#x27;Descarta tus cartas antes que los demás.&#x27; },
+  { id: 8,  nombre: &#x27;Dobble&#x27;,          categoria: &#x27;Cartas&#x27;,       precio: 14990, precioOferta: 13491, stock: 10, imagen: &#x27;img/dobble.png&#x27;,      descripcion: &#x27;Encuentra el símbolo repetido contra el reloj.&#x27; },
+  { id: 9,  nombre: &#x27;Virus!&#x27;,          categoria: &#x27;Cartas&#x27;,       precio: 11990, precioOferta: null,  stock: 9,  imagen: &#x27;img/virus.png&#x27;,       descripcion: &#x27;Reúne órganos sanos y evita contagios.&#x27; },
+  { id: 10, nombre: &#x27;Pandemic&#x27;,        categoria: &#x27;Cooperativos&#x27;, precio: 34990, precioOferta: 29742, stock: 4,  imagen: &#x27;img/pandemic.png&#x27;,    descripcion: &#x27;Colaboren para detener brotes por el mundo.&#x27; },
+  { id: 11, nombre: &#x27;Just One&#x27;,        categoria: &#x27;Cooperativos&#x27;, precio: 21990, precioOferta: null,  stock: 6,  imagen: &#x27;img/justone.png&#x27;,     descripcion: &#x27;Den pistas únicas para adivinar palabras.&#x27; },
+  { id: 12, nombre: &#x27;La misión azul&#x27;,  categoria: &#x27;Cooperativos&#x27;, precio: 18990, precioOferta: 17091, stock: 2,  imagen: &#x27;img/azul.png&#x27;,        descripcion: &#x27;Resuelvan juntos desafíos por turnos.&#x27; }
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>S4 · Datos ESTÁTICOS del catálogo: antes estaban en js/datos-s3.js.
+Los 12 juegos conservan nombres, precios, stock, imágenes y descripciones de S3.
+precioOferta es null cuando el juego no tiene descuento.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="PEDIDOS_INICIALES"></a>
+                    <span class="name">
+                        <span ><b>PEDIDOS_INICIALES</b></span>
+                        <a href="#PEDIDOS_INICIALES"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Pedido.html" target="_self" >Pedido[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  {
+    id: 1, correo: &#x27;cliente@mesaverso.cl&#x27;, cliente: &#x27;Cliente de prueba&#x27;,
+    items: [{ id: 3, nombre: &#x27;Ajedrez Clásico&#x27;, cantidad: 1, precio: 15990 }],
+    total: 15990, fecha: &#x27;2026-11-01&#x27;, estado: &#x27;Entregado (ejemplo)&#x27;,
+    despacho: &#x27;Av. Siempre Viva 123, Santiago&#x27;, pago: &#x27;Débito (simulado)&#x27;
+  },
+  {
+    id: 2, correo: &#x27;andrea@ejemplo.cl&#x27;, cliente: &#x27;Andrea Rojas&#x27;,
+    items: [{ id: 7, nombre: &#x27;UNO&#x27;, cantidad: 2, precio: 7990 }],
+    total: 15980, fecha: &#x27;2026-11-03&#x27;, estado: &#x27;Entregado (ejemplo)&#x27;,
+    despacho: &#x27;Los Aromos 45, Valparaíso&#x27;, pago: &#x27;Transferencia (simulada)&#x27;
+  }
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Pedidos de ejemplo para demostrar el filtro por correo en el historial.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="USUARIOS_INICIALES"></a>
+                    <span class="name">
+                        <span ><b>USUARIOS_INICIALES</b></span>
+                        <a href="#USUARIOS_INICIALES"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Usuario.html" target="_self" >Usuario[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  { id: 1, nombre: &#x27;Administradora MesaVerso&#x27;, usuario: &#x27;admin_mv&#x27;,   correo: &#x27;admin@mesaverso.cl&#x27;,   rol: &#x27;administrador&#x27; },
+  { id: 2, nombre: &#x27;Cliente de prueba&#x27;,        usuario: &#x27;cliente_mv&#x27;, correo: &#x27;cliente@mesaverso.cl&#x27;, rol: &#x27;cliente&#x27; },
+  { id: 3, nombre: &#x27;Andrea Rojas&#x27;,             usuario: &#x27;andrea_r&#x27;,   correo: &#x27;andrea@ejemplo.cl&#x27;,    rol: &#x27;cliente&#x27; }
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Usuarios del sistema: quién es y qué rol tiene cada uno.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/validadores.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clavesCoinciden"></a>
+                    <span class="name">
+                        <span ><b>clavesCoinciden</b></span>
+                        <a href="#clavesCoinciden"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/forms/ValidatorFn" target="_blank" >ValidatorFn</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(grupo: AbstractControl): ValidationErrors | null &#x3D;&gt; {
+  const clave &#x3D; grupo.get(&#x27;clave&#x27;)?.value as string | undefined;
+  const repeticion &#x3D; grupo.get(&#x27;repeticion&#x27;)?.value as string | undefined;
+  if (!clave || !repeticion) return null;
+  return clave &#x3D;&#x3D;&#x3D; repeticion ? null : { clavesDistintas: true };
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Grupo: la clave y su repetición deben ser iguales.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="edadMinima13"></a>
+                    <span class="name">
+                        <span ><b>edadMinima13</b></span>
+                        <a href="#edadMinima13"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/forms/ValidatorFn" target="_blank" >ValidatorFn</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(control: AbstractControl): ValidationErrors | null &#x3D;&gt; {
+  const valor &#x3D; String(control.value ?? &#x27;&#x27;).trim();
+  if (!valor) return null;
+
+  const partes &#x3D; /^(\d{4})-(\d{2})-(\d{2})$/.exec(valor);
+  if (!partes) return { fechaInvalida: true };
+
+  const anio &#x3D; Number(partes[1]);
+  const mes &#x3D; Number(partes[2]);
+  const dia &#x3D; Number(partes[3]);
+  const fecha &#x3D; new Date(anio, mes - 1, dia);
+  // new Date ajusta fechas imposibles (por ejemplo, 31 de febrero).
+  if (fecha.getFullYear() !&#x3D;&#x3D; anio || fecha.getMonth() !&#x3D;&#x3D; mes - 1 || fecha.getDate() !&#x3D;&#x3D; dia) {
+    return { fechaInvalida: true };
+  }
+
+  const hoy &#x3D; new Date();
+  const ahora &#x3D; new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+  if (fecha &gt; ahora) return { fechaFutura: true };
+
+  let edad &#x3D; ahora.getFullYear() - anio;
+  const aunNoCumple &#x3D; ahora.getMonth() &lt; mes - 1 ||
+    (ahora.getMonth() &#x3D;&#x3D;&#x3D; mes - 1 &amp;&amp; ahora.getDate() &lt; dia);
+  if (aunNoCumple) edad -&#x3D; 1;
+
+  return edad &gt;&#x3D; 13 ? null : { edadMinima: true };
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Fecha real (AAAA-MM-DD), no futura y con 13 años cumplidos.
+Se comparan año, mes y día para evitar problemas de zona horaria.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="noSoloEspacios"></a>
+                    <span class="name">
+                        <span ><b>noSoloEspacios</b></span>
+                        <a href="#noSoloEspacios"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/forms/ValidatorFn" target="_blank" >ValidatorFn</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(control: AbstractControl): ValidationErrors | null &#x3D;&gt; {
+  const valor &#x3D; String(control.value ?? &#x27;&#x27;);
+  return valor.length &gt; 0 &amp;&amp; valor.trim() &#x3D;&#x3D;&#x3D; &#x27;&#x27; ? { soloEspacios: true } : null;
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Rechaza textos formados solo por espacios (por ejemplo &quot;   &quot;).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ofertaMenorQueNormal"></a>
+                    <span class="name">
+                        <span ><b>ofertaMenorQueNormal</b></span>
+                        <a href="#ofertaMenorQueNormal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/forms/ValidatorFn" target="_blank" >ValidatorFn</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(grupo: AbstractControl): ValidationErrors | null &#x3D;&gt; {
+  const precio &#x3D; Number(grupo.get(&#x27;precio&#x27;)?.value);
+  const oferta &#x3D; grupo.get(&#x27;precioOferta&#x27;)?.value;
+  if (oferta &#x3D;&#x3D;&#x3D; &#x27;&#x27; || oferta &#x3D;&#x3D;&#x3D; null || oferta &#x3D;&#x3D;&#x3D; undefined) return null;
+  if (Number.isNaN(precio)) return null;
+  const valorOferta &#x3D; Number(oferta);
+  return valorOferta &gt; 0 &amp;&amp; valorOferta &lt; precio ? null : { ofertaInvalida: true };
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Grupo de producto: si hay precio de oferta, debe ser mayor que cero y menor que el precio normal.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>documentation/template-playground/hbs-render.service.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="Handlebars"></a>
+                    <span class="name">
+                        <span ><b>Handlebars</b></span>
+                        <a href="#Handlebars"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>documentation/template-playground/zip-export.service.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="JSZip"></a>
+                    <span class="name">
+                        <span ><b>JSZip</b></span>
+                        <a href="#JSZip"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>documentation/template-playground/template-editor.service.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="monaco"></a>
+                    <span class="name">
+                        <span ><b>monaco</b></span>
+                        <a href="#monaco"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/app.routes.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="routes"></a>
+                    <span class="name">
+                        <span ><b>routes</b></span>
+                        <a href="#routes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/router/Routes" target="_blank" >Routes</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  { path: &#x27;&#x27;, component: InicioComponent },
+  { path: &#x27;categoria/:slug&#x27;, component: CategoriaComponent },
+  { path: &#x27;categorias&#x27;, component: CategoriasComponent },
+  { path: &#x27;ofertas&#x27;, component: OfertasComponent },
+  { path: &#x27;juego/:id&#x27;, component: DetalleComponent },
+  { path: &#x27;login&#x27;, component: LoginComponent },
+  { path: &#x27;registro&#x27;, component: RegistroComponent },
+  { path: &#x27;recuperar&#x27;, component: RecuperarComponent },
+  { path: &#x27;perfil&#x27;, component: PerfilComponent },
+  { path: &#x27;carrito&#x27;, component: CarritoComponent },
+  { path: &#x27;confirmacion&#x27;, component: ConfirmacionComponent },
+  { path: &#x27;historial&#x27;, component: HistorialComponent },
+  { path: &#x27;admin&#x27;, component: AdminComponent },
+  { path: &#x27;**&#x27;, component: NoEncontradoComponent }
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>S4 · Un solo archivo de rutas. Las cuatro categorías usan la MISMA ruta con parámetro :slug,
+y todos los juegos usan la MISMA ruta juego/:id. Así no existe un HTML por producto.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'miscellaneous-variables';
+            var COMPODOC_CURRENT_PAGE_URL = 'variables.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

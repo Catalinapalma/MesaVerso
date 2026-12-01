@@ -29,17 +29,34 @@ export class CarritoComponent implements OnInit {
     pago: ['Débito (simulado)', [Validators.required]]
   });
 
+  /** Rellena el campo de despacho con la dirección guardada en el perfil. */
   ngOnInit(): void {
     this.formulario.patchValue({ despacho: this.personas.perfil(this.sesion.correo).direccion });
   }
 
+  /** Aumenta o disminuye la cantidad de un juego en el carrito.
+   * @param id Identificador del juego.
+   * @param delta +1 o -1.
+   * @returns Nada. */
   cambiar(id: number, delta: number): void { this.carrito.cambiar(id, delta); }
+  /** Quita un juego del carrito.
+   * @param id Identificador del juego.
+   * @returns Nada. */
   quitar(id: number): void { this.carrito.quitar(id); }
+  /** Deja el carrito sin juegos.
+   * @returns Nada. */
   vaciar(): void { this.carrito.vaciar(); }
 
+  /** Evento Pagar: revisa el stock, confirma el pedido simulado y va a la página de confirmación.
+   * @returns Nada; si algo falla, muestra un mensaje en la pantalla. */
   pagar(): void {
     this.formulario.markAllAsTouched();
     if (this.formulario.invalid) { this.mensaje = 'Selecciona un medio de pago.'; return; }
+    const sinStock = this.carrito.productoSinStock();
+    if (sinStock) {
+      this.mensaje = `No hay unidades suficientes de ${sinStock}. Ajusta la cantidad en el carrito.`;
+      return;
+    }
     const { despacho, pago } = this.formulario.getRawValue();
     if (!this.carrito.confirmar(this.sesion.correo, despacho, pago)) {
       this.mensaje = 'El carrito está vacío.';

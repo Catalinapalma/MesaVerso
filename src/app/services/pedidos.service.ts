@@ -18,7 +18,9 @@ export class PedidosService {
       .sort((a, b) => b.id - a.id);
   }
 
-  /** Agrega un pedido con el siguiente ID y lo deja como "último pedido" para la confirmación. */
+  /** Agrega un pedido con el siguiente ID y lo deja como "último pedido" para la confirmación.
+   * @param datos Pedido sin ID; el ID se asigna aquí.
+   * @returns El pedido guardado, con su ID. */
   agregar(datos: Omit<Pedido, 'id'>): Pedido {
     const lista = this.todos();
     const id = Math.max(0, ...lista.map(p => p.id)) + 1;

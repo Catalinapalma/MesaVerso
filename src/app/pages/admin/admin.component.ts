@@ -33,6 +33,8 @@ export class AdminComponent implements OnInit {
   usuarios: Usuario[] = [];
   pedidos: Pedido[] = [];
   mensaje = '';
+  /** ID del juego que se está editando; null cuando se agrega uno nuevo. */
+  editandoId: number | null = null;
 
   private readonly fb = inject(FormBuilder);
 
@@ -48,12 +50,19 @@ export class AdminComponent implements OnInit {
     descripcion: ['', [Validators.required]]
   }, { validators: ofertaMenorQueNormal });
 
+  /** Devuelve el mensaje de error de un campo, o cadena vacía si no hay error que mostrar.
+   * @param campo Nombre del control dentro del formulario.
+   * @param etiqueta Texto que aparece en el mensaje.
+   * @returns Mensaje de error o cadena vacía. */
   mensajeDe(campo: string, etiqueta: string): string {
     return mensajeError(this.formulario.get(campo), etiqueta);
   }
 
+  /** Carga los datos al entrar al panel. */
   ngOnInit(): void { this.refrescar(); }
 
+  /** Vuelve a leer productos, clientes, usuarios y pedidos desde el almacenamiento local.
+   * @returns Nada; actualiza las listas de la pantalla. */
   refrescar(): void {
     this.productos = this.catalogo.todos();
     this.clientes = this.personas.clientes();
@@ -61,10 +70,20 @@ export class AdminComponent implements OnInit {
     this.pedidos = this.pedidosSrv.todos();
   }
 
+  /** Cambia la pestaña visible del panel.
+   * @param v Pestaña elegida.
+   * @returns Nada; limpia el mensaje anterior. */
   cambiarVista(v: 'productos' | 'clientes' | 'usuarios' | 'pedidos'): void { this.vista = v; this.mensaje = ''; }
 
+  /** Suma o resta unidades al stock de un juego.
+   * @param juego Juego a modificar.
+   * @param delta Unidades a sumar (negativo para restar).
+   * @returns Nada; guarda el cambio y refresca la tabla. */
   stock(juego: Juego, delta: number): void { this.catalogo.ajustarStock(juego.id, delta); this.refrescar(); }
 
+  /** Elimina un juego del catálogo.
+   * @param id Identificador del juego.
+   * @returns Nada; refresca la tabla. */
   eliminarJuego(id: number): void { this.catalogo.eliminar(id); this.refrescar(); }
 
   /** Evento Enviar del producto: valida y, si todo está bien, guarda el juego. */
@@ -77,6 +96,7 @@ export class AdminComponent implements OnInit {
     const v = this.formulario.getRawValue();
     const oferta = String(v.precioOferta).trim();
     this.catalogo.guardar({
+      ...(this.editandoId !== null ? { id: this.editandoId } : {}),
       nombre: v.nombre,
       categoria: v.categoria,
       precio: Number(v.precio),
@@ -85,20 +105,46 @@ export class AdminComponent implements OnInit {
       imagen: v.imagen,
       descripcion: v.descripcion
     });
-    this.mensaje = 'Juego guardado en la lista de demostración.';
+    this.mensaje = this.editandoId !== null ? 'Juego actualizado.' : 'Juego guardado en la lista de demostración.';
     this.limpiarJuego();
     this.refrescar();
   }
 
-  /** Evento Limpiar del formulario de producto. */
+  /** Carga un juego existente en el formulario para modificarlo.
+   * @param juego Juego que se quiere editar.
+   * @returns Nada; deja el formulario con los datos del juego y guarda su ID. */
+  editar(juego: Juego): void {
+    this.editandoId = juego.id;
+    this.formulario.setValue({
+      nombre: juego.nombre,
+      categoria: juego.categoria,
+      precio: juego.precio,
+      precioOferta: juego.precioOferta === null ? '' : String(juego.precioOferta),
+      stock: juego.stock,
+      imagen: juego.imagen,
+      descripcion: juego.descripcion
+    });
+    this.mensaje = `Editando ${juego.nombre}. Guarda para aplicar los cambios.`;
+  }
+
+  /** Evento Limpiar del formulario de producto: vuelve a modo "agregar". */
   limpiarJuego(): void {
+    this.editandoId = null;
     this.formulario.reset();
   }
 
+  /** Elimina la ficha de un cliente.
+   * @param id Identificador del cliente.
+   * @returns Nada; refresca la tabla. */
   eliminarCliente(id: number): void { this.personas.eliminarCliente(id); this.refrescar(); }
 
+  /** Elimina una ficha de usuario (el administrador no puede eliminarse).
+   * @param id Identificador del usuario.
+   * @returns Nada; refresca la tabla. */
   eliminarUsuario(id: number): void { this.personas.eliminarUsuario(id); this.refrescar(); }
 
+  /** Borra los cambios de demostración y vuelve a los datos iniciales.
+   * @returns Nada; muestra un mensaje de confirmación. */
   restablecer(): void {
     this.storage.restablecer();
     this.mensaje = 'Datos de demostración restablecidos.';

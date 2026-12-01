@@ -7,7 +7,7 @@ import { SesionService } from '../../services/sesion.service';
 import { mensajeError } from '../../validadores';
 
 /** S5 · Inicio de sesión con FORMULARIO REACTIVO. Ambos campos son obligatorios
- * y el correo debe tener formato válido. Solo acepta las dos cuentas de demostración. */
+ * y el correo debe tener formato válido. Acepta las cuentas de demostración y las cuentas registradas. */
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -22,11 +22,22 @@ export class LoginComponent {
 
   mensaje = '';
   alerta = '';
+  /** Indica si la clave se muestra como texto. */
+  ver: Record<string, boolean> = {};
 
   readonly formulario = this.fb.nonNullable.group({
     correo: ['', [Validators.required, Validators.email]],
     clave: ['', [Validators.required]]
   });
+
+  /** Devuelve el mensaje de error de un campo, o cadena vacía si no hay error que mostrar.
+   * @param campo Nombre del control dentro del formulario.
+   * @param etiqueta Texto que aparece en el mensaje.
+   * @returns Mensaje de error o cadena vacía. */
+  /** Muestra u oculta la clave escrita.
+   * @param campo Nombre del control (clave).
+   * @returns Nada; cambia el estado visible del campo. */
+  alternarVer(campo: string): void { this.ver[campo] = !this.ver[campo]; }
 
   mensajeDe(campo: string, etiqueta: string): string {
     return mensajeError(this.formulario.get(campo), etiqueta);
@@ -40,14 +51,14 @@ export class LoginComponent {
   }
 
   /** Evento Enviar: primero valida; solo después comprueba la cuenta. */
-  entrar(): void {
+  async entrar(): Promise<void> {
     this.formulario.markAllAsTouched();
     if (this.formulario.invalid) {
       this.alerta = 'Revisa los campos obligatorios antes de iniciar sesión.';
       return;
     }
     const { correo, clave } = this.formulario.getRawValue();
-    if (!this.sesion.entrar(correo, clave)) {
+    if (!(await this.sesion.entrar(correo, clave))) {
       this.alerta = '';
       this.mensaje = 'Correo o contraseña no coinciden con una cuenta de prueba.';
       return;
