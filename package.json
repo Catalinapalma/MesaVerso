@@ -1,6 +1,6 @@
 {
-  "name": "mesaverso-s6",
-  "version": "6.0.0",
+  "name": "mesaverso-s7",
+  "version": "7.0.0",
   "private": true,
   "scripts": {
     "ng": "ng",
@@ -8,7 +8,8 @@
     "build": "ng build",
     "test": "ng test",
     "doc": "compodoc -p tsconfig.json -d documentation",
-    "doc:serve": "compodoc -p tsconfig.json -d documentation -s -o"
+    "doc:serve": "compodoc -p tsconfig.json -d documentation -s -o",
+    "api": "json-server --watch db.json --port 3000 --host 127.0.0.1"
   },
   "dependencies": {
     "@angular/common": "21.2.1",
@@ -29,6 +30,7 @@
     "@compodoc/compodoc": "^2.0.0",
     "@types/jasmine": "~5.1.0",
     "jasmine-core": "~5.7.0",
+    "json-server": "0.17.4",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
     "karma-coverage": "~2.2.0",
@@ -36,5 +38,5 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.9.3"
   },
-  "description": "MesaVerso S6: pruebas, documentación con Compodoc y cierre del front"
+  "description": "MesaVerso S7: consumo de JSON y APIs sobre el front de S6"
 }

@@ -1,0 +1,124 @@
+{
+  "juegos": [
+    {
+      "id": 1,
+      "nombre": "Catan",
+      "categoria": "Estrategia",
+      "precio": 34990,
+      "precioOferta": 27992,
+      "stock": 8,
+      "imagen": "img/catan.png",
+      "descripcion": "Comercia, construye y desarrolla asentamientos."
+    },
+    {
+      "id": 2,
+      "nombre": "Ticket to Ride",
+      "categoria": "Estrategia",
+      "precio": 39990,
+      "precioOferta": 35991,
+      "stock": 5,
+      "imagen": "img/ticket.png",
+      "descripcion": "Conecta ciudades y completa rutas ferroviarias."
+    },
+    {
+      "id": 3,
+      "nombre": "Ajedrez Clásico",
+      "categoria": "Estrategia",
+      "precio": 15990,
+      "precioOferta": null,
+      "stock": 12,
+      "imagen": "img/ajedrez.png",
+      "descripcion": "Anticipa cada movimiento para lograr el jaque mate."
+    },
+    {
+      "id": 4,
+      "nombre": "Dixit",
+      "categoria": "Familiares",
+      "precio": 29990,
+      "precioOferta": 25492,
+      "stock": 6,
+      "imagen": "img/dixit.png",
+      "descripcion": "Imaginación y pistas para toda la familia."
+    },
+    {
+      "id": 5,
+      "nombre": "Carcassonne",
+      "categoria": "Familiares",
+      "precio": 24990,
+      "precioOferta": null,
+      "stock": 7,
+      "imagen": "img/carcassonne.png",
+      "descripcion": "Crea paisajes y suma puntos con tus fichas."
+    },
+    {
+      "id": 6,
+      "nombre": "Aventureros",
+      "categoria": "Familiares",
+      "precio": 19990,
+      "precioOferta": 18990,
+      "stock": 3,
+      "imagen": "img/aventureros.png",
+      "descripcion": "Explora caminos y cumple desafíos en grupo."
+    },
+    {
+      "id": 7,
+      "nombre": "UNO",
+      "categoria": "Cartas",
+      "precio": 7990,
+      "precioOferta": null,
+      "stock": 20,
+      "imagen": "img/uno.png",
+      "descripcion": "Descarta tus cartas antes que los demás."
+    },
+    {
+      "id": 8,
+      "nombre": "Dobble",
+      "categoria": "Cartas",
+      "precio": 14990,
+      "precioOferta": 13491,
+      "stock": 10,
+      "imagen": "img/dobble.png",
+      "descripcion": "Encuentra el símbolo repetido contra el reloj."
+    },
+    {
+      "id": 9,
+      "nombre": "Virus!",
+      "categoria": "Cartas",
+      "precio": 11990,
+      "precioOferta": null,
+      "stock": 9,
+      "imagen": "img/virus.png",
+      "descripcion": "Reúne órganos sanos y evita contagios."
+    },
+    {
+      "id": 10,
+      "nombre": "Pandemic",
+      "categoria": "Cooperativos",
+      "precio": 34990,
+      "precioOferta": 29742,
+      "stock": 4,
+      "imagen": "img/pandemic.png",
+      "descripcion": "Colaboren para detener brotes por el mundo."
+    },
+    {
+      "id": 11,
+      "nombre": "Just One",
+      "categoria": "Cooperativos",
+      "precio": 21990,
+      "precioOferta": null,
+      "stock": 6,
+      "imagen": "img/justone.png",
+      "descripcion": "Den pistas únicas para adivinar palabras."
+    },
+    {
+      "id": 12,
+      "nombre": "La misión azul",
+      "categoria": "Cooperativos",
+      "precio": 18990,
+      "precioOferta": 17091,
+      "stock": 2,
+      "imagen": "img/azul.png",
+      "descripcion": "Resuelvan juntos desafíos por turnos."
+    }
+  ]
+}

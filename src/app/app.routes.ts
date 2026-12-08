@@ -12,6 +12,7 @@ import { CarritoComponent } from './pages/carrito/carrito.component';
 import { ConfirmacionComponent } from './pages/confirmacion/confirmacion.component';
 import { HistorialComponent } from './pages/historial/historial.component';
 import { AdminComponent } from './pages/admin/admin.component';
+import { CatalogoJsonComponent } from './pages/catalogo-json/catalogo-json.component';
 import { NoEncontradoComponent } from './pages/no-encontrado/no-encontrado.component';
 
 /** S4 · Un solo archivo de rutas. Las cuatro categorías usan la MISMA ruta con parámetro :slug,
@@ -30,5 +31,6 @@ export const routes: Routes = [
   { path: 'confirmacion', component: ConfirmacionComponent },
   { path: 'historial', component: HistorialComponent },
   { path: 'admin', component: AdminComponent },
+  { path: 'catalogo-json', component: CatalogoJsonComponent },
   { path: '**', component: NoEncontradoComponent }
 ];

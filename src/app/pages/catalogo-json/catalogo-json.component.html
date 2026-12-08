@@ -1,0 +1,74 @@
+<div class="shell">
+  <p class="breadcrumb">
+    <a routerLink="/">Tienda</a>
+    <span aria-hidden="true">›</span>
+    Catálogo JSON
+  </p>
+
+  <div class="category-header">
+    <div>
+      <span class="eyebrow">DATOS DESDE JSON</span>
+      <h1>Catálogo de juegos desde JSON</h1>
+      <p>Selecciona una fuente y comprueba la solicitud en Network (F12).</p>
+    </div>
+    <span class="big-symbol" aria-hidden="true">🎲</span>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <button class="cta" [class.cta-secondary]="fuente() !== 'JSON interno'" [class.border-0]="fuente() === 'JSON interno'"
+      [attr.aria-pressed]="fuente() === 'JSON interno'" type="button" (click)="cargarLocal()" [disabled]="cargando()">1 · JSON interno</button>
+    <button class="cta" [class.cta-secondary]="fuente() !== 'GitHub Pages'" [class.border-0]="fuente() === 'GitHub Pages'"
+      [attr.aria-pressed]="fuente() === 'GitHub Pages'" type="button" (click)="cargarRemoto()" [disabled]="cargando()">2 · GitHub Pages</button>
+    <button class="cta" [class.cta-secondary]="fuente() !== 'API externa'" [class.border-0]="fuente() === 'API externa'"
+      [attr.aria-pressed]="fuente() === 'API externa'" type="button" (click)="cargarApiExterna()" [disabled]="cargando()">3 · API externa</button>
+    <button class="cta" [class.cta-secondary]="fuente() !== 'JSON Server'" [class.border-0]="fuente() === 'JSON Server'"
+      [attr.aria-pressed]="fuente() === 'JSON Server'" type="button" (click)="cargarJsonServer()" [disabled]="cargando()">4 · JSON Server</button>
+  </div>
+
+  <div class="mb-4">
+    <label for="urlPages" class="form-label">URL de juegos.json en GitHub Pages</label>
+    <input id="urlPages" class="form-control" type="url" [(ngModel)]="urlRemota"
+      placeholder="https://tu-usuario.github.io/catalogo-json/juegos.json" autocomplete="off">
+    <div class="form-text">Publica la carpeta <code>publicar/</code> según la guía del README.</div>
+  </div>
+
+  <p class="notice-demo" *ngIf="!consultado()" role="status">Selecciona una fuente para comenzar.</p>
+
+  <ng-container *ngIf="consultado()">
+    <h2 class="h4">{{fuente()}}</h2>
+    <p class="small" style="color: var(--muted)" *ngIf="url()">{{url()}}</p>
+  </ng-container>
+
+  <p class="notice-demo" *ngIf="cargando()" role="status">Cargando…</p>
+  <div class="notice-demo" *ngIf="error() as mensaje" role="alert">{{mensaje}}</div>
+  <p class="notice-demo" *ngIf="aviso()" role="status">{{aviso()}}</p>
+  <p class="notice-demo" *ngIf="consultado() && !cargando() && !error() && !carta() && juegos().length === 0" role="status">
+    El archivo no contiene juegos.
+  </p>
+
+  <!-- Fuentes 1 y 2: lista de juegos con el mismo contrato -->
+  <ng-container *ngIf="!cargando() && !error() && juegos().length > 0">
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-md-4"><div class="demo-account h-100"><span class="eyebrow">JUEGOS</span><h2>{{juegos().length}}</h2></div></div>
+      <div class="col-6 col-md-4"><div class="demo-account h-100"><span class="eyebrow">EN OFERTA</span><h2>{{enOferta()}}</h2></div></div>
+      <div class="col-6 col-md-4"><div class="demo-account h-100"><span class="eyebrow">UNIDADES EN STOCK</span><h2>{{totalStock()}}</h2></div></div>
+    </div>
+    <div class="row g-3 game-grid">
+      <div class="col-12 col-md-6 col-lg-4" *ngFor="let juego of juegos()">
+        <app-juego-tarjeta [juego]="juego" (agregarAlCarrito)="agregar($event)"></app-juego-tarjeta>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Fuente 3: otra forma de datos (carta con nombre e imagen) -->
+  <div class="row g-3" *ngIf="carta() as c">
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="demo-account h-100 text-center">
+        <span class="eyebrow">CARTA DEL DÍA · API EXTERNA</span>
+        <img [src]="c.imagen" [alt]="'Ilustración de la carta ' + c.nombre" width="200" height="200">
+        <h2 style="text-transform: capitalize">{{c.nombre}}</h2>
+        <p class="small mb-0" style="color: var(--muted)">N.º {{c.id}} · pulsa el botón 3 para otra carta</p>
+      </div>
+    </div>
+  </div>
+</div>
