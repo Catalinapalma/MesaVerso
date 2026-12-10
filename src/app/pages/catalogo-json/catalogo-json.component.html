@@ -41,7 +41,6 @@
 
   <p class="notice-demo" *ngIf="cargando()" role="status">Cargando…</p>
   <div class="notice-demo" *ngIf="error() as mensaje" role="alert">{{mensaje}}</div>
-  <p class="notice-demo" *ngIf="aviso()" role="status">{{aviso()}}</p>
   <p class="notice-demo" *ngIf="consultado() && !cargando() && !error() && !carta() && juegos().length === 0" role="status">
     El archivo no contiene juegos.
   </p>
@@ -55,7 +54,7 @@
     </div>
     <div class="row g-3 game-grid">
       <div class="col-12 col-md-6 col-lg-4" *ngFor="let juego of juegos()">
-        <app-juego-tarjeta [juego]="juego" (agregarAlCarrito)="agregar($event)"></app-juego-tarjeta>
+        <app-juego-tarjeta [juego]="juego" [soloLectura]="true"></app-juego-tarjeta>
       </div>
     </div>
   </ng-container>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title">
+  <title id="title">Imagen de juego de mesa predeterminada</title>
+  <rect width="800" height="520" rx="28" fill="#17283c"/>
+  <rect x="34" y="34" width="732" height="452" rx="22" fill="#203a53" stroke="#f0b35b" stroke-width="4"/>
+  <g fill="#f7f3e8">
+    <rect x="280" y="160" width="240" height="200" rx="32"/>
+    <circle cx="340" cy="220" r="20"/>
+    <circle cx="460" cy="220" r="20"/>
+    <circle cx="400" cy="260" r="20"/>
+    <circle cx="340" cy="300" r="20"/>
+    <circle cx="460" cy="300" r="20"/>
+  </g>
+  <path d="M400 102v-34m0 384v-34M242 260h-34m384 0h-34" stroke="#f0b35b" stroke-linecap="round" stroke-width="12"/>
+</svg>

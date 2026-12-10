@@ -15,6 +15,7 @@
       <span class="big-symbol" aria-hidden="true">⚙</span>
     </div>
     <p class="notice-demo" *ngIf="mensaje" role="status">{{mensaje}}</p>
+    <p class="notice-demo" *ngIf="error" role="alert">{{error}}</p>
 
     <ul class="nav nav-tabs admin-tabs mb-4" role="tablist" aria-label="Secciones de administración">
       <li class="nav-item" role="presentation">
@@ -43,19 +44,19 @@
           <table class="mv-table">
             <thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th></th></tr></thead>
             <tbody>
-              <tr *ngFor="let juego of productos">
+              <tr *ngFor="let juego of productos()">
                 <td>{{juego.id}}</td>
                 <td>{{juego.nombre}}</td>
                 <td>{{juego.categoria}}</td>
                 <td>{{catalogo.moneda(catalogo.precioFinal(juego))}}</td>
                 <td>
-                  <button class="btn-mini" type="button" (click)="stock(juego, -1)" [disabled]="juego.stock <= 0">−</button>
+                  <button class="btn-mini" type="button" (click)="stock(juego, -1)" [disabled]="guardando || juego.stock <= 0">−</button>
                   <strong>{{juego.stock}}</strong>
-                  <button class="btn-mini" type="button" (click)="stock(juego, 1)">+</button>
+                  <button class="btn-mini" type="button" (click)="stock(juego, 1)" [disabled]="guardando">+</button>
                 </td>
                 <td>
-                  <button class="btn-mini" type="button" (click)="editar(juego)">Editar</button>
-                  <button class="btn-mini peligro" type="button" (click)="eliminarJuego(juego.id)">Eliminar</button>
+                  <button class="btn-mini" type="button" (click)="editar(juego)" [disabled]="guardando">Editar</button>
+                  <button class="btn-mini peligro" type="button" (click)="eliminarJuego(juego.id)" [disabled]="guardando">Eliminar</button>
                 </td>
               </tr>
             </tbody>
@@ -81,20 +82,29 @@
         <label class="form-label" for="nOferta">Precio de oferta (vacío = sin oferta)</label>
         <input id="nOferta" class="form-control mb-1" type="number" formControlName="precioOferta">
         <small class="field-error" *ngIf="formulario.hasError('ofertaInvalida') && formulario.controls.precioOferta.touched">
-          El precio de oferta debe ser mayor que cero y menor que el precio normal.
+          El precio de oferta debe ser un entero mayor que cero y menor que el precio normal.
         </small>
 
         <label class="form-label" for="nStock">Stock *</label>
         <input id="nStock" class="form-control mb-1" type="number" formControlName="stock">
         <small class="field-error" *ngIf="mensajeDe('stock', 'El stock') as m">{{m}}</small>
 
+        <label class="form-label" for="nImagen">Imagen (URL o ruta local, opcional)</label>
+        <input id="nImagen" class="form-control mb-1" type="text" formControlName="imagen"
+          placeholder="https://.../juego.jpg o img/catan.png" autocomplete="off">
+        <small class="field-error" *ngIf="mensajeDe('imagen', 'La imagen') as m">{{m}}</small>
+        <div class="image-preview mb-3">
+          <img [src]="vistaPreviaImagen" alt="Vista previa de la imagen del juego"
+            (error)="catalogo.manejarErrorImagen($event)">
+        </div>
+
         <label class="form-label" for="nDesc">Descripción *</label>
         <input id="nDesc" class="form-control mb-3" formControlName="descripcion">
         <small class="field-error" *ngIf="mensajeDe('descripcion', 'La descripción') as m">{{m}}</small>
 
         <div class="form-buttons">
-          <button class="cta border-0" type="submit">{{ editandoId !== null ? 'Guardar cambios' : 'Guardar juego' }}</button>
-          <button class="cta cta-secondary" type="button" (click)="limpiarJuego()">Limpiar</button>
+          <button class="cta border-0" type="submit" [disabled]="guardando">{{ editandoId !== null ? 'Guardar cambios' : 'Guardar juego' }}</button>
+          <button class="cta cta-secondary" type="button" (click)="limpiarJuego()" [disabled]="guardando">Limpiar</button>
         </div>
       </form>
     </div>
@@ -147,7 +157,7 @@
       </div>
     </div>
 
-    <button class="cta cta-secondary mt-4" type="button" (click)="restablecer()">Restablecer datos de demostración</button>
+    <button class="cta cta-secondary mt-4" type="button" (click)="restablecer()" [disabled]="guardando">Restablecer catálogo y datos de demostración</button>
   </ng-container>
 
   <ng-template #sinAcceso>

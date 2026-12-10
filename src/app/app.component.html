@@ -1,6 +1,13 @@
 <!-- Encabezado compartido: en S3 estaba copiado en cada HTML. -->
 <app-encabezado></app-encabezado>
 <main id="contenido">
+  <div class="shell">
+    <p class="notice-demo" *ngIf="catalogo.cargando()" role="status">Cargando catálogo…</p>
+    <div class="notice-demo" *ngIf="catalogo.error() as error" role="alert">
+      {{error}}
+      <button class="btn-mini" type="button" (click)="recargarCatalogo()">Reintentar</button>
+    </div>
+  </div>
   <!-- RouterOutlet reemplaza solo el contenido de la ruta vigente. -->
   <router-outlet></router-outlet>
 </main>

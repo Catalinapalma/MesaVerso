@@ -14,6 +14,7 @@ import { CatalogoService } from '../../services/catalogo.service';
 })
 export class JuegoTarjetaComponent {
   @Input({ required: true }) juego!: Juego;
+  @Input() soloLectura = false;
   @Output() agregarAlCarrito = new EventEmitter<number>();
   readonly catalogo = inject(CatalogoService);
 }

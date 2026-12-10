@@ -1,5 +1,5 @@
 <section class="section shell">
-  <ng-container *ngIf="juego as actual; else noEncontrado">
+  <ng-container *ngIf="juego() as actual; else noEncontrado">
     <p class="breadcrumb">
       <a routerLink="/">Tienda</a>
       <span aria-hidden="true">›</span>
@@ -18,7 +18,8 @@
     <div class="row g-4 align-items-start">
       <div class="col-12 col-md-5">
         <div class="detail-cover">
-          <img [src]="actual.imagen" [alt]="'Ilustración de ' + actual.nombre" width="1536" height="1024">
+          <img [src]="catalogo.imagenUrl(actual.imagen)" [alt]="'Ilustración de ' + actual.nombre" width="1536" height="1024"
+            (error)="catalogo.manejarErrorImagen($event)">
         </div>
       </div>
       <div class="col-12 col-md-7">

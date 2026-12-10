@@ -1,9 +1,10 @@
 import { Injectable, inject } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { CatalogoService } from './catalogo.service';
 import { PedidosService } from './pedidos.service';
 import { StorageService } from './storage.service';
 import { Juego } from '../models/juego';
-import { ItemCarrito } from '../models/pedido';
+import { ItemCarrito, Pedido } from '../models/pedido';
 
 /** S4 · Migra carrito-s3.js. Ya no se pintan filas con createElement():
  * el servicio calcula las líneas y la página las dibuja con *ngFor. */
@@ -19,16 +20,20 @@ export class CarritoService {
   get cantidad(): number { return this.items().reduce((suma, i) => suma + i.cantidad, 0); }
 
   /** Líneas listas para mostrar: juego, cantidad y subtotal. */
-  lineas(): { juego: Juego; cantidad: number; subtotal: number }[] {
+  lineas(): { id: number; juego: Juego | null; cantidad: number; subtotal: number }[] {
     return this.items()
       .map(item => {
-        const juego = this.catalogo.porId(item.id);
-        return juego ? { juego, cantidad: item.cantidad, subtotal: this.catalogo.precioFinal(juego) * item.cantidad } : null;
-      })
-      .filter((linea): linea is { juego: Juego; cantidad: number; subtotal: number } => linea !== null);
+        const juego = this.catalogo.porId(item.id) ?? null;
+        return {
+          id: item.id,
+          juego,
+          cantidad: item.cantidad,
+          subtotal: juego ? this.catalogo.precioFinal(juego) * item.cantidad : 0
+        };
+      });
   }
 
-  total(): number { return this.lineas().reduce((suma, l) => suma + l.subtotal, 0); }
+  total(): number { return this.lineas().reduce((suma, linea) => suma + linea.subtotal, 0); }
 
   /** Agrega una unidad respetando el stock. Devuelve false si no se pudo. */
   agregar(id: number): boolean {
@@ -49,8 +54,11 @@ export class CarritoService {
   /** Cambia la cantidad (+1 o -1). Si llega a cero, el juego sale del carrito. */
   cambiar(id: number, delta: number): void {
     const juego = this.catalogo.porId(id);
+    if (delta > 0 && !juego) return;
     const lista = this.items()
-      .map(i => i.id === id ? { ...i, cantidad: Math.min(i.cantidad + delta, juego?.stock ?? 0) } : i)
+      .map(i => i.id === id
+        ? { ...i, cantidad: juego ? Math.min(i.cantidad + delta, juego.stock) : i.cantidad + delta }
+        : i)
       .filter(i => i.cantidad > 0);
     this.storage.guardar('carrito', lista);
   }
@@ -62,30 +70,72 @@ export class CarritoService {
   /** Revisa si alguna línea pide más unidades de las que quedan en stock.
    * @returns Nombre del primer juego sin stock suficiente, o null si todo está disponible. */
   productoSinStock(): string | null {
-    const malo = this.lineas().find(l => l.cantidad > l.juego.stock);
-    return malo ? malo.juego.nombre : null;
+    const malo = this.lineas().find(linea => !linea.juego || linea.cantidad > linea.juego.stock);
+    return malo ? (malo.juego?.nombre ?? `producto eliminado (ID ${malo.id})`) : null;
   }
 
-  /** Simula el pago: crea el pedido, descuenta stock y vacía el carrito.
+  /** Actualiza stock por HTTP y solo después crea el pedido local y vacía el carrito.
    * @param correo Correo del cliente que compra.
    * @param despacho Dirección de despacho escrita por el cliente.
    * @param pago Medio de pago simulado.
-   * @returns true si se creó el pedido; false si el carrito estaba vacío. */
-  confirmar(correo: string, despacho: string, pago: string): boolean {
+   * @returns El pedido local, una vez confirmados todos los cambios de stock.
+   * @throws Error si el carrito es inválido, falla una actualización o no se puede recuperar el catálogo. */
+  async confirmar(correo: string, despacho: string, pago: string): Promise<Pedido> {
+    if (!this.items().length) throw new Error('El carrito está vacío.');
+
+    await firstValueFrom(this.catalogo.cargar());
     const lineas = this.lineas();
-    if (!lineas.length || this.productoSinStock()) return false;
-    this.pedidos.agregar({
+    const eliminada = lineas.find(linea => !linea.juego);
+    if (eliminada) throw new Error(`El producto eliminado (ID ${eliminada.id}) sigue en el carrito. Quítalo antes de pagar.`);
+    const sinStock = lineas.find(linea => linea.juego && linea.cantidad > linea.juego.stock);
+    if (sinStock?.juego) throw new Error(`No hay stock suficiente de ${sinStock.juego.nombre}. Ajusta la cantidad.`);
+
+    const lineasValidas = lineas.filter(
+      (linea): linea is { id: number; juego: Juego; cantidad: number; subtotal: number } => linea.juego !== null
+    );
+    const anteriores: Juego[] = [];
+    try {
+      for (const linea of lineasValidas) {
+        anteriores.push(linea.juego);
+        await firstValueFrom(this.catalogo.ajustarStock(linea.juego.id, -linea.cantidad));
+      }
+    } catch (error) {
+      const fallosRecuperacion: string[] = [];
+      for (const juego of anteriores.reverse()) {
+        try {
+          await firstValueFrom(this.catalogo.actualizar(juego));
+        } catch (errorReversion) {
+          fallosRecuperacion.push(errorReversion instanceof Error ? errorReversion.message : 'Falló una reversión de stock.');
+        }
+      }
+      try {
+        await firstValueFrom(this.catalogo.cargar());
+      } catch (errorRecarga) {
+        fallosRecuperacion.push(errorRecarga instanceof Error ? errorRecarga.message : 'Falló la recarga del catálogo.');
+      }
+      const detalle = error instanceof Error ? error.message : 'Error HTTP desconocido.';
+      const recuperacion = fallosRecuperacion.length
+        ? ` No se pudieron revertir todos los cambios: ${fallosRecuperacion.join(' ')}`
+        : ' Se intentaron revertir los cambios parciales y el catálogo se recargó.';
+      throw new Error(`No se confirmó el pedido. ${detalle}${recuperacion}`);
+    }
+
+    const pedido = this.pedidos.agregar({
       correo,
       cliente: correo,
-      items: lineas.map(l => ({ id: l.juego.id, nombre: l.juego.nombre, cantidad: l.cantidad, precio: this.catalogo.precioFinal(l.juego) })),
-      total: this.total(),
+      items: lineasValidas.map(linea => ({
+        id: linea.juego.id,
+        nombre: linea.juego.nombre,
+        cantidad: linea.cantidad,
+        precio: this.catalogo.precioFinal(linea.juego)
+      })),
+      total: lineasValidas.reduce((suma, linea) => suma + linea.subtotal, 0),
       fecha: new Date().toISOString().slice(0, 10),
       estado: 'Pagado (simulado)',
       despacho,
       pago
     });
-    lineas.forEach(l => this.catalogo.ajustarStock(l.juego.id, -l.cantidad));
     this.vaciar();
-    return true;
+    return pedido;
   }
 }

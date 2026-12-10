@@ -1723,6 +1723,21 @@ button.cta-secondary {
 .field-error { display: block; color: #ff8a8a; font-size: 0.88rem; margin: -0.35rem 0 0.75rem; }
 .field-hint { display: block; color: var(--muted, #9fb3c8); font-size: 0.82rem; margin: -0.35rem 0 0.75rem; }
 
+.image-preview {
+    width: min(100%, 360px);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 /* S6 · Perfil con dos paneles en la misma columna: cada uno ocupa solo su altura. */
 .stack-panels > .register-panel {
     height: auto;

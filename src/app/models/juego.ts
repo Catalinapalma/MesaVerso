@@ -12,6 +12,9 @@ export interface Juego {
   descripcion: string;
 }
 
+/** Imagen de respaldo usada cuando un producto no tiene una imagen válida o no carga. */
+export const IMAGEN_JUEGO_PREDETERMINADA = 'img/juego-predeterminado.svg';
+
 /** Categoría que se muestra en el inicio y en el menú. */
 export interface Categoria {
   slug: string;

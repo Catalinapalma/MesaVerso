@@ -1,4 +1,5 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+import { esImagenValida } from './models/validar-json';
 
 /** S5 · Validadores propios. Reglas separadas de la plantilla, como en el ejemplo del docente.
  * Los campos vacíos los reporta Validators.required; aquí solo se comparan valores completos. */
@@ -9,6 +10,24 @@ import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 export const noSoloEspacios: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
   const valor = String(control.value ?? '');
   return valor.length > 0 && valor.trim() === '' ? { soloEspacios: true } : null;
+};
+
+/** Permite dejar la imagen vacía o ingresar una URL HTTP(S)/ruta local válida. */
+export const imagenOpcionalValida: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
+  const valor = String(control.value ?? '').trim();
+  return !valor || esImagenValida(valor) ? null : { imagenInvalida: true };
+};
+
+/** Rechaza precios que no sean enteros positivos en pesos chilenos. */
+export const precioEnteroPositivo: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
+  const valor = Number(control.value);
+  return Number.isInteger(valor) && valor > 0 ? null : { precioEntero: true };
+};
+
+/** Rechaza stock fraccionario o negativo. */
+export const stockEnteroNoNegativo: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
+  const valor = Number(control.value);
+  return Number.isInteger(valor) && valor >= 0 ? null : { stockEntero: true };
 };
 
 /** Grupo: la clave y su repetición deben ser iguales.
@@ -60,7 +79,8 @@ export const ofertaMenorQueNormal: ValidatorFn = (grupo: AbstractControl): Valid
   if (oferta === '' || oferta === null || oferta === undefined) return null;
   if (Number.isNaN(precio)) return null;
   const valorOferta = Number(oferta);
-  return valorOferta > 0 && valorOferta < precio ? null : { ofertaInvalida: true };
+  return Number.isInteger(precio) && Number.isInteger(valorOferta)
+    && valorOferta > 0 && valorOferta < precio ? null : { ofertaInvalida: true };
 };
 
 /** Convierte el error de un control en un mensaje para la persona.
@@ -73,6 +93,7 @@ export function mensajeError(control: AbstractControl | null, etiqueta: string):
   const e = control.errors ?? {};
   if (e['required']) return `${etiqueta} es obligatorio.`;
   if (e['soloEspacios']) return `${etiqueta} no puede contener solo espacios.`;
+  if (e['imagenInvalida']) return 'Ingresa una URL HTTP(S) válida o una ruta local como img/catan.png.';
   if (e['email']) return 'Escribe un correo válido, por ejemplo nombre@correo.cl.';
   if (e['minlength']) return `${etiqueta} debe tener al menos ${e['minlength'].requiredLength} caracteres.`;
   if (e['maxlength']) return `${etiqueta} no puede tener más de ${e['maxlength'].requiredLength} caracteres.`;
@@ -81,5 +102,7 @@ export function mensajeError(control: AbstractControl | null, etiqueta: string):
   if (e['fechaFutura']) return 'La fecha de nacimiento no puede ser futura.';
   if (e['fechaInvalida']) return 'Ingresa una fecha válida.';
   if (e['min']) return `${etiqueta} debe ser mayor o igual a ${e['min'].min}.`;
+  if (e['precioEntero']) return `${etiqueta} debe ser un número entero de pesos.`;
+  if (e['stockEntero']) return `${etiqueta} debe ser un número entero no negativo.`;
   return `${etiqueta} tiene un dato incorrecto.`;
 }

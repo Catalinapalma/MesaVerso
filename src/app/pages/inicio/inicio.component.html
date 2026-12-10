@@ -1,10 +1,11 @@
 <div class="shell">
   <!-- Juego destacado: *ngIf muestra el bloque solo si el juego existe -->
-  <section class="section featured" *ngIf="destacado as d">
+  <section class="section featured" *ngIf="destacado() as d">
     <h1 class="section-label">DESTACADOS Y RECOMENDADOS</h1>
     <div class="feature-layout row g-0">
       <div class="feature-image col-12 col-md-7">
-        <img [src]="d.imagen" [alt]="'Ilustración de ' + d.nombre" width="960" height="540">
+        <img [src]="catalogo.imagenUrl(d.imagen)" [alt]="'Ilustración de ' + d.nombre" width="960" height="540"
+          (error)="catalogo.manejarErrorImagen($event)">
       </div>
       <div class="feature-copy col-12 col-md-5">
         <span class="eyebrow">JUEGO DESTACADO</span>
@@ -34,7 +35,8 @@
       <div class="col-12 col-sm-6 col-lg-3" *ngFor="let categoria of catalogo.categorias; let i = index">
         <a class="category-card h-100" [routerLink]="['/categoria', categoria.slug]">
           <div class="category-image">
-            <img [src]="categoria.imagen" [alt]="'Ilustración de juegos de ' + categoria.nombre" width="960" height="540" loading="lazy">
+            <img [src]="catalogo.imagenUrl(categoria.imagen)" [alt]="'Ilustración de juegos de ' + categoria.nombre" width="960" height="540" loading="lazy"
+              (error)="catalogo.manejarErrorImagen($event)">
           </div>
           <div class="category-caption">
             <div>
@@ -56,7 +58,7 @@
       <p><a routerLink="/ofertas">Ver todas las ofertas →</a></p>
     </div>
     <div class="row g-3 game-grid">
-      <div class="col-12 col-md-6 col-lg-4" *ngFor="let juego of ofertas">
+      <div class="col-12 col-md-6 col-lg-4" *ngFor="let juego of ofertas()">
         <app-juego-tarjeta [juego]="juego" (agregarAlCarrito)="agregar($event)"></app-juego-tarjeta>
       </div>
     </div>
@@ -70,11 +72,12 @@
     </div>
     <div class="d-flex flex-wrap gap-2">
       <button class="cta border-0" type="button" (click)="sugerir()">🎲 Sugerir un juego</button>
-      <button class="cta cta-secondary" type="button" (click)="quitarSugerencia()" *ngIf="sugerencia">Quitar sugerencia</button>
+      <button class="cta cta-secondary" type="button" (click)="quitarSugerencia()" *ngIf="sugerencia()">Quitar sugerencia</button>
     </div>
-    <div id="zonaSugerencia" aria-live="polite" *ngIf="sugerencia as s">
+    <div id="zonaSugerencia" aria-live="polite" *ngIf="sugerencia() as s">
       <article class="suggestion-card">
-        <img [src]="s.imagen" [alt]="'Ilustración de ' + s.nombre" width="1536" height="1024" loading="lazy">
+        <img [src]="catalogo.imagenUrl(s.imagen)" [alt]="'Ilustración de ' + s.nombre" width="1536" height="1024" loading="lazy"
+          (error)="catalogo.manejarErrorImagen($event)">
         <div class="suggestion-info">
           <span class="eyebrow">RECOMENDACIÓN MESAVERSO</span>
           <h3>{{s.nombre}}</h3>

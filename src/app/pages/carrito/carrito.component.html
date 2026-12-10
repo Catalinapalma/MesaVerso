@@ -15,6 +15,9 @@
   </div>
 
   <p class="notice-demo" *ngIf="!sesion.esCliente">Inicia sesión como cliente para comprar.</p>
+  <p class="notice-demo" *ngIf="carrito.productoSinStock() as problema" role="alert">
+    {{problema}}. Reduce la cantidad o quita ese producto antes de pagar.
+  </p>
 
   <section class="section row g-4" *ngIf="sesion.esCliente" aria-labelledby="titulo-carrito">
     <div class="col-12 col-lg-8">
@@ -23,20 +26,35 @@
         <ng-container *ngIf="carrito.lineas().length > 0; else carritoVacio">
           <ul class="cart-list">
             <li class="cart-item" *ngFor="let linea of carrito.lineas()">
-              <img [src]="linea.juego.imagen" [alt]="'Ilustración de ' + linea.juego.nombre" width="92" height="52">
-              <div class="cart-item-info">
-                <h3>{{linea.juego.nombre}}</h3>
-                <p>{{catalogo.moneda(catalogo.precioFinal(linea.juego))}} c/u</p>
-              </div>
-              <div class="qty-control" [attr.aria-label]="'Cantidad de ' + linea.juego.nombre">
-                <button class="btn-mini" type="button" (click)="cambiar(linea.juego.id, -1)"
-                  [attr.aria-label]="'Quitar una unidad de ' + linea.juego.nombre">−</button>
-                <span>{{linea.cantidad}}</span>
-                <button class="btn-mini" type="button" (click)="cambiar(linea.juego.id, 1)"
-                  [attr.aria-label]="'Agregar una unidad de ' + linea.juego.nombre">+</button>
-              </div>
-              <span class="cart-item-total">{{catalogo.moneda(linea.subtotal)}}</span>
-              <button class="btn-remove" type="button" (click)="quitar(linea.juego.id)">Quitar</button>
+              <ng-container *ngIf="linea.juego as juego; else eliminado">
+                <img [src]="catalogo.imagenUrl(juego.imagen)" [alt]="'Ilustración de ' + juego.nombre" width="92" height="52"
+                  (error)="catalogo.manejarErrorImagen($event)">
+                <div class="cart-item-info">
+                  <h3>{{juego.nombre}}</h3>
+                  <p>{{catalogo.moneda(catalogo.precioFinal(juego))}} c/u</p>
+                </div>
+                <div class="qty-control" [attr.aria-label]="'Cantidad de ' + juego.nombre">
+                  <button class="btn-mini" type="button" (click)="cambiar(juego.id, -1)"
+                    [attr.aria-label]="'Quitar una unidad de ' + juego.nombre">−</button>
+                  <span>{{linea.cantidad}}</span>
+                  <button class="btn-mini" type="button" (click)="cambiar(juego.id, 1)"
+                    [disabled]="linea.cantidad >= juego.stock"
+                    [attr.aria-label]="'Agregar una unidad de ' + juego.nombre">+</button>
+                </div>
+                <span class="cart-item-total">{{catalogo.moneda(linea.subtotal)}}</span>
+              </ng-container>
+              <ng-template #eliminado>
+                <div class="cart-item-info">
+                  <h3>Producto eliminado</h3>
+                  <p>ID {{linea.id}} · quítalo del carrito para continuar.</p>
+                </div>
+                <div class="qty-control" aria-label="Cantidad del producto eliminado">
+                  <button class="btn-mini" type="button" (click)="cambiar(linea.id, -1)">−</button>
+                  <span>{{linea.cantidad}}</span>
+                </div>
+                <span class="cart-item-total">—</span>
+              </ng-template>
+              <button class="btn-remove" type="button" (click)="quitar(linea.id)">Quitar</button>
             </li>
           </ul>
           <div class="form-buttons">
@@ -66,7 +84,10 @@
             <option>Crédito (simulado)</option>
             <option>Transferencia (simulada)</option>
           </select>
-          <button class="cta border-0 w-100" type="submit">Confirmar y pagar (simulado)</button>
+          <button class="cta border-0 w-100" type="submit"
+            [disabled]="procesandoPago || !!carrito.productoSinStock()">
+            {{procesandoPago ? 'Verificando stock…' : 'Confirmar y pagar (simulado)'}}
+          </button>
         </form>
         <p class="form-status error" *ngIf="mensaje" role="alert">{{mensaje}}</p>
         <p class="benefits-note mt-3">Compra de demostración: no se realizará ningún cobro real.</p>

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -23,12 +23,17 @@ export class DetalleComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private sub?: Subscription;
 
-  juego?: Juego;
+  private readonly idJuego = signal<number | null>(null);
+  readonly juego = computed(() => {
+    const id = this.idJuego();
+    return id === null ? undefined : this.catalogo.porId(id);
+  });
   mensaje = '';
 
   ngOnInit(): void {
     this.sub = this.ruta.paramMap.subscribe(params => {
-      this.juego = this.catalogo.porId(Number(params.get('id')));
+      const id = Number(params.get('id'));
+      this.idJuego.set(Number.isInteger(id) && id > 0 ? id : null);
       this.mensaje = '';
     });
   }
@@ -41,9 +46,10 @@ export class DetalleComponent implements OnInit, OnDestroy {
   }
 
   agregar(): void {
-    if (!this.juego) return;
+    const juego = this.juego();
+    if (!juego) return;
     if (!this.sesion.esCliente) { this.router.navigateByUrl('/login'); return; }
-    this.mensaje = this.carrito.agregar(this.juego.id)
+    this.mensaje = this.carrito.agregar(juego.id)
       ? 'Juego agregado al carrito de demostración.'
       : 'Juego no disponible (sin stock).';
   }

@@ -1,70 +1,109 @@
 # MesaVerso
 
-Tienda virtual de juegos de mesa desarrollada como proyecto académico para FullStack II (DSY2202), Duoc UC.
+Tienda virtual de juegos de mesa desarrollada como proyecto académico para FullStack II (DSY2202), Duoc UC. La aplicación conserva el diseño de las semanas anteriores y centraliza el catálogo operativo en JSON Server.
 
 ## Tecnologías
 
-- Angular 21 y TypeScript
+- Angular 21.2.1, TypeScript y RxJS
 - Bootstrap 5
-- Jasmine y Karma para pruebas unitarias
+- JSON Server 0.17.4
+- Jasmine, Karma y `HttpTestingController`
 
 ## Funcionalidades
 
-- Catálogo de juegos, categorías y ofertas.
-- Carrito de compras, confirmación e historial de pedidos.
-- Registro, inicio de sesión, recuperación de contraseña y perfil.
-- Panel de administración para datos de demostración.
+- Catálogo, categorías, ofertas y detalle de productos.
+- Administración de productos con operaciones REST y validaciones, incluida imagen opcional con vista previa y respaldo automático.
+- Carrito con precios y stock obtenidos desde el catálogo compartido.
+- Compra simulada, historial y pedidos almacenados en el navegador.
+- Registro, inicio de sesión, recuperación de contraseña y perfil con formularios reactivos.
+- Fuentes de demostración: JSON local, GitHub Pages, PokéAPI y JSON Server.
 
-## S7 · Consumo de JSON y APIs
+## Arquitectura de datos
 
-Página **Catálogo JSON** (`/catalogo-json`) con tres fuentes:
+- `db.json` es la fuente principal de productos; JSON Server persiste allí los cambios mientras el proceso se ejecuta.
+- `CatalogoService` centraliza GET, POST, PUT y DELETE en `/api/juegos`, valida las respuestas y comparte el estado del catálogo con señales.
+- Las imágenes existentes pueden seguir usando rutas locales en `public/img`; el administrador admite URLs HTTP(S), guarda el valor en JSON Server y usa una imagen predeterminada si se deja vacío o el recurso no carga.
+- El proxy de desarrollo reenvía `/api` a JSON Server en `127.0.0.1:3000`; el navegador no usa una URL fija para el backend.
+- Usuarios, sesiones, perfiles, carrito e historial de pedidos siguen en `localStorage`/`sessionStorage`.
+- Las fuentes de la página **Catálogo JSON** son demostraciones de solo lectura y no agregan productos ajenos al carrito operativo.
 
-| Fuente | Archivo / URL | Qué muestra |
-|---|---|---|
-| 1 · JSON interno | `public/assets/data/juegos.json` | Los 12 juegos de MesaVerso (mismo contrato `Juego`) |
-| 2 · GitHub Pages | `publicar/juegos.json` publicado en tu repo | El mismo catálogo, leído desde internet |
-| 3 · API externa | `https://pokeapi.co/api/v2/pokemon/{id}` | "Carta del día" (nombre e imagen) |
-| 4 · JSON Server | `http://127.0.0.1:3000/juegos` (datos en `db.json`) | Los 12 juegos desde tu propia API local |
+## Ejecutar localmente
 
-- `src/app/services/json.service.ts`: único servicio que conoce las URL; hace GET con `HttpClient` y devuelve Observables.
-- `src/app/models/validar-json.ts`: valida la forma real del JSON (precios, oferta menor al precio, stock, etc.).
-- Las pantallas muestran carga, error y lista vacía. Es solo lectura (GET).
-- El catálogo operativo, el carrito y los mantenedores siguen usando localStorage; se migrarán en S8.
-
-### JSON Server (botón 4)
-En una terminal ejecuta `npm run api` (queda corriendo en el puerto 3000) y en otra `npm start`. Si no está corriendo, el botón 4 muestra un aviso. En S8 se usará para el CRUD completo (POST, PUT, DELETE).
-
-### Publicar juegos.json en GitHub Pages
-1. En GitHub crea un repositorio público (ej.: `catalogo-json`) y sube `publicar/juegos.json` e `index.html` a la raíz.
-2. Settings → Pages → *Deploy from a branch* → rama `main` → carpeta `/ (root)` → Save.
-3. Espera 1–2 minutos: la URL será `https://TU-USUARIO.github.io/catalogo-json/juegos.json`.
-4. Pégala en la página Catálogo JSON y pulsa **2 · GitHub Pages**.
-
-## Ejecutar
-
-Desde la raíz del proyecto:
+Instala dependencias:
 
 ```powershell
 npm ci
+```
+
+En una terminal inicia JSON Server:
+
+```powershell
+npm run api
+```
+
+En otra terminal inicia Angular:
+
+```powershell
 npm start
 ```
 
-La aplicación se abrirá en `http://localhost:4200`.
+Abre `http://localhost:4200`. El proxy local conecta las llamadas `/api/juegos` con JSON Server. Si el backend no está disponible, el catálogo muestra el error y no sustituye los datos con un catálogo local.
 
-## Pruebas
+## API REST
 
-Para ejecutar Jasmine/Karma en Chrome con observación de cambios:
+La ruta consumida por la aplicación es `/api/juegos`. En desarrollo, el proxy quita el prefijo `/api` y lo dirige a la colección `/juegos` de JSON Server.
+
+| Método | Uso |
+|---|---|
+| GET | Carga y valida el catálogo |
+| POST | Registra un producto; JSON Server asigna el ID |
+| PUT | Actualiza el producto completo, incluido precio y stock |
+| DELETE | Elimina el producto; las entradas existentes del carrito se marcan para que el cliente las quite |
+
+El pago es simulado. Antes de registrar el pedido se vuelve a consultar el catálogo y se espera la confirmación de los PUT de stock. JSON Server no proporciona transacciones para varios productos: ante un fallo parcial, la aplicación intenta revertir las actualizaciones confirmadas, recarga el catálogo e informa del resultado. No existe garantía de atomicidad frente a caídas de red o compras simultáneas.
+
+El botón de restablecimiento del administrador sincroniza los productos iniciales mediante la API y borra los datos locales de demostración solo cuando la restauración del catálogo se completa. La operación también puede quedar parcialmente aplicada si JSON Server falla a mitad de la secuencia.
+
+## Fuentes adicionales (solo demostración)
+
+La página `/catalogo-json` conserva las cuatro fuentes de S7:
+
+| Fuente | Archivo o URL |
+|---|---|
+| JSON interno | `public/assets/data/juegos.json` |
+| GitHub Pages | `https://catalinapalma.github.io/MesaVerso/publicar/juegos.json` |
+| PokéAPI | `https://pokeapi.co/api/v2/pokemon/{id}` |
+| JSON Server | `/api/juegos` |
+
+Estas consultas conservan sus estados de carga y error y son independientes del catálogo que usa la tienda para comprar.
+
+## Pruebas y compilación
+
+Pruebas unitarias en Chrome Headless:
 
 ```powershell
-npm test
+npm.cmd test -- --watch=false --browsers=ChromeHeadlessCI
 ```
 
-Para una ejecución puntual sin interfaz gráfica:
+Compilación de producción:
 
 ```powershell
-npm test -- --watch=false --browsers=ChromeHeadlessCI
+npm.cmd run build
 ```
 
-## Alcance
+## Cuentas de demostración
 
-Es una simulación educativa que usa almacenamiento local. Los JSON de S7 son de solo lectura (GET). No cuenta con backend, base de datos externa, autenticación real ni envío de correos.
+| Rol | Correo | Clave |
+|---|---|---|
+| Cliente | `cliente@mesaverso.cl` | `Cliente123!` |
+| Administrador | `admin@mesaverso.cl` | `Admin123!` |
+
+Son cuentas ficticias para la evaluación. Los roles se simulan en el navegador; JSON Server no es un sistema de autenticación ni debe exponerse con datos sensibles.
+
+## Recursos
+
+- Repositorio: [Catalinapalma/MesaVerso](https://github.com/Catalinapalma/MesaVerso)
+- JSON publicado: [juegos.json en GitHub Pages](https://catalinapalma.github.io/MesaVerso/publicar/juegos.json)
+- Documentación Compodoc generada: carpeta `documentation/`.
+
+El despliegue Docker Lab se preparará en una etapa posterior; aún no se publican imágenes ni se realizan despliegues externos.

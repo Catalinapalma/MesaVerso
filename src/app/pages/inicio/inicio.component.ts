@@ -1,8 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { JuegoTarjetaComponent } from '../../components/juego-tarjeta/juego-tarjeta.component';
-import { Juego } from '../../models/juego';
 import { CarritoService } from '../../services/carrito.service';
 import { CatalogoService } from '../../services/catalogo.service';
 import { SesionService } from '../../services/sesion.service';
@@ -22,22 +21,26 @@ export class InicioComponent {
   private readonly router = inject(Router);
 
   /** Juego destacado de la portada (Catan, como en S3). */
-  readonly destacado: Juego | undefined = this.catalogo.porId(1);
+  readonly destacado = computed(() => this.catalogo.porId(1));
   /** Tres ofertas para la sección "Ofertas especiales". */
-  readonly ofertas: Juego[] = this.catalogo.ofertas().slice(0, 3);
+  readonly ofertas = computed(() => this.catalogo.ofertas().slice(0, 3));
 
   /** Juego sugerido al presionar "Sugerir un juego" (null hasta presionar). */
-  sugerencia: Juego | null = null;
+  private readonly sugerenciaId = signal<number | null>(null);
+  readonly sugerencia = computed(() => {
+    const id = this.sugerenciaId();
+    return id === null ? null : this.catalogo.porId(id) ?? null;
+  });
 
   /** Elige al azar un juego con stock disponible. Math.random() sirve solo para la demo. */
   sugerir(): void {
     const disponibles = this.catalogo.todos().filter(j => j.stock > 0);
-    this.sugerencia = disponibles.length
-      ? disponibles[Math.floor(Math.random() * disponibles.length)]
-      : null;
+    this.sugerenciaId.set(disponibles.length
+      ? disponibles[Math.floor(Math.random() * disponibles.length)].id
+      : null);
   }
 
-  quitarSugerencia(): void { this.sugerencia = null; }
+  quitarSugerencia(): void { this.sugerenciaId.set(null); }
 
   /** Solo un cliente puede agregar al carrito; los demás van a ingresar. */
   agregar(id: number): void {

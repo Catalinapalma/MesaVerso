@@ -1,5 +1,5 @@
 import { FormControl, FormGroup } from '@angular/forms';
-import { edadMinima13, noSoloEspacios, ofertaMenorQueNormal } from './validadores';
+import { edadMinima13, imagenOpcionalValida, noSoloEspacios, ofertaMenorQueNormal, precioEnteroPositivo, stockEnteroNoNegativo } from './validadores';
 
 /** Convierte una fecha a texto AAAA-MM-DD usando la hora local. */
 function aTexto(fecha: Date): string {
@@ -62,5 +62,34 @@ describe('validadores (S6)', () => {
     const error = ofertaMenorQueNormal(grupo);
     // Assert
     expect(error).toBeNull();
+  });
+
+  it('stockEnteroNoNegativo rechaza stock fraccionario o negativo', () => {
+    expect(stockEnteroNoNegativo(new FormControl(1.5))).toEqual({ stockEntero: true });
+    expect(stockEnteroNoNegativo(new FormControl(-1))).toEqual({ stockEntero: true });
+    expect(stockEnteroNoNegativo(new FormControl(0))).toBeNull();
+  });
+
+  it('precioEnteroPositivo exige un precio entero mayor a cero', () => {
+    expect(precioEnteroPositivo(new FormControl(10.5))).toEqual({ precioEntero: true });
+    expect(precioEnteroPositivo(new FormControl(0))).toEqual({ precioEntero: true });
+    expect(precioEnteroPositivo(new FormControl(1000))).toBeNull();
+  });
+
+  it('ofertaMenorQueNormal rechaza descuentos fraccionarios', () => {
+    const grupo = new FormGroup({
+      precio: new FormControl(1000),
+      precioOferta: new FormControl(800.5)
+    });
+    expect(ofertaMenorQueNormal(grupo)).toEqual({ ofertaInvalida: true });
+  });
+
+  it('imagenOpcionalValida permite vacío, URLs HTTP(S) y rutas locales, pero rechaza protocolos inseguros', () => {
+    expect(imagenOpcionalValida(new FormControl(''))).toBeNull();
+    expect(imagenOpcionalValida(new FormControl('  '))).toBeNull();
+    expect(imagenOpcionalValida(new FormControl('https://cdn.example.com/juego.webp'))).toBeNull();
+    expect(imagenOpcionalValida(new FormControl('img/catan.png'))).toBeNull();
+    expect(imagenOpcionalValida(new FormControl('javascript:alert(1)'))).toEqual({ imagenInvalida: true });
+    expect(imagenOpcionalValida(new FormControl('img/../secreto.png'))).toEqual({ imagenInvalida: true });
   });
 });

@@ -2,8 +2,8 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { mensajeError, ofertaMenorQueNormal } from '../../validadores';
-import { Juego } from '../../models/juego';
+import { imagenOpcionalValida, mensajeError, noSoloEspacios, ofertaMenorQueNormal, precioEnteroPositivo, stockEnteroNoNegativo } from '../../validadores';
+import { IMAGEN_JUEGO_PREDETERMINADA, Juego } from '../../models/juego';
 import { Cliente, Usuario } from '../../models/usuario';
 import { Pedido } from '../../models/pedido';
 import { CatalogoService } from '../../services/catalogo.service';
@@ -22,17 +22,19 @@ import { StorageService } from '../../services/storage.service';
 })
 export class AdminComponent implements OnInit {
   readonly catalogo = inject(CatalogoService);
+  readonly productos = this.catalogo.juegos;
   readonly sesion = inject(SesionService);
   private readonly personas = inject(PersonasService);
   private readonly pedidosSrv = inject(PedidosService);
   private readonly storage = inject(StorageService);
 
   vista: 'productos' | 'clientes' | 'usuarios' | 'pedidos' = 'productos';
-  productos: Juego[] = [];
   clientes: Cliente[] = [];
   usuarios: Usuario[] = [];
   pedidos: Pedido[] = [];
   mensaje = '';
+  error = '';
+  guardando = false;
   /** ID del juego que se está editando; null cuando se agrega uno nuevo. */
   editandoId: number | null = null;
 
@@ -41,13 +43,13 @@ export class AdminComponent implements OnInit {
   /** S5 · Formulario reactivo del producto nuevo. El precio de oferta es opcional,
    * pero si existe debe ser menor que el precio normal (validador de grupo). */
   readonly formulario = this.fb.nonNullable.group({
-    nombre: ['', [Validators.required]],
+    nombre: ['', [Validators.required, noSoloEspacios]],
     categoria: ['Estrategia', [Validators.required]],
-    precio: [0, [Validators.required, Validators.min(1)]],
+    precio: [0, [Validators.required, Validators.min(1), precioEnteroPositivo]],
     precioOferta: [''],
-    stock: [0, [Validators.required, Validators.min(0)]],
-    imagen: ['img/catan.png', [Validators.required]],
-    descripcion: ['', [Validators.required]]
+    stock: [0, [Validators.required, Validators.min(0), stockEnteroNoNegativo]],
+    imagen: ['', [imagenOpcionalValida]],
+    descripcion: ['', [Validators.required, noSoloEspacios]]
   }, { validators: ofertaMenorQueNormal });
 
   /** Devuelve el mensaje de error de un campo, o cadena vacía si no hay error que mostrar.
@@ -58,13 +60,17 @@ export class AdminComponent implements OnInit {
     return mensajeError(this.formulario.get(campo), etiqueta);
   }
 
+  /** URL que se muestra en la vista previa; la imagen local predeterminada se usa si el campo está vacío. */
+  get vistaPreviaImagen(): string {
+    return this.catalogo.imagenUrl(this.formulario.controls.imagen.value || IMAGEN_JUEGO_PREDETERMINADA);
+  }
+
   /** Carga los datos al entrar al panel. */
   ngOnInit(): void { this.refrescar(); }
 
-  /** Vuelve a leer productos, clientes, usuarios y pedidos desde el almacenamiento local.
+  /** Vuelve a leer los datos locales de clientes, usuarios y pedidos.
    * @returns Nada; actualiza las listas de la pantalla. */
   refrescar(): void {
-    this.productos = this.catalogo.todos();
     this.clientes = this.personas.clientes();
     this.usuarios = this.personas.usuarios();
     this.pedidos = this.pedidosSrv.todos();
@@ -75,18 +81,44 @@ export class AdminComponent implements OnInit {
    * @returns Nada; limpia el mensaje anterior. */
   cambiarVista(v: 'productos' | 'clientes' | 'usuarios' | 'pedidos'): void { this.vista = v; this.mensaje = ''; }
 
-  /** Suma o resta unidades al stock de un juego.
+  /** Suma o resta unidades al stock mediante PUT.
    * @param juego Juego a modificar.
    * @param delta Unidades a sumar (negativo para restar).
-   * @returns Nada; guarda el cambio y refresca la tabla. */
-  stock(juego: Juego, delta: number): void { this.catalogo.ajustarStock(juego.id, delta); this.refrescar(); }
+   * @returns Nada; actualiza el catálogo cuando el backend confirma el cambio. */
+  stock(juego: Juego, delta: number): void {
+    this.mensaje = '';
+    this.error = '';
+    this.guardando = true;
+    this.catalogo.ajustarStock(juego.id, delta).subscribe({
+      next: () => { this.mensaje = 'Stock actualizado en JSON Server.'; },
+      error: error => {
+        this.guardando = false;
+        this.error = this.mensajeDeError(error);
+        this.recargarCatalogo();
+      },
+      complete: () => { this.guardando = false; }
+    });
+  }
 
-  /** Elimina un juego del catálogo.
+  /** Elimina un juego del catálogo mediante DELETE.
    * @param id Identificador del juego.
-   * @returns Nada; refresca la tabla. */
-  eliminarJuego(id: number): void { this.catalogo.eliminar(id); this.refrescar(); }
+   * @returns Nada; informa éxito solo después de la respuesta HTTP. */
+  eliminarJuego(id: number): void {
+    this.mensaje = '';
+    this.error = '';
+    this.guardando = true;
+    this.catalogo.eliminar(id).subscribe({
+      next: () => { this.mensaje = 'Juego eliminado del catálogo.'; },
+      error: error => {
+        this.guardando = false;
+        this.error = this.mensajeDeError(error);
+        this.recargarCatalogo();
+      },
+      complete: () => { this.guardando = false; }
+    });
+  }
 
-  /** Evento Enviar del producto: valida y, si todo está bien, guarda el juego. */
+  /** Evento Enviar del producto: valida y espera la respuesta POST o PUT. */
   guardarJuego(): void {
     this.formulario.markAllAsTouched();
     if (this.formulario.invalid) {
@@ -95,19 +127,34 @@ export class AdminComponent implements OnInit {
     }
     const v = this.formulario.getRawValue();
     const oferta = String(v.precioOferta).trim();
-    this.catalogo.guardar({
-      ...(this.editandoId !== null ? { id: this.editandoId } : {}),
+    const datos = {
       nombre: v.nombre,
       categoria: v.categoria,
       precio: Number(v.precio),
       precioOferta: oferta === '' ? null : Number(oferta),
       stock: Number(v.stock),
-      imagen: v.imagen,
+      imagen: v.imagen.trim() || IMAGEN_JUEGO_PREDETERMINADA,
       descripcion: v.descripcion
+    };
+    const editando = this.editandoId;
+    this.error = '';
+    this.guardando = true;
+    const solicitud = editando === null
+      ? this.catalogo.crear(datos)
+      : this.catalogo.actualizar({ ...datos, id: editando });
+    solicitud.subscribe({
+      next: () => {
+        this.mensaje = editando !== null ? 'Juego actualizado en JSON Server.' : 'Juego creado en JSON Server.';
+        this.limpiarJuego();
+        this.refrescar();
+      },
+      error: error => {
+        this.guardando = false;
+        this.error = this.mensajeDeError(error);
+        this.recargarCatalogo();
+      },
+      complete: () => { this.guardando = false; },
     });
-    this.mensaje = this.editandoId !== null ? 'Juego actualizado.' : 'Juego guardado en la lista de demostración.';
-    this.limpiarJuego();
-    this.refrescar();
   }
 
   /** Carga un juego existente en el formulario para modificarlo.
@@ -146,8 +193,31 @@ export class AdminComponent implements OnInit {
   /** Borra los cambios de demostración y vuelve a los datos iniciales.
    * @returns Nada; muestra un mensaje de confirmación. */
   restablecer(): void {
-    this.storage.restablecer();
-    this.mensaje = 'Datos de demostración restablecidos.';
-    this.refrescar();
+    if (!window.confirm('Se restaurarán los productos de JSON Server y se borrarán los datos de demostración locales. ¿Continuar?')) return;
+    this.error = '';
+    this.guardando = true;
+    this.catalogo.restablecerProductos().subscribe({
+      next: () => {
+        this.storage.restablecer();
+        this.mensaje = 'Catálogo y datos locales de demostración restablecidos.';
+        this.refrescar();
+      },
+      error: error => {
+        this.guardando = false;
+        this.error = `${this.mensajeDeError(error)} Los datos locales no se borraron; revisa el catálogo y vuelve a cargar.`;
+        this.recargarCatalogo();
+      },
+      complete: () => { this.guardando = false; },
+    });
+  }
+
+  private recargarCatalogo(): void {
+    this.catalogo.cargar().subscribe({
+      error: error => console.error('No se pudo actualizar el catálogo después de un error:', error)
+    });
+  }
+
+  private mensajeDeError(error: unknown): string {
+    return error instanceof Error ? error.message : 'No se pudo completar la operación del catálogo.';
   }
 }

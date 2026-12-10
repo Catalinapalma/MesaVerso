@@ -1,20 +1,17 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { JuegoTarjetaComponent } from '../../components/juego-tarjeta/juego-tarjeta.component';
 import { CartaExterna } from '../../models/datos-json';
 import { Juego } from '../../models/juego';
 import { validarUrlRemota } from '../../models/validar-json';
-import { CarritoService } from '../../services/carrito.service';
 import { JsonService } from '../../services/json.service';
-import { SesionService } from '../../services/sesion.service';
 
-/** S7 · Catálogo de juegos leído desde JSON. Tres fuentes:
- * 1) JSON interno (assets), 2) el mismo JSON publicado en GitHub Pages, 3) una API externa pública.
- * Las dos primeras entregan Juego[] (mismo contrato); la tercera entrega otra forma de datos.
- * La evidencia se comprueba en F12 → Network. */
+/** S7 · Demostración de cuatro fuentes de datos: JSON interno, GitHub Pages,
+ * PokéAPI y JSON Server. No modifica ni alimenta el carrito del catálogo operativo. */
 @Component({
   selector: 'app-catalogo-json',
   standalone: true,
@@ -23,9 +20,6 @@ import { SesionService } from '../../services/sesion.service';
 })
 export class CatalogoJsonComponent {
   private readonly json = inject(JsonService);
-  private readonly carrito = inject(CarritoService);
-  private readonly sesion = inject(SesionService);
-  private readonly router = inject(Router);
 
   readonly juegos = signal<Juego[]>([]);
   readonly carta = signal<CartaExterna | null>(null);
@@ -34,7 +28,6 @@ export class CatalogoJsonComponent {
   readonly cargando = signal(false);
   readonly error = signal('');
   readonly consultado = signal(false);
-  readonly aviso = signal('');
   /** URL de Pages escrita por la persona (ej.: https://usuario.github.io/catalogo-json/juegos.json). */
   urlRemota = '';
 
@@ -58,7 +51,7 @@ export class CatalogoJsonComponent {
     }
   }
 
-  /** Cuarta fuente: JSON Server. Requiere tener corriendo `npm run api` en otra terminal. */
+  /** Cuarta fuente: JSON Server local o el backend del contenedor. */
   cargarJsonServer(): void {
     this.consultar('JSON Server', this.json.urlApi, this.json.obtenerJuegosApi());
   }
@@ -71,15 +64,8 @@ export class CatalogoJsonComponent {
     this.cargando.set(true);
     this.json.obtenerCarta(id).subscribe({
       next: c => { this.carta.set(c); this.cargando.set(false); },
-      error: () => this.fallar()
+      error: error => this.fallar(error)
     });
-  }
-
-  /** Agrega al carrito igual que en Ofertas: solo clientes con sesión iniciada.
-   * @param id Identificador del juego. */
-  agregar(id: number): void {
-    if (!this.sesion.esCliente) { this.router.navigateByUrl('/login'); return; }
-    this.aviso.set(this.carrito.agregar(id) ? 'Juego agregado al carrito de demostración.' : 'Sin stock disponible.');
   }
 
   /** Limpia el estado para que no se confundan datos de la fuente anterior con la nueva. */
@@ -87,16 +73,25 @@ export class CatalogoJsonComponent {
     this.fuente.set(fuente);
     this.url.set(url);
     this.error.set('');
-    this.aviso.set('');
     this.juegos.set([]);
     this.carta.set(null);
     this.consultado.set(true);
   }
 
-  private fallar(): void {
-    this.error.set(this.fuente() === 'JSON Server'
-      ? 'No se pudo conectar con JSON Server. ¿Está corriendo npm run api en otra terminal?'
-      : 'No se pudo obtener la información. Revisa la URL y la pestaña Network.');
+  private fallar(error: unknown): void {
+    if (error instanceof HttpErrorResponse && error.status === 0) {
+      this.error.set(this.fuente() === 'JSON Server'
+        ? 'No se pudo conectar con JSON Server. Verifica que el backend esté disponible.'
+        : 'No se pudo conectar con la fuente externa. Revisa tu conexión.');
+    } else if (error instanceof HttpErrorResponse && error.status === 200) {
+      this.error.set('La fuente devolvió JSON inválido o con un formato inesperado.');
+    } else if (error instanceof HttpErrorResponse) {
+      this.error.set(`La fuente respondió con HTTP ${error.status}.`);
+    } else if (error instanceof Error) {
+      this.error.set(`No se pudo procesar la respuesta: ${error.message}`);
+    } else {
+      this.error.set('No se pudo obtener la información de la fuente.');
+    }
     this.cargando.set(false);
   }
 
@@ -107,7 +102,7 @@ export class CatalogoJsonComponent {
     this.cargando.set(true);
     peticion.subscribe({
       next: datos => { this.juegos.set(datos); this.cargando.set(false); },
-      error: () => this.fallar()
+      error: error => this.fallar(error)
     });
   }
 }

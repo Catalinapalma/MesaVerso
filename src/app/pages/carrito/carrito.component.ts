@@ -23,6 +23,7 @@ export class CarritoComponent implements OnInit {
   private readonly personas = inject(PersonasService);
   private readonly router = inject(Router);
   mensaje = '';
+  procesandoPago = false;
 
   readonly formulario = this.fb.nonNullable.group({
     despacho: [''],
@@ -49,19 +50,19 @@ export class CarritoComponent implements OnInit {
 
   /** Evento Pagar: revisa el stock, confirma el pedido simulado y va a la página de confirmación.
    * @returns Nada; si algo falla, muestra un mensaje en la pantalla. */
-  pagar(): void {
+  async pagar(): Promise<void> {
     this.formulario.markAllAsTouched();
     if (this.formulario.invalid) { this.mensaje = 'Selecciona un medio de pago.'; return; }
-    const sinStock = this.carrito.productoSinStock();
-    if (sinStock) {
-      this.mensaje = `No hay unidades suficientes de ${sinStock}. Ajusta la cantidad en el carrito.`;
-      return;
-    }
     const { despacho, pago } = this.formulario.getRawValue();
-    if (!this.carrito.confirmar(this.sesion.correo, despacho, pago)) {
-      this.mensaje = 'El carrito está vacío.';
-      return;
+    this.mensaje = '';
+    this.procesandoPago = true;
+    try {
+      await this.carrito.confirmar(this.sesion.correo, despacho, pago);
+      await this.router.navigateByUrl('/confirmacion');
+    } catch (error) {
+      this.mensaje = error instanceof Error ? error.message : 'No se pudo confirmar la compra.';
+    } finally {
+      this.procesandoPago = false;
     }
-    this.router.navigateByUrl('/confirmacion');
   }
 }

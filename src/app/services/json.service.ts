@@ -4,6 +4,7 @@ import { Observable, map, timeout } from 'rxjs';
 import { Juego } from '../models/juego';
 import { CartaExterna } from '../models/datos-json';
 import { leerCarta, validarJuegos } from '../models/validar-json';
+import { API_JUEGOS_URL } from '../config/api.config';
 
 /** S7 · Único lugar que conoce las URL de los datos externos. Los componentes solo se suscriben.
  * Cada método hace un GET con HttpClient y devuelve un Observable (la respuesta llega después). */
@@ -13,8 +14,8 @@ export class JsonService {
 
   /** Ruta relativa: el archivo vive en public/assets/data y se sirve junto con la app. */
   readonly urlJuegos = 'assets/data/juegos.json';
-  /** API propia simulada con JSON Server (npm run api). Lee la colección "juegos" de db.json. */
-  readonly urlApi = 'http://127.0.0.1:3000/juegos';
+  /** Ruta relativa al catálogo JSON Server, compartida con el catálogo operativo. */
+  readonly urlApi = API_JUEGOS_URL;
   /** API pública externa (solo lectura): PokéAPI, usada como "carta del día". */
   readonly urlCartas = 'https://pokeapi.co/api/v2/pokemon';
 
@@ -31,7 +32,7 @@ export class JsonService {
     return this.http.get<unknown>(url).pipe(timeout(10000), map(validarJuegos));
   }
 
-  /** GET a la API propia (JSON Server). Mismo contrato Juego; en S8 también permitirá POST, PUT y DELETE.
+  /** GET demostrativo a la API propia (JSON Server), con el contrato Juego.
    * @returns Observable con la lista de juegos validada. */
   obtenerJuegosApi(): Observable<Juego[]> {
     return this.http.get<unknown>(this.urlApi).pipe(timeout(10000), map(validarJuegos));

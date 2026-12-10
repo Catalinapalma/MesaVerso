@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "ng": "ng",
-    "start": "ng serve --open",
+    "start": "ng serve --open --proxy-config proxy.conf.json",
     "build": "ng build",
     "test": "ng test",
     "doc": "compodoc -p tsconfig.json -d documentation",
@@ -38,5 +38,5 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.9.3"
   },
-  "description": "MesaVerso S7: consumo de JSON y APIs sobre el front de S6"
+  "description": "MesaVerso: tienda Angular con catálogo centralizado en JSON Server"
 }

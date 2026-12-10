@@ -7,6 +7,66 @@ import { CartaExterna } from './datos-json';
 const esObjeto = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 const esTexto = (x: unknown): x is string => typeof x === 'string' && x.trim() !== '';
 const esNumero = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
+const esEnteroPositivo = (x: unknown): x is number => esNumero(x) && Number.isInteger(x) && x > 0;
+const esStockValido = (x: unknown): x is number => esNumero(x) && Number.isInteger(x) && x >= 0;
+
+/** Acepta una URL HTTP(S) absoluta o una imagen local dentro de public/img. */
+export function esImagenValida(valor: unknown): valor is string {
+  if (!esTexto(valor)) return false;
+  const rutaLocal = valor.startsWith('/') ? valor.slice(1) : valor;
+  if (/^img\/[A-Za-z0-9._/-]+$/.test(rutaLocal)
+    && !rutaLocal.split('/').some(parte => parte === '.' || parte === '..')) return true;
+  try {
+    const url = new URL(valor);
+    return (url.protocol === 'http:' || url.protocol === 'https:') && url.hostname.length > 0;
+  } catch {
+    return false;
+  }
+}
+
+/** Valida un registro de juego completo recibido o enviado por la API.
+ * @param datos Valor recibido desde JSON Server u otro JSON.
+ * @returns El juego validado.
+ * @throws Error si algún campo no cumple el contrato. */
+export function validarJuego(datos: unknown): Juego {
+  if (!esObjeto(datos)) throw new Error('Un juego no tiene el formato esperado.');
+  const id = datos['id'];
+  const nombre = datos['nombre'];
+  const categoria = datos['categoria'];
+  const precio = datos['precio'];
+  const precioOferta = datos['precioOferta'];
+  const stock = datos['stock'];
+  const imagen = datos['imagen'];
+  const descripcion = datos['descripcion'];
+  if (!esEnteroPositivo(id) || !esTexto(nombre) || !esTexto(categoria)
+    || !esEnteroPositivo(precio)
+    || !(precioOferta === null || (esEnteroPositivo(precioOferta) && precioOferta < precio))
+    || !esStockValido(stock) || !esImagenValida(imagen) || !esTexto(descripcion)) {
+    throw new Error('Un juego no tiene el formato esperado: revisa ID, precios, descuento y stock.');
+  }
+  return { id, nombre, categoria, precio, precioOferta, stock, imagen, descripcion };
+}
+
+/** Valida los campos editables antes de crear un producto.
+ * @param datos Valor del formulario.
+ * @returns Los datos tipados sin ID, que será asignado por JSON Server.
+ * @throws Error si los campos no cumplen el contrato. */
+export function validarNuevoJuego(datos: unknown): Omit<Juego, 'id'> {
+  if (!esObjeto(datos)) throw new Error('Los datos del juego no tienen el formato esperado.');
+  const nombre = datos['nombre'];
+  const categoria = datos['categoria'];
+  const precio = datos['precio'];
+  const precioOferta = datos['precioOferta'];
+  const stock = datos['stock'];
+  const imagen = datos['imagen'];
+  const descripcion = datos['descripcion'];
+  if (!esTexto(nombre) || !esTexto(categoria) || !esEnteroPositivo(precio)
+    || !(precioOferta === null || (esEnteroPositivo(precioOferta) && precioOferta < precio))
+    || !esStockValido(stock) || !esImagenValida(imagen) || !esTexto(descripcion)) {
+    throw new Error('Los datos del juego no son válidos: revisa precios, descuento y stock.');
+  }
+  return { nombre, categoria, precio, precioOferta, stock, imagen, descripcion };
+}
 
 /** Comprueba que el texto sea una URL https válida (la que se publica en GitHub Pages).
  * @param texto URL escrita por la persona.
@@ -25,15 +85,13 @@ export function validarUrlRemota(texto: string): string {
  * @throws Error si la raíz no es una lista o algún juego tiene campos inválidos. */
 export function validarJuegos(datos: unknown): Juego[] {
   if (!Array.isArray(datos)) throw new Error('El archivo de juegos debe contener una lista.');
-  return datos.map(j => {
-    if (!esObjeto(j) || !esNumero(j['id']) || !esTexto(j['nombre']) || !esTexto(j['categoria'])
-      || !esNumero(j['precio']) || j['precio'] <= 0
-      || !(j['precioOferta'] === null || (esNumero(j['precioOferta']) && j['precioOferta'] > 0 && j['precioOferta'] < j['precio']))
-      || !esNumero(j['stock']) || j['stock'] < 0 || !esTexto(j['imagen']) || !esTexto(j['descripcion'])) {
-      throw new Error('Un juego no tiene el formato esperado.');
-    }
-    return j as unknown as Juego;
-  });
+  const juegos = datos.map(validarJuego);
+  const ids = new Set<number>();
+  for (const juego of juegos) {
+    if (ids.has(juego.id)) throw new Error(`El ID ${juego.id} está duplicado.`);
+    ids.add(juego.id);
+  }
+  return juegos;
 }
 
 /** Transforma la respuesta de PokéAPI en solo lo que se muestra (nombre e imagen).

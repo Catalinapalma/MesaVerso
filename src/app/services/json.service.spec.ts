@@ -36,10 +36,10 @@ describe('JsonService · consumo de JSON (S7)', () => {
     expect(n).toBe(0);
   });
 
-  it('obtenerJuegosApi hace GET a JSON Server local', () => {
+  it('obtenerJuegosApi usa la ruta relativa del proxy para JSON Server', () => {
     let n = 0;
     servicio.obtenerJuegosApi().subscribe(j => n = j.length);
-    const req = http.expectOne('http://127.0.0.1:3000/juegos');
+    const req = http.expectOne('/api/juegos');
     expect(req.request.method).toBe('GET');
     req.flush([JUEGO]);
     expect(n).toBe(1);
@@ -54,6 +54,11 @@ describe('JsonService · consumo de JSON (S7)', () => {
     servicio.obtenerJuegos().subscribe({ error: e => error = e });
     http.expectOne('assets/data/juegos.json').flush({ id: 1 });
     expect(error).toBeDefined();
+  });
+
+  it('rechaza identificadores duplicados y stock no entero', () => {
+    expect(() => validarJuegos([JUEGO, { ...JUEGO }])).toThrowError(/duplicado/);
+    expect(() => validarJuegos([{ ...JUEGO, stock: 1.5 }])).toThrowError(/stock/);
   });
 
   it('acepta precioOferta null (juego sin descuento)', () => {
