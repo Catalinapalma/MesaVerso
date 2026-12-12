@@ -66,6 +66,25 @@ describe('AdminComponent · imagen de productos', () => {
     expect(componente.mensaje).toContain('creado');
   });
 
+  it('guarda sin oferta cuando el input numérico opcional se vacía', () => {
+    completarFormulario('');
+    fixture.detectChanges();
+    const precioOferta: HTMLInputElement = fixture.nativeElement.querySelector('#nOferta');
+    precioOferta.value = '';
+    precioOferta.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    expect(componente.formulario.valid).toBeTrue();
+    expect(componente.formulario.controls.precioOferta.value).toBeNull();
+
+    componente.guardarJuego();
+    const request = http.expectOne('/api/juegos');
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body.precioOferta).toBeNull();
+    request.flush({ ...request.request.body, id: 14 });
+    expect(componente.mensaje).toContain('creado');
+  });
+
   it('conserva una imagen local al editar y envía la nueva URL mediante PUT', () => {
     const catalogo = TestBed.inject(CatalogoService);
     catalogo.cargar().subscribe();

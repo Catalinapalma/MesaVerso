@@ -126,7 +126,7 @@ export class AdminComponent implements OnInit {
       return;
     }
     const v = this.formulario.getRawValue();
-    const oferta = String(v.precioOferta).trim();
+    const oferta = String(v.precioOferta ?? '').trim();
     const datos = {
       nombre: v.nombre,
       categoria: v.categoria,

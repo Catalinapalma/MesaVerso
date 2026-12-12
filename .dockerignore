@@ -1,0 +1,13 @@
+node_modules
+dist
+.angular
+out-tsc
+documentation
+coverage
+.git
+.vscode
+*.log
+data
+seed
+postman
+publicar

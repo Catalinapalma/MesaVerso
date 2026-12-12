@@ -107,3 +107,14 @@ Son cuentas ficticias para la evaluación. Los roles se simulan en el navegador;
 - Documentación Compodoc generada: carpeta `documentation/`.
 
 El despliegue Docker Lab se preparará en una etapa posterior; aún no se publican imágenes ni se realizan despliegues externos.
+
+## Docker (Semana 8)
+Requisitos: Docker Desktop iniciado.
+1. `npm install`
+2. `docker compose config` (valida el archivo)
+3. `docker compose up -d --build`
+4. Abre http://localhost:8080 y prueba el CRUD de juegos.
+5. Los datos se guardan en `data/db.json` (volumen montado). Para reiniciar la API, usa `seed/db.inicial.json` como respaldo.
+6. Para detener: `docker compose down`.
+
+La API queda en el servicio `api` (JSON Server, puerto 3000) y el front en `web` (nginx, puerto 80 dentro del contenedor y 8080 en tu equipo). El navegador llama a `/api/juegos`, y nginx lo reenvía a `api:3000/juegos`.
