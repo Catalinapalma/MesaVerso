@@ -7,8 +7,11 @@ import { CatalogoService } from '../../services/catalogo.service';
 import { PersonasService } from '../../services/personas.service';
 import { SesionService } from '../../services/sesion.service';
 
-/** S5 · Datos de pago con FORMULARIO REACTIVO. El medio de pago es obligatorio;
- * la dirección de despacho es opcional. El pago sigue siendo simulado. */
+/**
+ * S5 · Datos de pago con FORMULARIO REACTIVO. El medio de pago es obligatorio;
+ * la dirección de despacho es opcional. El pago sigue siendo simulado.
+ * La compra delega al servicio la validación y actualización remota del inventario.
+ */
 @Component({
   selector: 'app-carrito',
   standalone: true,
@@ -48,8 +51,12 @@ export class CarritoComponent implements OnInit {
    * @returns Nada. */
   vaciar(): void { this.carrito.vaciar(); }
 
-  /** Evento Pagar: revisa el stock, confirma el pedido simulado y va a la página de confirmación.
-   * @returns Nada; si algo falla, muestra un mensaje en la pantalla. */
+  /**
+   * Valida el formulario, inicia la confirmación y navega al finalizar. Mientras
+   * espera mantiene `procesandoPago` activo; los errores del catálogo o del pedido
+   * se muestran en la página y el indicador se libera en todos los casos.
+   * @returns Promesa que termina cuando se confirma el pedido o se muestra el error.
+   */
   async pagar(): Promise<void> {
     this.formulario.markAllAsTouched();
     if (this.formulario.invalid) { this.mensaje = 'Selecciona un medio de pago.'; return; }

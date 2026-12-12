@@ -12,8 +12,13 @@ import { PersonasService } from '../../services/personas.service';
 import { SesionService } from '../../services/sesion.service';
 import { StorageService } from '../../services/storage.service';
 
-/** S4 · Panel del administrador con pestañas. Cada pestaña es un bloque *ngIf;
- * cada tabla es un *ngFor. Los mantenedores de S3 (crear, editar, eliminar) se conservan. */
+/**
+ * S4 · Panel del administrador con pestañas. Cada pestaña es un bloque *ngIf;
+ * cada tabla es un *ngFor. Los mantenedores de S3 (crear, editar, eliminar) se conservan.
+ * Este panel administra productos, inventario, clientes, usuarios y pedidos.
+ * Las escrituras del catálogo esperan la confirmación de JSON Server y muestran
+ * estados de carga o errores sin cambiar el diseño de las pestañas.
+ */
 @Component({
   selector: 'app-admin',
   standalone: true,
@@ -40,8 +45,11 @@ export class AdminComponent implements OnInit {
 
   private readonly fb = inject(FormBuilder);
 
-  /** S5 · Formulario reactivo del producto nuevo. El precio de oferta es opcional,
-   * pero si existe debe ser menor que el precio normal (validador de grupo). */
+  /**
+   * S5 · Formulario reactivo del producto nuevo. El precio de oferta es opcional,
+   * pero si existe debe ser menor que el precio normal (validador de grupo).
+   * También se utiliza para edición y mantiene las validaciones de sus campos.
+   */
   readonly formulario = this.fb.nonNullable.group({
     nombre: ['', [Validators.required, noSoloEspacios]],
     categoria: ['Estrategia', [Validators.required]],
@@ -52,20 +60,25 @@ export class AdminComponent implements OnInit {
     descripcion: ['', [Validators.required, noSoloEspacios]]
   }, { validators: ofertaMenorQueNormal });
 
-  /** Devuelve el mensaje de error de un campo, o cadena vacía si no hay error que mostrar.
+  /**
+   * Devuelve el mensaje de validación visible para un campo.
    * @param campo Nombre del control dentro del formulario.
    * @param etiqueta Texto que aparece en el mensaje.
-   * @returns Mensaje de error o cadena vacía. */
+   * @returns Mensaje de error o cadena vacía si el campo aún no debe mostrarlo.
+   */
   mensajeDe(campo: string, etiqueta: string): string {
     return mensajeError(this.formulario.get(campo), etiqueta);
   }
 
-  /** URL que se muestra en la vista previa; la imagen local predeterminada se usa si el campo está vacío. */
+  /**
+   * URL de la vista previa; usa la imagen local predeterminada cuando el campo está
+   * vacío y normaliza las rutas locales para que funcionen desde el panel.
+   */
   get vistaPreviaImagen(): string {
     return this.catalogo.imagenUrl(this.formulario.controls.imagen.value || IMAGEN_JUEGO_PREDETERMINADA);
   }
 
-  /** Carga los datos al entrar al panel. */
+  /** Carga las listas locales al entrar al panel; el catálogo se comparte como Signal. */
   ngOnInit(): void { this.refrescar(); }
 
   /** Vuelve a leer los datos locales de clientes, usuarios y pedidos.
@@ -84,7 +97,8 @@ export class AdminComponent implements OnInit {
   /** Suma o resta unidades al stock mediante PUT.
    * @param juego Juego a modificar.
    * @param delta Unidades a sumar (negativo para restar).
-   * @returns Nada; actualiza el catálogo cuando el backend confirma el cambio. */
+   * @returns Nada; actualiza el catálogo cuando el backend confirma el cambio.
+   * Si falla, muestra el error y vuelve a consultar el catálogo. */
   stock(juego: Juego, delta: number): void {
     this.mensaje = '';
     this.error = '';
@@ -102,7 +116,8 @@ export class AdminComponent implements OnInit {
 
   /** Elimina un juego del catálogo mediante DELETE.
    * @param id Identificador del juego.
-   * @returns Nada; informa éxito solo después de la respuesta HTTP. */
+   * @returns Nada; informa éxito solo después de la respuesta HTTP.
+   * Si falla, presenta el error y recarga el catálogo. */
   eliminarJuego(id: number): void {
     this.mensaje = '';
     this.error = '';
@@ -118,7 +133,13 @@ export class AdminComponent implements OnInit {
     });
   }
 
-  /** Evento Enviar del producto: valida y espera la respuesta POST o PUT. */
+  /**
+   * Evento Enviar del producto: valida y espera la respuesta POST o PUT. El campo
+   * de oferta vacío (incluido el `null` que puede producir el input
+   * numérico) se normaliza a `null`; una imagen vacía usa el recurso predeterminado.
+   * El éxito solo se muestra después de la respuesta y los errores se presentan en
+   * el panel mientras se recarga el catálogo.
+   */
   guardarJuego(): void {
     this.formulario.markAllAsTouched();
     if (this.formulario.invalid) {
@@ -158,6 +179,7 @@ export class AdminComponent implements OnInit {
   }
 
   /** Carga un juego existente en el formulario para modificarlo.
+   * El valor `null` de oferta se presenta como campo vacío para mantenerla opcional.
    * @param juego Juego que se quiere editar.
    * @returns Nada; deja el formulario con los datos del juego y guarda su ID. */
   editar(juego: Juego): void {
@@ -191,6 +213,8 @@ export class AdminComponent implements OnInit {
   eliminarUsuario(id: number): void { this.personas.eliminarUsuario(id); this.refrescar(); }
 
   /** Borra los cambios de demostración y vuelve a los datos iniciales.
+   * Restaura el catálogo por REST y limpia los datos locales de demostración solo
+   * después de que la sincronización del catálogo termina correctamente.
    * @returns Nada; muestra un mensaje de confirmación. */
   restablecer(): void {
     if (!window.confirm('Se restaurarán los productos de JSON Server y se borrarán los datos de demostración locales. ¿Continuar?')) return;
@@ -211,12 +235,14 @@ export class AdminComponent implements OnInit {
     });
   }
 
+  /** Recarga el catálogo compartido después de una operación fallida. */
   private recargarCatalogo(): void {
     this.catalogo.cargar().subscribe({
       error: error => console.error('No se pudo actualizar el catálogo después de un error:', error)
     });
   }
 
+  /** Obtiene un mensaje legible para mostrar un error de operación. */
   private mensajeDeError(error: unknown): string {
     return error instanceof Error ? error.message : 'No se pudo completar la operación del catálogo.';
   }

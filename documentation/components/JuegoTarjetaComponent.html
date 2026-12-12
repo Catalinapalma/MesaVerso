@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>mesaverso-s6 documentation</title>
+        <title>mesaverso-s7 documentation</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -78,7 +78,7 @@
 
         <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
                <div class="d-flex">
-                    <a href="../" class="navbar-brand">mesaverso-s6 documentation</a>
+                    <a href="../" class="navbar-brand">mesaverso-s7 documentation</a>
                     <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
                </div>
         </div>
@@ -228,6 +228,9 @@ recibe el juego desde la página padre; @Output avisa cuando se presiona &quot;A
                     <h4>Used by</h4>
                         <ul class="list-unstyled relationships-list">
                                 <li>
+                                            <code><a href="../components/CatalogoJsonComponent.html" target="_self" >CatalogoJsonComponent</a></code>
+                                </li>
+                                <li>
                                             <code><a href="../components/CategoriaComponent.html" target="_self" >CategoriaComponent</a></code>
                                 </li>
                                 <li>
@@ -287,6 +290,9 @@ recibe el juego desde la página padre; @Output avisa cuando se presiona &quot;A
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#juego" >juego</a>
                             </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">I</span><a href="#soloLectura" >soloLectura</a>
+                            </li>
                         </ul>
                     </td>
                 </tr>
@@ -343,6 +349,32 @@ recibe el juego desde la página padre; @Output avisa cuando se presiona &quot;A
                         </tr>
             </tbody>
         </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="soloLectura"></a>
+                        <b>soloLectura</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/juego-tarjeta/juego-tarjeta.component.ts:17</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
 </section>
 
     <section data-compodoc="block-outputs">
@@ -363,7 +395,7 @@ recibe el juego desde la página padre; @Output avisa cuando se presiona &quot;A
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/components/juego-tarjeta/juego-tarjeta.component.ts:17</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/components/juego-tarjeta/juego-tarjeta.component.ts:18</a></div>
                             </td>
                         </tr>
             </tbody>
@@ -403,7 +435,7 @@ recibe el juego desde la página padre; @Output avisa cuando se presiona &quot;A
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/components/juego-tarjeta/juego-tarjeta.component.ts:18</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/juego-tarjeta/juego-tarjeta.component.ts:19</a></div>
                         </td>
                     </tr>
 
@@ -432,6 +464,7 @@ import { CatalogoService } from &#x27;../../services/catalogo.service&#x27;;
 })
 export class JuegoTarjetaComponent {
   @Input({ required: true }) juego!: Juego;
+  @Input() soloLectura &#x3D; false;
   @Output() agregarAlCarrito &#x3D; new EventEmitter&lt;number&gt;();
   readonly catalogo &#x3D; inject(CatalogoService);
 }
@@ -442,7 +475,8 @@ export class JuegoTarjetaComponent {
         <pre class="line-numbers"><code class="language-html">&lt;!-- Misma estructura de tarjeta que la versión S3 (article.game-card con portada y precio tachado) --&gt;
 &lt;article class&#x3D;&quot;game-card h-100&quot;&gt;
   &lt;div class&#x3D;&quot;cover&quot;&gt;
-    &lt;img [src]&#x3D;&quot;juego.imagen&quot; [alt]&#x3D;&quot;&#x27;Ilustración de &#x27; + juego.nombre&quot; loading&#x3D;&quot;lazy&quot;&gt;
+    &lt;img [src]&#x3D;&quot;catalogo.imagenUrl(juego.imagen)&quot; [alt]&#x3D;&quot;&#x27;Ilustración de &#x27; + juego.nombre&quot; loading&#x3D;&quot;lazy&quot;
+      (error)&#x3D;&quot;catalogo.manejarErrorImagen($event)&quot;&gt;
     &lt;span class&#x3D;&quot;cover-sale&quot; *ngIf&#x3D;&quot;juego.precioOferta !&#x3D;&#x3D; null&quot;&gt;-{{catalogo.descuentoPorcentaje(juego)}}%&lt;/span&gt;
   &lt;/div&gt;
   &lt;div class&#x3D;&quot;game-info d-flex flex-column&quot;&gt;
@@ -458,7 +492,7 @@ export class JuegoTarjetaComponent {
     &lt;p class&#x3D;&quot;stock-line mt-2 mb-2&quot;&gt;Stock: {{juego.stock}}&lt;/p&gt;
     &lt;div class&#x3D;&quot;d-flex gap-2 flex-wrap&quot;&gt;
       &lt;a class&#x3D;&quot;btn btn-outline-primary btn-sm&quot; [routerLink]&#x3D;&quot;[&#x27;/juego&#x27;, juego.id]&quot;&gt;Ver detalle&lt;/a&gt;
-      &lt;button class&#x3D;&quot;btn btn-cart btn-sm&quot; type&#x3D;&quot;button&quot; [disabled]&#x3D;&quot;juego.stock &lt;&#x3D; 0&quot;
+      &lt;button class&#x3D;&quot;btn btn-cart btn-sm&quot; type&#x3D;&quot;button&quot; *ngIf&#x3D;&quot;!soloLectura&quot; [disabled]&#x3D;&quot;juego.stock &lt;&#x3D; 0&quot;
         (click)&#x3D;&quot;agregarAlCarrito.emit(juego.id)&quot;&gt;Agregar&lt;/button&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -492,8 +526,8 @@ export class JuegoTarjetaComponent {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><!-- Misma estructura de tarjeta que la versión S3 (article.game-card con portada y precio tachado) --><article class="game-card h-100">  <div class="cover">    <img [src]="juego.imagen" [alt]="\'Ilustración de \' + juego.nombre" loading="lazy">    <span class="cover-sale" *ngIf="juego.precioOferta !== null">-{{catalogo.descuentoPorcentaje(juego)}}%</span>  </div>  <div class="game-info d-flex flex-column">    <h3>{{juego.nombre}}</h3>    <p>{{juego.descripcion}}</p>    <div class="price-line mt-auto">      <span class="discount" *ngIf="juego.precioOferta !== null">-{{catalogo.descuentoPorcentaje(juego)}}%</span>      <div class="prices">        <span class="old-price" *ngIf="juego.precioOferta !== null">{{catalogo.moneda(juego.precio)}}</span>        <strong>{{catalogo.moneda(catalogo.precioFinal(juego))}}</strong>      </div>    </div>    <p class="stock-line mt-2 mb-2">Stock: {{juego.stock}}</p>    <div class="d-flex gap-2 flex-wrap">      <a class="btn btn-outline-primary btn-sm" [routerLink]="[\'/juego\', juego.id]">Ver detalle</a>      <button class="btn btn-cart btn-sm" type="button" [disabled]="juego.stock <= 0"        (click)="agregarAlCarrito.emit(juego.id)">Agregar</button>    </div>  </div></article></div>'
-    var COMPONENTS = [{'name': 'AdminComponent', 'selector': 'app-admin'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CategoriaComponent', 'selector': 'app-categoria'},{'name': 'CategoriasComponent', 'selector': 'app-categorias'},{'name': 'ConfirmacionComponent', 'selector': 'app-confirmacion'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'EncabezadoComponent', 'selector': 'app-encabezado'},{'name': 'HistorialComponent', 'selector': 'app-historial'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'JuegoTarjetaComponent', 'selector': 'app-juego-tarjeta'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'OfertasComponent', 'selector': 'app-ofertas'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'RecuperarComponent', 'selector': 'app-recuperar'},{'name': 'RegistroComponent', 'selector': 'app-registro'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'}];
+        var COMPONENT_TEMPLATE = '<div><!-- Misma estructura de tarjeta que la versión S3 (article.game-card con portada y precio tachado) --><article class="game-card h-100">  <div class="cover">    <img [src]="catalogo.imagenUrl(juego.imagen)" [alt]="\'Ilustración de \' + juego.nombre" loading="lazy"      (error)="catalogo.manejarErrorImagen($event)">    <span class="cover-sale" *ngIf="juego.precioOferta !== null">-{{catalogo.descuentoPorcentaje(juego)}}%</span>  </div>  <div class="game-info d-flex flex-column">    <h3>{{juego.nombre}}</h3>    <p>{{juego.descripcion}}</p>    <div class="price-line mt-auto">      <span class="discount" *ngIf="juego.precioOferta !== null">-{{catalogo.descuentoPorcentaje(juego)}}%</span>      <div class="prices">        <span class="old-price" *ngIf="juego.precioOferta !== null">{{catalogo.moneda(juego.precio)}}</span>        <strong>{{catalogo.moneda(catalogo.precioFinal(juego))}}</strong>      </div>    </div>    <p class="stock-line mt-2 mb-2">Stock: {{juego.stock}}</p>    <div class="d-flex gap-2 flex-wrap">      <a class="btn btn-outline-primary btn-sm" [routerLink]="[\'/juego\', juego.id]">Ver detalle</a>      <button class="btn btn-cart btn-sm" type="button" *ngIf="!soloLectura" [disabled]="juego.stock <= 0"        (click)="agregarAlCarrito.emit(juego.id)">Agregar</button>    </div>  </div></article></div>'
+    var COMPONENTS = [{'name': 'AdminComponent', 'selector': 'app-admin'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CatalogoJsonComponent', 'selector': 'app-catalogo-json'},{'name': 'CategoriaComponent', 'selector': 'app-categoria'},{'name': 'CategoriasComponent', 'selector': 'app-categorias'},{'name': 'ConfirmacionComponent', 'selector': 'app-confirmacion'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'EncabezadoComponent', 'selector': 'app-encabezado'},{'name': 'HistorialComponent', 'selector': 'app-historial'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'JuegoTarjetaComponent', 'selector': 'app-juego-tarjeta'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'OfertasComponent', 'selector': 'app-ofertas'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'RecuperarComponent', 'selector': 'app-recuperar'},{'name': 'RegistroComponent', 'selector': 'app-registro'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'JuegoTarjetaComponent'};
 </script>

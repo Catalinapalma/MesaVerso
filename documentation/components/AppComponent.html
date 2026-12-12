@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>mesaverso-s6 documentation</title>
+        <title>mesaverso-s7 documentation</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -78,7 +78,7 @@
 
         <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
                <div class="d-flex">
-                    <a href="../" class="navbar-brand">mesaverso-s6 documentation</a>
+                    <a href="../" class="navbar-brand">mesaverso-s7 documentation</a>
                     <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
                </div>
         </div>
@@ -128,6 +128,10 @@
                 role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
         </li>
         <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
             <a href="#source" class="nav-link"
                 role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
         </li>
@@ -157,6 +161,12 @@ El encabezado se escribe UNA vez aquí (en S3 estaba copiado en 15 HTML).</p>
     </p>
 
 
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
 
     <p class="comment">
         <h3>Example</h3>
@@ -193,6 +203,8 @@ El encabezado se escribe UNA vez aquí (en S3 estaba copiado en 15 HTML).</p>
             <tr>
                 <td class="col-md-3">imports</td>
                 <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
                         <div>        <code><a href="https://angular.dev/api/router/RouterOutlet" target="_blank" >RouterOutlet</a></code>
 </div>
                         <div>        <code><a href="../components/EncabezadoComponent.html" target="_self" >EncabezadoComponent</a></code>
@@ -241,10 +253,16 @@ El encabezado se escribe UNA vez aquí (en S3 estaba copiado en 15 HTML).</p>
                     <h4>Depends on</h4>
                         <ul class="list-unstyled relationships-list">
                                 <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
                                             <code><a href="https://angular.dev/api/router/RouterOutlet" target="_blank" >RouterOutlet</a></code>
                                 </li>
                                 <li>
                                             <code><a href="../components/EncabezadoComponent.html" target="_self" >EncabezadoComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
                                 </li>
                         </ul>
                 </div>
@@ -252,23 +270,212 @@ El encabezado se escribe UNA vez aquí (en S3 estaba copiado en 15 HTML).</p>
         </section>
 </div>
 
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#catalogo" >catalogo</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#recargarCatalogo" >recargarCatalogo</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="19"
+                                    class="link-to-prism">src/app/app.component.ts:19</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="recargarCatalogo"></a>
+                    <span class="name">
+                        <span ><b>recargarCatalogo</b></span>
+                        <a href="#recargarCatalogo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>recargarCatalogo()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="23"
+                                    class="link-to-prism">src/app/app.component.ts:23</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="catalogo"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>catalogo</b></span>
+                        <a href="#catalogo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(CatalogoService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/app.component.ts:17</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { CommonModule } from &#x27;@angular/common&#x27;;
+import { Component, OnInit, inject } from &#x27;@angular/core&#x27;;
 import { RouterOutlet } from &#x27;@angular/router&#x27;;
 import { EncabezadoComponent } from &#x27;./components/encabezado/encabezado.component&#x27;;
+import { CatalogoService } from &#x27;./services/catalogo.service&#x27;;
 
 /** S4 · Componente raíz: la carcasa que queda fija mientras cambia la página.
  * El encabezado se escribe UNA vez aquí (en S3 estaba copiado en 15 HTML). */
 @Component({
   selector: &#x27;app-root&#x27;,
   standalone: true,
-  imports: [RouterOutlet, EncabezadoComponent],
+  imports: [CommonModule, RouterOutlet, EncabezadoComponent],
   templateUrl: &#x27;./app.component.html&#x27;,
   styleUrl: &#x27;./app.component.css&#x27;
 })
-export class AppComponent {}
+export class AppComponent implements OnInit {
+  readonly catalogo &#x3D; inject(CatalogoService);
+
+  ngOnInit(): void {
+    this.recargarCatalogo();
+  }
+
+  recargarCatalogo(): void {
+    this.catalogo.cargar().subscribe({
+      error: error &#x3D;&gt; console.error(&#x27;No se pudo cargar el catálogo de MesaVerso:&#x27;, error)
+    });
+  }
+}
 </code></pre>
     </div>
 
@@ -276,6 +483,13 @@ export class AppComponent {}
         <pre class="line-numbers"><code class="language-html">&lt;!-- Encabezado compartido: en S3 estaba copiado en cada HTML. --&gt;
 &lt;app-encabezado&gt;&lt;/app-encabezado&gt;
 &lt;main id&#x3D;&quot;contenido&quot;&gt;
+  &lt;div class&#x3D;&quot;shell&quot;&gt;
+    &lt;p class&#x3D;&quot;notice-demo&quot; *ngIf&#x3D;&quot;catalogo.cargando()&quot; role&#x3D;&quot;status&quot;&gt;Cargando catálogo…&lt;/p&gt;
+    &lt;div class&#x3D;&quot;notice-demo&quot; *ngIf&#x3D;&quot;catalogo.error() as error&quot; role&#x3D;&quot;alert&quot;&gt;
+      {{error}}
+      &lt;button class&#x3D;&quot;btn-mini&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;recargarCatalogo()&quot;&gt;Reintentar&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
   &lt;!-- RouterOutlet reemplaza solo el contenido de la ruta vigente. --&gt;
   &lt;router-outlet&gt;&lt;/router-outlet&gt;
 &lt;/main&gt;
@@ -321,8 +535,8 @@ export class AppComponent {}
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><!-- Encabezado compartido: en S3 estaba copiado en cada HTML. --><app-encabezado></app-encabezado><main id="contenido">  <!-- RouterOutlet reemplaza solo el contenido de la ruta vigente. -->  <router-outlet></router-outlet></main><footer class="site-footer">  <div class="shell">    MESAVERSO © <span id="anio-actual">2026</span>    <span>· Catálogo demostrativo para FullStack II · Precios ficticios</span>  </div></footer></div>'
-    var COMPONENTS = [{'name': 'AdminComponent', 'selector': 'app-admin'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CategoriaComponent', 'selector': 'app-categoria'},{'name': 'CategoriasComponent', 'selector': 'app-categorias'},{'name': 'ConfirmacionComponent', 'selector': 'app-confirmacion'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'EncabezadoComponent', 'selector': 'app-encabezado'},{'name': 'HistorialComponent', 'selector': 'app-historial'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'JuegoTarjetaComponent', 'selector': 'app-juego-tarjeta'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'OfertasComponent', 'selector': 'app-ofertas'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'RecuperarComponent', 'selector': 'app-recuperar'},{'name': 'RegistroComponent', 'selector': 'app-registro'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'}];
+        var COMPONENT_TEMPLATE = '<div><!-- Encabezado compartido: en S3 estaba copiado en cada HTML. --><app-encabezado></app-encabezado><main id="contenido">  <div class="shell">    <p class="notice-demo" *ngIf="catalogo.cargando()" role="status">Cargando catálogo…</p>    <div class="notice-demo" *ngIf="catalogo.error() as error" role="alert">      {{error}}      <button class="btn-mini" type="button" (click)="recargarCatalogo()">Reintentar</button>    </div>  </div>  <!-- RouterOutlet reemplaza solo el contenido de la ruta vigente. -->  <router-outlet></router-outlet></main><footer class="site-footer">  <div class="shell">    MESAVERSO © <span id="anio-actual">2026</span>    <span>· Catálogo demostrativo para FullStack II · Precios ficticios</span>  </div></footer></div>'
+    var COMPONENTS = [{'name': 'AdminComponent', 'selector': 'app-admin'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CatalogoJsonComponent', 'selector': 'app-catalogo-json'},{'name': 'CategoriaComponent', 'selector': 'app-categoria'},{'name': 'CategoriasComponent', 'selector': 'app-categorias'},{'name': 'ConfirmacionComponent', 'selector': 'app-confirmacion'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'EncabezadoComponent', 'selector': 'app-encabezado'},{'name': 'HistorialComponent', 'selector': 'app-historial'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'JuegoTarjetaComponent', 'selector': 'app-juego-tarjeta'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'OfertasComponent', 'selector': 'app-ofertas'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'RecuperarComponent', 'selector': 'app-recuperar'},{'name': 'RegistroComponent', 'selector': 'app-registro'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'AppComponent'};
 </script>

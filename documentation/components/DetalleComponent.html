@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>mesaverso-s6 documentation</title>
+        <title>mesaverso-s7 documentation</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -78,7 +78,7 @@
 
         <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
                <div class="d-flex">
-                    <a href="../" class="navbar-brand">mesaverso-s6 documentation</a>
+                    <a href="../" class="navbar-brand">mesaverso-s7 documentation</a>
                     <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
                </div>
         </div>
@@ -280,7 +280,13 @@ el servicio busca el juego y la vista lo muestra. En S3 existía una página por
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
-                                    <span class="modifier">Optional</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#idJuego" >idJuego</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
                                 <a href="#juego" >juego</a>
                             </li>
                             <li>
@@ -383,8 +389,8 @@ el servicio busca el juego y la vista lo muestra. En S3 existía una página por
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="43"
-                                    class="link-to-prism">src/app/pages/detalle/detalle.component.ts:43</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="48"
+                                    class="link-to-prism">src/app/pages/detalle/detalle.component.ts:48</a></div>
                         </td>
                     </tr>
 
@@ -420,8 +426,8 @@ el servicio busca el juego y la vista lo muestra. En S3 existía una página por
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="36"
-                                    class="link-to-prism">src/app/pages/detalle/detalle.component.ts:36</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="41"
+                                    class="link-to-prism">src/app/pages/detalle/detalle.component.ts:41</a></div>
                         </td>
                     </tr>
 
@@ -457,8 +463,8 @@ el servicio busca el juego y la vista lo muestra. En S3 existía una página por
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="29"
-                                    class="link-to-prism">src/app/pages/detalle/detalle.component.ts:29</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="33"
+                                    class="link-to-prism">src/app/pages/detalle/detalle.component.ts:33</a></div>
                         </td>
                     </tr>
 
@@ -494,8 +500,8 @@ el servicio busca el juego y la vista lo muestra. En S3 existía una página por
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="39"
-                                    class="link-to-prism">src/app/pages/detalle/detalle.component.ts:39</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="44"
+                                    class="link-to-prism">src/app/pages/detalle/detalle.component.ts:44</a></div>
                         </td>
                     </tr>
 
@@ -619,9 +625,42 @@ el servicio busca el juego y la vista lo muestra. En S3 existía una página por
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="idJuego"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>idJuego</b></span>
+                        <a href="#idJuego"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;number | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/pages/detalle/detalle.component.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="juego"></a>
                     <span class="name">
-                            <span class="modifier">Optional</span>
+                            <span class="modifier">Readonly</span>
                         <span ><b>juego</b></span>
                         <a href="#juego"><span class="icon ion-ios-link"></span></a>
                     </span>
@@ -629,13 +668,21 @@ el servicio busca el juego y la vista lo muestra. En S3 existía una página por
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="../interfaces/Juego.html" target="_self" >Juego</a></code>
+                        <i>Type : </i>    <code>unknown</code>
 
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; {
+    const id &#x3D; this.idJuego();
+    return id &#x3D;&#x3D;&#x3D; null ? undefined : this.catalogo.porId(id);
+  })</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/pages/detalle/detalle.component.ts:26</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/pages/detalle/detalle.component.ts:27</a></div>
                         </td>
                     </tr>
 
@@ -666,7 +713,7 @@ el servicio busca el juego y la vista lo muestra. En S3 existía una página por
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/pages/detalle/detalle.component.ts:27</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/pages/detalle/detalle.component.ts:31</a></div>
                         </td>
                     </tr>
 
@@ -806,7 +853,7 @@ el servicio busca el juego y la vista lo muestra. En S3 existía una página por
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnDestroy, OnInit, inject } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnDestroy, OnInit, computed, inject, signal } from &#x27;@angular/core&#x27;;
 import { CommonModule } from &#x27;@angular/common&#x27;;
 import { ActivatedRoute, Router, RouterLink } from &#x27;@angular/router&#x27;;
 import { Subscription } from &#x27;rxjs&#x27;;
@@ -831,12 +878,17 @@ export class DetalleComponent implements OnInit, OnDestroy {
   private readonly router &#x3D; inject(Router);
   private sub?: Subscription;
 
-  juego?: Juego;
+  private readonly idJuego &#x3D; signal&lt;number | null&gt;(null);
+  readonly juego &#x3D; computed(() &#x3D;&gt; {
+    const id &#x3D; this.idJuego();
+    return id &#x3D;&#x3D;&#x3D; null ? undefined : this.catalogo.porId(id);
+  });
   mensaje &#x3D; &#x27;&#x27;;
 
   ngOnInit(): void {
     this.sub &#x3D; this.ruta.paramMap.subscribe(params &#x3D;&gt; {
-      this.juego &#x3D; this.catalogo.porId(Number(params.get(&#x27;id&#x27;)));
+      const id &#x3D; Number(params.get(&#x27;id&#x27;));
+      this.idJuego.set(Number.isInteger(id) &amp;&amp; id &gt; 0 ? id : null);
       this.mensaje &#x3D; &#x27;&#x27;;
     });
   }
@@ -849,9 +901,10 @@ export class DetalleComponent implements OnInit, OnDestroy {
   }
 
   agregar(): void {
-    if (!this.juego) return;
+    const juego &#x3D; this.juego();
+    if (!juego) return;
     if (!this.sesion.esCliente) { this.router.navigateByUrl(&#x27;/login&#x27;); return; }
-    this.mensaje &#x3D; this.carrito.agregar(this.juego.id)
+    this.mensaje &#x3D; this.carrito.agregar(juego.id)
       ? &#x27;Juego agregado al carrito de demostración.&#x27;
       : &#x27;Juego no disponible (sin stock).&#x27;;
   }
@@ -861,7 +914,7 @@ export class DetalleComponent implements OnInit, OnDestroy {
 
     <div class="tab-pane fade " id="templateData">
         <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;section shell&quot;&gt;
-  &lt;ng-container *ngIf&#x3D;&quot;juego as actual; else noEncontrado&quot;&gt;
+  &lt;ng-container *ngIf&#x3D;&quot;juego() as actual; else noEncontrado&quot;&gt;
     &lt;p class&#x3D;&quot;breadcrumb&quot;&gt;
       &lt;a routerLink&#x3D;&quot;/&quot;&gt;Tienda&lt;/a&gt;
       &lt;span aria-hidden&#x3D;&quot;true&quot;&gt;›&lt;/span&gt;
@@ -880,7 +933,8 @@ export class DetalleComponent implements OnInit, OnDestroy {
     &lt;div class&#x3D;&quot;row g-4 align-items-start&quot;&gt;
       &lt;div class&#x3D;&quot;col-12 col-md-5&quot;&gt;
         &lt;div class&#x3D;&quot;detail-cover&quot;&gt;
-          &lt;img [src]&#x3D;&quot;actual.imagen&quot; [alt]&#x3D;&quot;&#x27;Ilustración de &#x27; + actual.nombre&quot; width&#x3D;&quot;1536&quot; height&#x3D;&quot;1024&quot;&gt;
+          &lt;img [src]&#x3D;&quot;catalogo.imagenUrl(actual.imagen)&quot; [alt]&#x3D;&quot;&#x27;Ilustración de &#x27; + actual.nombre&quot; width&#x3D;&quot;1536&quot; height&#x3D;&quot;1024&quot;
+            (error)&#x3D;&quot;catalogo.manejarErrorImagen($event)&quot;&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;div class&#x3D;&quot;col-12 col-md-7&quot;&gt;
@@ -938,8 +992,8 @@ export class DetalleComponent implements OnInit, OnDestroy {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><section class="section shell">  <ng-container *ngIf="juego as actual; else noEncontrado">    <p class="breadcrumb">      <a routerLink="/">Tienda</a>      <span aria-hidden="true">›</span>      <a [routerLink]="[\'/categoria\', slugCategoria(actual.categoria)]">{{actual.categoria}}</a>      <span aria-hidden="true">›</span>      {{actual.nombre}}    </p>    <div class="category-header">      <div>        <span class="eyebrow">{{actual.categoria}}</span>        <h1>{{actual.nombre}}</h1>        <p>{{actual.descripcion}}</p>      </div>      <span class="big-symbol" aria-hidden="true">⚄</span>    </div>    <div class="row g-4 align-items-start">      <div class="col-12 col-md-5">        <div class="detail-cover">          <img [src]="actual.imagen" [alt]="\'Ilustración de \' + actual.nombre" width="1536" height="1024">        </div>      </div>      <div class="col-12 col-md-7">        <div class="register-panel">        <h2 class="section-label">DETALLES DEL JUEGO</h2>        <p>{{actual.descripcion}}</p>        <p class="price-line" *ngIf="actual.precioOferta !== null">          <span class="discount">-{{catalogo.descuentoPorcentaje(actual)}}%</span>          <span class="old-price">{{catalogo.moneda(actual.precio)}}</span>          {{catalogo.moneda(catalogo.precioFinal(actual))}}        </p>        <p class="price-line" *ngIf="actual.precioOferta === null">{{catalogo.moneda(actual.precio)}}</p>        <p class="stock-line">Stock: {{actual.stock}}</p>        <div class="form-buttons">          <button class="cta border-0" type="button" (click)="agregar()" [disabled]="actual.stock <= 0">Agregar al carrito</button>          <a class="cta cta-secondary" [routerLink]="[\'/categoria\', slugCategoria(actual.categoria)]">← Volver a {{actual.categoria}}</a>        </div>        <p class="form-status exito" *ngIf="mensaje" role="status">{{mensaje}}</p>        </div>      </div>    </div>  </ng-container>  <ng-template #noEncontrado>    <h1>El juego no existe</h1>    <p>Revisa el número de la dirección.</p>    <a routerLink="/">Volver al inicio</a>  </ng-template></section></div>'
-    var COMPONENTS = [{'name': 'AdminComponent', 'selector': 'app-admin'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CategoriaComponent', 'selector': 'app-categoria'},{'name': 'CategoriasComponent', 'selector': 'app-categorias'},{'name': 'ConfirmacionComponent', 'selector': 'app-confirmacion'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'EncabezadoComponent', 'selector': 'app-encabezado'},{'name': 'HistorialComponent', 'selector': 'app-historial'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'JuegoTarjetaComponent', 'selector': 'app-juego-tarjeta'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'OfertasComponent', 'selector': 'app-ofertas'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'RecuperarComponent', 'selector': 'app-recuperar'},{'name': 'RegistroComponent', 'selector': 'app-registro'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'}];
+        var COMPONENT_TEMPLATE = '<div><section class="section shell">  <ng-container *ngIf="juego() as actual; else noEncontrado">    <p class="breadcrumb">      <a routerLink="/">Tienda</a>      <span aria-hidden="true">›</span>      <a [routerLink]="[\'/categoria\', slugCategoria(actual.categoria)]">{{actual.categoria}}</a>      <span aria-hidden="true">›</span>      {{actual.nombre}}    </p>    <div class="category-header">      <div>        <span class="eyebrow">{{actual.categoria}}</span>        <h1>{{actual.nombre}}</h1>        <p>{{actual.descripcion}}</p>      </div>      <span class="big-symbol" aria-hidden="true">⚄</span>    </div>    <div class="row g-4 align-items-start">      <div class="col-12 col-md-5">        <div class="detail-cover">          <img [src]="catalogo.imagenUrl(actual.imagen)" [alt]="\'Ilustración de \' + actual.nombre" width="1536" height="1024"            (error)="catalogo.manejarErrorImagen($event)">        </div>      </div>      <div class="col-12 col-md-7">        <div class="register-panel">        <h2 class="section-label">DETALLES DEL JUEGO</h2>        <p>{{actual.descripcion}}</p>        <p class="price-line" *ngIf="actual.precioOferta !== null">          <span class="discount">-{{catalogo.descuentoPorcentaje(actual)}}%</span>          <span class="old-price">{{catalogo.moneda(actual.precio)}}</span>          {{catalogo.moneda(catalogo.precioFinal(actual))}}        </p>        <p class="price-line" *ngIf="actual.precioOferta === null">{{catalogo.moneda(actual.precio)}}</p>        <p class="stock-line">Stock: {{actual.stock}}</p>        <div class="form-buttons">          <button class="cta border-0" type="button" (click)="agregar()" [disabled]="actual.stock <= 0">Agregar al carrito</button>          <a class="cta cta-secondary" [routerLink]="[\'/categoria\', slugCategoria(actual.categoria)]">← Volver a {{actual.categoria}}</a>        </div>        <p class="form-status exito" *ngIf="mensaje" role="status">{{mensaje}}</p>        </div>      </div>    </div>  </ng-container>  <ng-template #noEncontrado>    <h1>El juego no existe</h1>    <p>Revisa el número de la dirección.</p>    <a routerLink="/">Volver al inicio</a>  </ng-template></section></div>'
+    var COMPONENTS = [{'name': 'AdminComponent', 'selector': 'app-admin'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CatalogoJsonComponent', 'selector': 'app-catalogo-json'},{'name': 'CategoriaComponent', 'selector': 'app-categoria'},{'name': 'CategoriasComponent', 'selector': 'app-categorias'},{'name': 'ConfirmacionComponent', 'selector': 'app-confirmacion'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'EncabezadoComponent', 'selector': 'app-encabezado'},{'name': 'HistorialComponent', 'selector': 'app-historial'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'JuegoTarjetaComponent', 'selector': 'app-juego-tarjeta'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'OfertasComponent', 'selector': 'app-ofertas'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'RecuperarComponent', 'selector': 'app-recuperar'},{'name': 'RegistroComponent', 'selector': 'app-registro'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'DetalleComponent'};
 </script>

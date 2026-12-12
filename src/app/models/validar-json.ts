@@ -10,7 +10,12 @@ const esNumero = (x: unknown): x is number => typeof x === 'number' && Number.is
 const esEnteroPositivo = (x: unknown): x is number => esNumero(x) && Number.isInteger(x) && x > 0;
 const esStockValido = (x: unknown): x is number => esNumero(x) && Number.isInteger(x) && x >= 0;
 
-/** Acepta una URL HTTP(S) absoluta o una imagen local dentro de public/img. */
+/**
+ * Acepta una URL HTTP(S) absoluta o una ruta local segura bajo `public/img`.
+ * Rechaza otros protocolos y segmentos `.` o `..` en rutas locales.
+ * @param valor Valor externo que se quiere usar como imagen.
+ * @returns `true` si cumple el formato de imagen admitido.
+ */
 export function esImagenValida(valor: unknown): valor is string {
   if (!esTexto(valor)) return false;
   const rutaLocal = valor.startsWith('/') ? valor.slice(1) : valor;
@@ -24,7 +29,9 @@ export function esImagenValida(valor: unknown): valor is string {
   }
 }
 
-/** Valida un registro de juego completo recibido o enviado por la API.
+/**
+ * Valida un registro de juego completo recibido o enviado a la API. Una oferta
+ * nula representa un producto sin descuento; si existe, debe ser menor que el precio.
  * @param datos Valor recibido desde JSON Server u otro JSON.
  * @returns El juego validado.
  * @throws Error si algún campo no cumple el contrato. */
@@ -47,7 +54,9 @@ export function validarJuego(datos: unknown): Juego {
   return { id, nombre, categoria, precio, precioOferta, stock, imagen, descripcion };
 }
 
-/** Valida los campos editables antes de crear un producto.
+/**
+ * Valida los campos editables antes de crear un producto. No exige ID porque
+ * JSON Server lo asigna; `precioOferta: null` es válido para productos sin oferta.
  * @param datos Valor del formulario.
  * @returns Los datos tipados sin ID, que será asignado por JSON Server.
  * @throws Error si los campos no cumplen el contrato. */
@@ -79,7 +88,9 @@ export function validarUrlRemota(texto: string): string {
   return limpio;
 }
 
-/** Valida que la raíz sea una lista de juegos con el contrato Juego.
+/**
+ * Valida que la raíz sea una lista de juegos con el contrato `Juego` y que no
+ * existan identificadores repetidos.
  * @param datos Valor recibido desde el JSON.
  * @returns La lista tipada como Juego[].
  * @throws Error si la raíz no es una lista o algún juego tiene campos inválidos. */

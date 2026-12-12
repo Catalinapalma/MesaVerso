@@ -74,12 +74,20 @@ export class CarritoService {
     return malo ? (malo.juego?.nombre ?? `producto eliminado (ID ${malo.id})`) : null;
   }
 
-  /** Actualiza stock por HTTP y solo después crea el pedido local y vacía el carrito.
+  /**
+   * Actualiza stock por HTTP y solo después crea el pedido local y vacía el carrito.
+   * Vuelve a consultar el catálogo para validar disponibilidad y actualiza el stock
+   * de cada línea por HTTP.
+   * Si falla una actualización, intenta revertir las ya confirmadas y recarga el
+   * catálogo. JSON Server no ofrece transacciones, por lo que la compensación es
+   * una recuperación de mejor esfuerzo y puede fallar también.
    * @param correo Correo del cliente que compra.
    * @param despacho Dirección de despacho escrita por el cliente.
    * @param pago Medio de pago simulado.
    * @returns El pedido local, una vez confirmados todos los cambios de stock.
-   * @throws Error si el carrito es inválido, falla una actualización o no se puede recuperar el catálogo. */
+   * @throws Error si el carrito es inválido, falta stock, falla una actualización o
+   * no se puede recuperar el catálogo.
+   */
   async confirmar(correo: string, despacho: string, pago: string): Promise<Pedido> {
     if (!this.items().length) throw new Error('El carrito está vacío.');
 

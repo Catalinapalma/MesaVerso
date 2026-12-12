@@ -4,15 +4,21 @@ import { esImagenValida } from './models/validar-json';
 /** S5 · Validadores propios. Reglas separadas de la plantilla, como en el ejemplo del docente.
  * Los campos vacíos los reporta Validators.required; aquí solo se comparan valores completos. */
 
-/** Rechaza textos formados solo por espacios (por ejemplo "   ").
+/**
+ * Rechaza textos formados solo por espacios (por ejemplo "   "); los valores
+ * vacíos se dejan a `Validators.required`, para que cada campo controle si es opcional.
  * @param control Campo de texto a revisar.
- * @returns `{ soloEspacios: true }` si el texto no tiene contenido real; si no, `null`. */
+ * @returns `{ soloEspacios: true }` si el texto no tiene contenido real; si no, `null`.
+ */
 export const noSoloEspacios: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
   const valor = String(control.value ?? '');
   return valor.length > 0 && valor.trim() === '' ? { soloEspacios: true } : null;
 };
 
-/** Permite dejar la imagen vacía o ingresar una URL HTTP(S)/ruta local válida. */
+/**
+ * Permite omitir la imagen o ingresar una URL HTTP(S) o una ruta local permitida
+ * bajo `img/`; el contrato se comparte con la validación de datos de la API.
+ */
 export const imagenOpcionalValida: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
   const valor = String(control.value ?? '').trim();
   return !valor || esImagenValida(valor) ? null : { imagenInvalida: true };
@@ -70,9 +76,13 @@ export const edadMinima13: ValidatorFn = (control: AbstractControl): ValidationE
   return edad >= 13 ? null : { edadMinima: true };
 };
 
-/** Grupo de producto: si hay precio de oferta, debe ser mayor que cero y menor que el precio normal.
+/**
+ * Valida el precio de oferta en el grupo del producto. El valor vacío o `null`
+ * representa que no hay oferta; si se informa, debe ser un entero positivo menor
+ * que el precio normal.
  * @param grupo Formulario de administración de productos.
- * @returns `{ ofertaInvalida: true }` si no cumple; si no, `null`. */
+ * @returns `{ ofertaInvalida: true }` si no cumple; si no, `null`.
+ */
 export const ofertaMenorQueNormal: ValidatorFn = (grupo: AbstractControl): ValidationErrors | null => {
   const precio = Number(grupo.get('precio')?.value);
   const oferta = grupo.get('precioOferta')?.value;

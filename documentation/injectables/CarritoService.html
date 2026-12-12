@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>mesaverso-s6 documentation</title>
+        <title>mesaverso-s7 documentation</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -78,7 +78,7 @@
 
         <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
                <div class="d-flex">
-                    <a href="../" class="navbar-brand">mesaverso-s6 documentation</a>
+                    <a href="../" class="navbar-brand">mesaverso-s7 documentation</a>
                     <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
                </div>
         </div>
@@ -226,6 +226,7 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
                                 <a href="#confirmar" >confirmar</a>
                             </li>
                             <li>
@@ -307,8 +308,8 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="34"
-                                    class="link-to-prism">src/app/services/carrito.service.ts:34</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="39"
+                                    class="link-to-prism">src/app/services/carrito.service.ts:39</a></div>
                         </td>
                     </tr>
 
@@ -376,8 +377,8 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="50"
-                                    class="link-to-prism">src/app/services/carrito.service.ts:50</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="55"
+                                    class="link-to-prism">src/app/services/carrito.service.ts:55</a></div>
                         </td>
                     </tr>
 
@@ -443,6 +444,7 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
                 <td class="col-md-4">
                     <a name="confirmar"></a>
                     <span class="name">
+                            <span class="modifier">Async</span>
                         <span ><b>confirmar</b></span>
                         <a href="#confirmar"><span class="icon ion-ios-link"></span></a>
                     </span>
@@ -450,22 +452,29 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>confirmar(correo: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, despacho: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, pago: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>confirmar(correo: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, despacho: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, pago: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="74"
-                                    class="link-to-prism">src/app/services/carrito.service.ts:74</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="91"
+                                    class="link-to-prism">src/app/services/carrito.service.ts:91</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Simula el pago: crea el pedido, descuenta stock y vacía el carrito.</p>
+                        <div class="io-description"><p>Actualiza stock por HTTP y solo después crea el pedido local y vacía el carrito.
+Vuelve a consultar el catálogo para validar disponibilidad y actualiza el stock
+de cada línea por HTTP.
+Si falla una actualización, intenta revertir las ya confirmadas y recarga el
+catálogo. JSON Server no ofrece transacciones, por lo que la compensación es
+una recuperación de mejor esfuerzo y puede fallar también.
+no se puede recuperar el catálogo.</p>
 </div>
 
                             <div class="io-description">
@@ -533,12 +542,20 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
                                 </table>
                             </div>
                         <div class="io-description">
-                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                            <b>Returns : </b>        <code><a href="../interfaces/Pedido.html" target="_self" >Promise&lt;Pedido&gt;</a></code>
 
                         </div>
                             <div class="io-description">
-                                <p>true si se creó el pedido; false si el carrito estaba vacío.</p>
+                                <p>El pedido local, una vez confirmados todos los cambios de stock.</p>
 
+                            </div>
+                            <div class="io-description">
+                                <b>Throws :</b>
+                                <ul>
+                                        <li><p>Error si el carrito es inválido, falta stock, falla una actualización o
+no se puede recuperar el catálogo.</p>
+</li>
+                                </ul>
                             </div>
                 </td>
             </tr>
@@ -564,8 +581,8 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="16"
-                                    class="link-to-prism">src/app/services/carrito.service.ts:16</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="17"
+                                    class="link-to-prism">src/app/services/carrito.service.ts:17</a></div>
                         </td>
                     </tr>
 
@@ -601,8 +618,8 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="22"
-                                    class="link-to-prism">src/app/services/carrito.service.ts:22</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="23"
+                                    class="link-to-prism">src/app/services/carrito.service.ts:23</a></div>
                         </td>
                     </tr>
 
@@ -640,8 +657,8 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="64"
-                                    class="link-to-prism">src/app/services/carrito.service.ts:64</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="72"
+                                    class="link-to-prism">src/app/services/carrito.service.ts:72</a></div>
                         </td>
                     </tr>
 
@@ -683,8 +700,8 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="58"
-                                    class="link-to-prism">src/app/services/carrito.service.ts:58</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="66"
+                                    class="link-to-prism">src/app/services/carrito.service.ts:66</a></div>
                         </td>
                     </tr>
 
@@ -750,8 +767,8 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="31"
-                                    class="link-to-prism">src/app/services/carrito.service.ts:31</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="36"
+                                    class="link-to-prism">src/app/services/carrito.service.ts:36</a></div>
                         </td>
                     </tr>
 
@@ -787,8 +804,8 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="60"
-                                    class="link-to-prism">src/app/services/carrito.service.ts:60</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="68"
+                                    class="link-to-prism">src/app/services/carrito.service.ts:68</a></div>
                         </td>
                     </tr>
 
@@ -837,7 +854,7 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/services/carrito.service.ts:13</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/services/carrito.service.ts:14</a></div>
                         </td>
                     </tr>
 
@@ -870,7 +887,7 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/services/carrito.service.ts:14</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/services/carrito.service.ts:15</a></div>
                         </td>
                     </tr>
 
@@ -903,7 +920,7 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/services/carrito.service.ts:12</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/services/carrito.service.ts:13</a></div>
                         </td>
                     </tr>
 
@@ -932,7 +949,7 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/services/carrito.service.ts:19</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/services/carrito.service.ts:20</a></div>
                                 </td>
                             </tr>
                     <tr>
@@ -955,11 +972,12 @@ el servicio calcula las líneas y la página las dibuja con *ngFor.</p>
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, inject } from &#x27;@angular/core&#x27;;
+import { firstValueFrom } from &#x27;rxjs&#x27;;
 import { CatalogoService } from &#x27;./catalogo.service&#x27;;
 import { PedidosService } from &#x27;./pedidos.service&#x27;;
 import { StorageService } from &#x27;./storage.service&#x27;;
 import { Juego } from &#x27;../models/juego&#x27;;
-import { ItemCarrito } from &#x27;../models/pedido&#x27;;
+import { ItemCarrito, Pedido } from &#x27;../models/pedido&#x27;;
 
 /** S4 · Migra carrito-s3.js. Ya no se pintan filas con createElement():
  * el servicio calcula las líneas y la página las dibuja con *ngFor. */
@@ -975,16 +993,20 @@ export class CarritoService {
   get cantidad(): number { return this.items().reduce((suma, i) &#x3D;&gt; suma + i.cantidad, 0); }
 
   /** Líneas listas para mostrar: juego, cantidad y subtotal. */
-  lineas(): { juego: Juego; cantidad: number; subtotal: number }[] {
+  lineas(): { id: number; juego: Juego | null; cantidad: number; subtotal: number }[] {
     return this.items()
       .map(item &#x3D;&gt; {
-        const juego &#x3D; this.catalogo.porId(item.id);
-        return juego ? { juego, cantidad: item.cantidad, subtotal: this.catalogo.precioFinal(juego) * item.cantidad } : null;
-      })
-      .filter((linea): linea is { juego: Juego; cantidad: number; subtotal: number } &#x3D;&gt; linea !&#x3D;&#x3D; null);
+        const juego &#x3D; this.catalogo.porId(item.id) ?? null;
+        return {
+          id: item.id,
+          juego,
+          cantidad: item.cantidad,
+          subtotal: juego ? this.catalogo.precioFinal(juego) * item.cantidad : 0
+        };
+      });
   }
 
-  total(): number { return this.lineas().reduce((suma, l) &#x3D;&gt; suma + l.subtotal, 0); }
+  total(): number { return this.lineas().reduce((suma, linea) &#x3D;&gt; suma + linea.subtotal, 0); }
 
   /** Agrega una unidad respetando el stock. Devuelve false si no se pudo. */
   agregar(id: number): boolean {
@@ -1005,8 +1027,11 @@ export class CarritoService {
   /** Cambia la cantidad (+1 o -1). Si llega a cero, el juego sale del carrito. */
   cambiar(id: number, delta: number): void {
     const juego &#x3D; this.catalogo.porId(id);
+    if (delta &gt; 0 &amp;&amp; !juego) return;
     const lista &#x3D; this.items()
-      .map(i &#x3D;&gt; i.id &#x3D;&#x3D;&#x3D; id ? { ...i, cantidad: Math.min(i.cantidad + delta, juego?.stock ?? 0) } : i)
+      .map(i &#x3D;&gt; i.id &#x3D;&#x3D;&#x3D; id
+        ? { ...i, cantidad: juego ? Math.min(i.cantidad + delta, juego.stock) : i.cantidad + delta }
+        : i)
       .filter(i &#x3D;&gt; i.cantidad &gt; 0);
     this.storage.guardar(&#x27;carrito&#x27;, lista);
   }
@@ -1018,31 +1043,81 @@ export class CarritoService {
   /** Revisa si alguna línea pide más unidades de las que quedan en stock.
    * @returns Nombre del primer juego sin stock suficiente, o null si todo está disponible. */
   productoSinStock(): string | null {
-    const malo &#x3D; this.lineas().find(l &#x3D;&gt; l.cantidad &gt; l.juego.stock);
-    return malo ? malo.juego.nombre : null;
+    const malo &#x3D; this.lineas().find(linea &#x3D;&gt; !linea.juego || linea.cantidad &gt; linea.juego.stock);
+    return malo ? (malo.juego?.nombre ?? &#x60;producto eliminado (ID ${malo.id})&#x60;) : null;
   }
 
-  /** Simula el pago: crea el pedido, descuenta stock y vacía el carrito.
+  /**
+   * Actualiza stock por HTTP y solo después crea el pedido local y vacía el carrito.
+   * Vuelve a consultar el catálogo para validar disponibilidad y actualiza el stock
+   * de cada línea por HTTP.
+   * Si falla una actualización, intenta revertir las ya confirmadas y recarga el
+   * catálogo. JSON Server no ofrece transacciones, por lo que la compensación es
+   * una recuperación de mejor esfuerzo y puede fallar también.
    * @param correo Correo del cliente que compra.
    * @param despacho Dirección de despacho escrita por el cliente.
    * @param pago Medio de pago simulado.
-   * @returns true si se creó el pedido; false si el carrito estaba vacío. */
-  confirmar(correo: string, despacho: string, pago: string): boolean {
+   * @returns El pedido local, una vez confirmados todos los cambios de stock.
+   * @throws Error si el carrito es inválido, falta stock, falla una actualización o
+   * no se puede recuperar el catálogo.
+   */
+  async confirmar(correo: string, despacho: string, pago: string): Promise&lt;Pedido&gt; {
+    if (!this.items().length) throw new Error(&#x27;El carrito está vacío.&#x27;);
+
+    await firstValueFrom(this.catalogo.cargar());
     const lineas &#x3D; this.lineas();
-    if (!lineas.length || this.productoSinStock()) return false;
-    this.pedidos.agregar({
+    const eliminada &#x3D; lineas.find(linea &#x3D;&gt; !linea.juego);
+    if (eliminada) throw new Error(&#x60;El producto eliminado (ID ${eliminada.id}) sigue en el carrito. Quítalo antes de pagar.&#x60;);
+    const sinStock &#x3D; lineas.find(linea &#x3D;&gt; linea.juego &amp;&amp; linea.cantidad &gt; linea.juego.stock);
+    if (sinStock?.juego) throw new Error(&#x60;No hay stock suficiente de ${sinStock.juego.nombre}. Ajusta la cantidad.&#x60;);
+
+    const lineasValidas &#x3D; lineas.filter(
+      (linea): linea is { id: number; juego: Juego; cantidad: number; subtotal: number } &#x3D;&gt; linea.juego !&#x3D;&#x3D; null
+    );
+    const anteriores: Juego[] &#x3D; [];
+    try {
+      for (const linea of lineasValidas) {
+        anteriores.push(linea.juego);
+        await firstValueFrom(this.catalogo.ajustarStock(linea.juego.id, -linea.cantidad));
+      }
+    } catch (error) {
+      const fallosRecuperacion: string[] &#x3D; [];
+      for (const juego of anteriores.reverse()) {
+        try {
+          await firstValueFrom(this.catalogo.actualizar(juego));
+        } catch (errorReversion) {
+          fallosRecuperacion.push(errorReversion instanceof Error ? errorReversion.message : &#x27;Falló una reversión de stock.&#x27;);
+        }
+      }
+      try {
+        await firstValueFrom(this.catalogo.cargar());
+      } catch (errorRecarga) {
+        fallosRecuperacion.push(errorRecarga instanceof Error ? errorRecarga.message : &#x27;Falló la recarga del catálogo.&#x27;);
+      }
+      const detalle &#x3D; error instanceof Error ? error.message : &#x27;Error HTTP desconocido.&#x27;;
+      const recuperacion &#x3D; fallosRecuperacion.length
+        ? &#x60; No se pudieron revertir todos los cambios: ${fallosRecuperacion.join(&#x27; &#x27;)}&#x60;
+        : &#x27; Se intentaron revertir los cambios parciales y el catálogo se recargó.&#x27;;
+      throw new Error(&#x60;No se confirmó el pedido. ${detalle}${recuperacion}&#x60;);
+    }
+
+    const pedido &#x3D; this.pedidos.agregar({
       correo,
       cliente: correo,
-      items: lineas.map(l &#x3D;&gt; ({ id: l.juego.id, nombre: l.juego.nombre, cantidad: l.cantidad, precio: this.catalogo.precioFinal(l.juego) })),
-      total: this.total(),
+      items: lineasValidas.map(linea &#x3D;&gt; ({
+        id: linea.juego.id,
+        nombre: linea.juego.nombre,
+        cantidad: linea.cantidad,
+        precio: this.catalogo.precioFinal(linea.juego)
+      })),
+      total: lineasValidas.reduce((suma, linea) &#x3D;&gt; suma + linea.subtotal, 0),
       fecha: new Date().toISOString().slice(0, 10),
       estado: &#x27;Pagado (simulado)&#x27;,
       despacho,
       pago
     });
-    lineas.forEach(l &#x3D;&gt; this.catalogo.ajustarStock(l.juego.id, -l.cantidad));
     this.vaciar();
-    return true;
+    return pedido;
   }
 }
 </code></pre>

@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>mesaverso-s6 documentation</title>
+        <title>mesaverso-s7 documentation</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -78,7 +78,7 @@
 
         <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
                <div class="d-flex">
-                    <a href="../" class="navbar-brand">mesaverso-s6 documentation</a>
+                    <a href="../" class="navbar-brand">mesaverso-s7 documentation</a>
                     <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
                </div>
         </div>
@@ -562,6 +562,9 @@ pero ahora TypeScript revisa que cada juego tenga la forma correcta.</p>
   imagen: string;
   descripcion: string;
 }
+
+/** Imagen de respaldo usada cuando un producto no tiene una imagen válida o no carga. */
+export const IMAGEN_JUEGO_PREDETERMINADA &#x3D; &#x27;img/juego-predeterminado.svg&#x27;;
 
 /** Categoría que se muestra en el inicio y en el menú. */
 export interface Categoria {

@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>mesaverso-s6 documentation</title>
+        <title>mesaverso-s7 documentation</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -78,7 +78,7 @@
 
         <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
                <div class="d-flex">
-                    <a href="../" class="navbar-brand">mesaverso-s6 documentation</a>
+                    <a href="../" class="navbar-brand">mesaverso-s7 documentation</a>
                     <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
                </div>
         </div>
@@ -366,7 +366,8 @@ export class CategoriasComponent {
       &lt;div class&#x3D;&quot;col-12 col-sm-6 col-lg-3&quot; *ngFor&#x3D;&quot;let categoria of catalogo.categorias; let i &#x3D; index&quot;&gt;
         &lt;a class&#x3D;&quot;category-card h-100&quot; [routerLink]&#x3D;&quot;[&#x27;/categoria&#x27;, categoria.slug]&quot;&gt;
           &lt;div class&#x3D;&quot;category-image&quot;&gt;
-            &lt;img [src]&#x3D;&quot;categoria.imagen&quot; [alt]&#x3D;&quot;&#x27;Ilustración de juegos de &#x27; + categoria.nombre&quot; width&#x3D;&quot;1536&quot; height&#x3D;&quot;1024&quot; loading&#x3D;&quot;lazy&quot;&gt;
+            &lt;img [src]&#x3D;&quot;catalogo.imagenUrl(categoria.imagen)&quot; [alt]&#x3D;&quot;&#x27;Ilustración de juegos de &#x27; + categoria.nombre&quot; width&#x3D;&quot;1536&quot; height&#x3D;&quot;1024&quot; loading&#x3D;&quot;lazy&quot;
+              (error)&#x3D;&quot;catalogo.manejarErrorImagen($event)&quot;&gt;
           &lt;/div&gt;
           &lt;div class&#x3D;&quot;category-caption&quot;&gt;
             &lt;div&gt;
@@ -410,8 +411,8 @@ export class CategoriasComponent {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div class="shell">  <p class="breadcrumb">    <a routerLink="/">Tienda</a>    <span aria-hidden="true">›</span>    Categorías  </p>  <div class="category-header">    <div>      <span class="eyebrow">EXPLORA MESAVERSO</span>      <h1>Explora por categoría</h1>      <p>Cuatro formas de jugar. Elige tu colección y descubre los juegos disponibles.</p>    </div>    <span class="big-symbol" aria-hidden="true">⚄</span>  </div>  <section class="section">    <div class="section-heading">      <h2>NUESTRAS COLECCIONES</h2>      <p>Selecciona una categoría para ver sus juegos</p>    </div>    <div class="row g-3 category-grid">      <div class="col-12 col-sm-6 col-lg-3" *ngFor="let categoria of catalogo.categorias; let i = index">        <a class="category-card h-100" [routerLink]="[\'/categoria\', categoria.slug]">          <div class="category-image">            <img [src]="categoria.imagen" [alt]="\'Ilustración de juegos de \' + categoria.nombre" width="1536" height="1024" loading="lazy">          </div>          <div class="category-caption">            <div>              <span class="category-index">0{{i + 1}} / 0{{catalogo.categorias.length}}</span>              <h3>{{categoria.nombre}}</h3>            </div>            <span class="cat-arrow" aria-hidden="true">↗</span>          </div>          <span class="category-link">Ver colección →</span>        </a>      </div>    </div>  </section></div></div>'
-    var COMPONENTS = [{'name': 'AdminComponent', 'selector': 'app-admin'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CategoriaComponent', 'selector': 'app-categoria'},{'name': 'CategoriasComponent', 'selector': 'app-categorias'},{'name': 'ConfirmacionComponent', 'selector': 'app-confirmacion'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'EncabezadoComponent', 'selector': 'app-encabezado'},{'name': 'HistorialComponent', 'selector': 'app-historial'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'JuegoTarjetaComponent', 'selector': 'app-juego-tarjeta'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'OfertasComponent', 'selector': 'app-ofertas'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'RecuperarComponent', 'selector': 'app-recuperar'},{'name': 'RegistroComponent', 'selector': 'app-registro'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'}];
+        var COMPONENT_TEMPLATE = '<div><div class="shell">  <p class="breadcrumb">    <a routerLink="/">Tienda</a>    <span aria-hidden="true">›</span>    Categorías  </p>  <div class="category-header">    <div>      <span class="eyebrow">EXPLORA MESAVERSO</span>      <h1>Explora por categoría</h1>      <p>Cuatro formas de jugar. Elige tu colección y descubre los juegos disponibles.</p>    </div>    <span class="big-symbol" aria-hidden="true">⚄</span>  </div>  <section class="section">    <div class="section-heading">      <h2>NUESTRAS COLECCIONES</h2>      <p>Selecciona una categoría para ver sus juegos</p>    </div>    <div class="row g-3 category-grid">      <div class="col-12 col-sm-6 col-lg-3" *ngFor="let categoria of catalogo.categorias; let i = index">        <a class="category-card h-100" [routerLink]="[\'/categoria\', categoria.slug]">          <div class="category-image">            <img [src]="catalogo.imagenUrl(categoria.imagen)" [alt]="\'Ilustración de juegos de \' + categoria.nombre" width="1536" height="1024" loading="lazy"              (error)="catalogo.manejarErrorImagen($event)">          </div>          <div class="category-caption">            <div>              <span class="category-index">0{{i + 1}} / 0{{catalogo.categorias.length}}</span>              <h3>{{categoria.nombre}}</h3>            </div>            <span class="cat-arrow" aria-hidden="true">↗</span>          </div>          <span class="category-link">Ver colección →</span>        </a>      </div>    </div>  </section></div></div>'
+    var COMPONENTS = [{'name': 'AdminComponent', 'selector': 'app-admin'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CatalogoJsonComponent', 'selector': 'app-catalogo-json'},{'name': 'CategoriaComponent', 'selector': 'app-categoria'},{'name': 'CategoriasComponent', 'selector': 'app-categorias'},{'name': 'ConfirmacionComponent', 'selector': 'app-confirmacion'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'EncabezadoComponent', 'selector': 'app-encabezado'},{'name': 'HistorialComponent', 'selector': 'app-historial'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'JuegoTarjetaComponent', 'selector': 'app-juego-tarjeta'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'OfertasComponent', 'selector': 'app-ofertas'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'RecuperarComponent', 'selector': 'app-recuperar'},{'name': 'RegistroComponent', 'selector': 'app-registro'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'CategoriasComponent'};
 </script>

@@ -1,4 +1,5 @@
 # Etapa 1: compilar Angular con las dependencias del lockfile.
+# Instala esas dependencias y genera el bundle de producción; Node no queda en la imagen final.
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./

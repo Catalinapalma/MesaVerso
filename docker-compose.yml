@@ -1,4 +1,5 @@
 services:
+  # API REST; el volumen mantiene los cambios de catálogo en el equipo anfitrión.
   api:
     build:
       context: .
@@ -6,11 +7,13 @@ services:
     image: mesaverso-api:1.0
     volumes:
       - "./data:/data"
+    # El frontend espera a que JSON Server responda antes de iniciar su propio servicio.
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/juegos').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
       interval: 5s
       timeout: 4s
       retries: 12
+  # Angular compilado y servido por NGINX; el puerto solo se publica en loopback.
   web:
     build:
       context: .

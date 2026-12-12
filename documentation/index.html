@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>mesaverso-s6 documentation</title>
+        <title>mesaverso-s7 documentation</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -78,7 +78,7 @@
 
         <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
                <div class="d-flex">
-                    <a href="./" class="navbar-brand">mesaverso-s6 documentation</a>
+                    <a href="./" class="navbar-brand">mesaverso-s7 documentation</a>
                     <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
                </div>
         </div>
@@ -105,29 +105,98 @@
 
 
 <h1>MesaVerso</h1>
-<p>Tienda virtual de juegos de mesa desarrollada como proyecto académico para FullStack II (DSY2202), Duoc UC.</p>
+<p>Tienda virtual de juegos de mesa desarrollada como proyecto académico para FullStack II (DSY2202), Duoc UC. La aplicación conserva el diseño de las semanas anteriores y centraliza el catálogo operativo en JSON Server.</p>
 <h2>Tecnologías</h2>
 <ul>
-<li>Angular 21 y TypeScript</li>
+<li>Angular 21.2.1, TypeScript y RxJS</li>
 <li>Bootstrap 5</li>
-<li>Jasmine y Karma para pruebas unitarias</li>
+<li>JSON Server 0.17.4</li>
+<li>Jasmine, Karma y <code>HttpTestingController</code></li>
 </ul>
 <h2>Funcionalidades</h2>
 <ul>
-<li>Catálogo de juegos, categorías y ofertas.</li>
-<li>Carrito de compras, confirmación e historial de pedidos.</li>
-<li>Registro, inicio de sesión, recuperación de contraseña y perfil.</li>
-<li>Panel de administración para datos de demostración.</li>
+<li>Catálogo, categorías, ofertas y detalle de productos.</li>
+<li>Administración de productos con operaciones REST y validaciones, incluida imagen opcional con vista previa y respaldo automático.</li>
+<li>Carrito con precios y stock obtenidos desde el catálogo compartido.</li>
+<li>Compra simulada, historial y pedidos almacenados en el navegador.</li>
+<li>Registro, inicio de sesión, recuperación de contraseña y perfil con formularios reactivos.</li>
+<li>Fuentes de demostración: JSON local, GitHub Pages, PokéAPI y JSON Server.</li>
 </ul>
-<h2>Ejecutar</h2>
-<p>Desde la raíz del proyecto:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm ci
-npm start</code></pre></div><p>La aplicación se abrirá en <code>http://localhost:4200</code>.</p>
-<h2>Pruebas</h2>
-<p>Para ejecutar Jasmine/Karma en Chrome con observación de cambios:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm test</code></pre></div><p>Para una ejecución puntual sin interfaz gráfica:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm test -- --watch=false --browsers=ChromeHeadlessCI</code></pre></div><h2>Alcance</h2>
-<p>Es una simulación educativa que usa almacenamiento local. No cuenta con backend, base de datos externa, autenticación real ni envío de correos.</p>
+<h2>Arquitectura de datos</h2>
+<ul>
+<li><code>db.json</code> es la fuente principal de productos; JSON Server persiste allí los cambios mientras el proceso se ejecuta.</li>
+<li><code>CatalogoService</code> centraliza GET, POST, PUT y DELETE en <code>/api/juegos</code>, valida las respuestas y comparte el estado del catálogo con señales.</li>
+<li>Las imágenes existentes pueden seguir usando rutas locales en <code>public/img</code>; el administrador admite URLs HTTP(S), guarda el valor en JSON Server y usa una imagen predeterminada si se deja vacío o el recurso no carga.</li>
+<li>El proxy de desarrollo reenvía <code>/api</code> a JSON Server en <code>127.0.0.1:3000</code>; el navegador no usa una URL fija para el backend.</li>
+<li>Usuarios, sesiones, perfiles, carrito e historial de pedidos siguen en <code>localStorage</code>/<code>sessionStorage</code>.</li>
+<li>Las fuentes de la página <strong>Catálogo JSON</strong> son demostraciones de solo lectura y no agregan productos ajenos al carrito operativo.</li>
+</ul>
+<h2>Ejecutar localmente</h2>
+<p>Instala dependencias:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm ci</code></pre></div><p>En una terminal inicia JSON Server:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm run api</code></pre></div><p>En otra terminal inicia Angular:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm start</code></pre></div><p>Abre <code>http://localhost:4200</code>. El proxy local conecta las llamadas <code>/api/juegos</code> con JSON Server. Si el backend no está disponible, el catálogo muestra el error y no sustituye los datos con un catálogo local.</p>
+<h2>API REST</h2>
+<p>La ruta consumida por la aplicación es <code>/api/juegos</code>. En desarrollo, el proxy quita el prefijo <code>/api</code> y lo dirige a la colección <code>/juegos</code> de JSON Server.</p>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Método</th><th>Uso</th></tr>
+</thead>
+<tbody>
+<tr><td>GET</td><td>Carga y valida el catálogo</td></tr>
+<tr><td>POST</td><td>Registra un producto; JSON Server asigna el ID</td></tr>
+<tr><td>PUT</td><td>Actualiza el producto completo, incluido precio y stock</td></tr>
+<tr><td>DELETE</td><td>Elimina el producto; las entradas existentes del carrito se marcan para que el cliente las quite</td></tr>
+</tbody>
+</table>
+<p>El pago es simulado. Antes de registrar el pedido se vuelve a consultar el catálogo y se espera la confirmación de los PUT de stock. JSON Server no proporciona transacciones para varios productos: ante un fallo parcial, la aplicación intenta revertir las actualizaciones confirmadas, recarga el catálogo e informa del resultado. No existe garantía de atomicidad frente a caídas de red o compras simultáneas.</p>
+<p>El botón de restablecimiento del administrador sincroniza los productos iniciales mediante la API y borra los datos locales de demostración solo cuando la restauración del catálogo se completa. La operación también puede quedar parcialmente aplicada si JSON Server falla a mitad de la secuencia.</p>
+<h2>Fuentes adicionales (solo demostración)</h2>
+<p>La página <code>/catalogo-json</code> conserva las cuatro fuentes de S7:</p>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Fuente</th><th>Archivo o URL</th></tr>
+</thead>
+<tbody>
+<tr><td>JSON interno</td><td><code>public/assets/data/juegos.json</code></td></tr>
+<tr><td>GitHub Pages</td><td><code>https://catalinapalma.github.io/MesaVerso/publicar/juegos.json</code></td></tr>
+<tr><td>PokéAPI</td><td><code>https://pokeapi.co/api/v2/pokemon/{id}</code></td></tr>
+<tr><td>JSON Server</td><td><code>/api/juegos</code></td></tr>
+</tbody>
+</table>
+<p>Estas consultas conservan sus estados de carga y error y son independientes del catálogo que usa la tienda para comprar.</p>
+<h2>Pruebas y compilación</h2>
+<p>Pruebas unitarias en Chrome Headless:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm.cmd test -- --watch=false --browsers=ChromeHeadlessCI</code></pre></div><p>Compilación de producción:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-powershell">npm.cmd run build</code></pre></div><h2>Cuentas de demostración</h2>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Rol</th><th>Correo</th><th>Clave</th></tr>
+</thead>
+<tbody>
+<tr><td>Cliente</td><td><code>cliente@mesaverso.cl</code></td><td><code>Cliente123!</code></td></tr>
+<tr><td>Administrador</td><td><code>admin@mesaverso.cl</code></td><td><code>Admin123!</code></td></tr>
+</tbody>
+</table>
+<p>Son cuentas ficticias para la evaluación. Los roles se simulan en el navegador; JSON Server no es un sistema de autenticación ni debe exponerse con datos sensibles.</p>
+<h2>Recursos</h2>
+<ul>
+<li>Repositorio: <a href="https://github.com/Catalinapalma/MesaVerso">Catalinapalma/MesaVerso</a></li>
+<li>JSON publicado: <a href="https://catalinapalma.github.io/MesaVerso/publicar/juegos.json">juegos.json en GitHub Pages</a></li>
+<li>Documentación Compodoc generada: carpeta <code>documentation/</code>.</li>
+</ul>
+<p>El despliegue Docker Lab se preparará en una etapa posterior; aún no se publican imágenes ni se realizan despliegues externos.</p>
+<h2>Docker (Semana 8)</h2>
+<p>Requisitos: Docker Desktop iniciado.</p>
+<ol>
+<li><code>npm install</code></li>
+<li><code>docker compose config</code> (valida el archivo)</li>
+<li><code>docker compose up -d --build</code></li>
+<li>Abre <a href="http://localhost:8080">http://localhost:8080</a> y prueba el CRUD de juegos.</li>
+<li>Los datos se guardan en <code>data/db.json</code> (volumen montado). Para reiniciar la API, usa <code>seed/db.inicial.json</code> como respaldo.</li>
+<li>Para detener: <code>docker compose down</code>.</li>
+</ol>
+<p>La API queda en el servicio <code>api</code> (JSON Server, puerto 3000) y el front en <code>web</code> (nginx, puerto 80 dentro del contenedor y 8080 en tu equipo). El navegador llama a <code>/api/juegos</code>, y nginx lo reenvía a <code>api:3000/juegos</code>.</p>
 
 
 

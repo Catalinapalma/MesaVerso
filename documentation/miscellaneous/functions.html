@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>mesaverso-s6 documentation</title>
+        <title>mesaverso-s7 documentation</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -78,7 +78,7 @@
 
         <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
                <div class="d-flex">
-                    <a href="../" class="navbar-brand">mesaverso-s6 documentation</a>
+                    <a href="../" class="navbar-brand">mesaverso-s7 documentation</a>
                     <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
                </div>
         </div>
@@ -137,13 +137,31 @@
                 <td class="col-md-4">
                     <ul class="index-list">
                         <li>
+                            <a href="#esImagenValida" title="src/app/models/validar-json.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>esImagenValida</b>&nbsp;&nbsp;&nbsp;(src/.../validar-json.ts)</span></a>
+                        </li>
+                        <li>
                             <a href="#generarSal" title="src/app/services/cuentas.service.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>generarSal</b>&nbsp;&nbsp;&nbsp;(src/.../cuentas.service.ts)</span></a>
                         </li>
                         <li>
                             <a href="#hashConSal" title="src/app/services/cuentas.service.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>hashConSal</b>&nbsp;&nbsp;&nbsp;(src/.../cuentas.service.ts)</span></a>
                         </li>
                         <li>
+                            <a href="#leerCarta" title="src/app/models/validar-json.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>leerCarta</b>&nbsp;&nbsp;&nbsp;(src/.../validar-json.ts)</span></a>
+                        </li>
+                        <li>
                             <a href="#mensajeError" title="src/app/validadores.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>mensajeError</b>&nbsp;&nbsp;&nbsp;(src/.../validadores.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#validarJuego" title="src/app/models/validar-json.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>validarJuego</b>&nbsp;&nbsp;&nbsp;(src/.../validar-json.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#validarJuegos" title="src/app/models/validar-json.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>validarJuegos</b>&nbsp;&nbsp;&nbsp;(src/.../validar-json.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#validarNuevoJuego" title="src/app/models/validar-json.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>validarNuevoJuego</b>&nbsp;&nbsp;&nbsp;(src/.../validar-json.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#validarUrlRemota" title="src/app/models/validar-json.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>validarUrlRemota</b>&nbsp;&nbsp;&nbsp;(src/.../validar-json.ts)</span></a>
                         </li>
                     </ul>
                 </td>
@@ -152,6 +170,442 @@
     </table>
 </section>
 
+    <h3>src/app/models/validar-json.ts</h3>
+    <section data-compodoc="block-methods">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="esImagenValida"></a>
+                    <span class="name">
+                        <span ><b>esImagenValida</b></span>
+                        <a href="#esImagenValida"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>esImagenValida(valor)</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Acepta una URL HTTP(S) absoluta o una ruta local segura bajo <code>public/img</code>.
+Rechaza otros protocolos y segmentos <code>.</code> o <code>..</code> en rutas locales.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>valor</td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Valor externo que se quiere usar como imagen.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p><code>true</code> si cumple el formato de imagen admitido.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="leerCarta"></a>
+                    <span class="name">
+                        <span ><b>leerCarta</b></span>
+                        <a href="#leerCarta"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>leerCarta(datos)</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Transforma la respuesta de PokéAPI en solo lo que se muestra (nombre e imagen).</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>datos</td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Respuesta de <a href="https://pokeapi.co/api/v2/pokemon/%7Bid%7D">https://pokeapi.co/api/v2/pokemon/{id}</a>.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/CartaExterna.html" target="_self" >CartaExterna</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Carta con id, nombre e imagen.</p>
+
+                            </div>
+                            <div class="io-description">
+                                <b>Throws :</b>
+                                <ul>
+                                        <li><p>Error si faltan el nombre o la imagen.</p>
+</li>
+                                </ul>
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validarJuego"></a>
+                    <span class="name">
+                        <span ><b>validarJuego</b></span>
+                        <a href="#validarJuego"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>validarJuego(datos)</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Valida un registro de juego completo recibido o enviado a la API. Una oferta
+nula representa un producto sin descuento; si existe, debe ser menor que el precio.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>datos</td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Valor recibido desde JSON Server u otro JSON.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Juego.html" target="_self" >Juego</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>El juego validado.</p>
+
+                            </div>
+                            <div class="io-description">
+                                <b>Throws :</b>
+                                <ul>
+                                        <li><p>Error si algún campo no cumple el contrato.</p>
+</li>
+                                </ul>
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validarJuegos"></a>
+                    <span class="name">
+                        <span ><b>validarJuegos</b></span>
+                        <a href="#validarJuegos"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>validarJuegos(datos)</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Valida que la raíz sea una lista de juegos con el contrato <code>Juego</code> y que no
+existan identificadores repetidos.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>datos</td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Valor recibido desde el JSON.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Juego.html" target="_self" >Juego[]</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>La lista tipada como Juego[].</p>
+
+                            </div>
+                            <div class="io-description">
+                                <b>Throws :</b>
+                                <ul>
+                                        <li><p>Error si la raíz no es una lista o algún juego tiene campos inválidos.</p>
+</li>
+                                </ul>
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validarNuevoJuego"></a>
+                    <span class="name">
+                        <span ><b>validarNuevoJuego</b></span>
+                        <a href="#validarNuevoJuego"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>validarNuevoJuego(datos)</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Valida los campos editables antes de crear un producto. No exige ID porque
+JSON Server lo asigna; <code>precioOferta: null</code> es válido para productos sin oferta.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>datos</td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Valor del formulario.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Juego.html" target="_self" >Omit&lt;Juego, id&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Los datos tipados sin ID, que será asignado por JSON Server.</p>
+
+                            </div>
+                            <div class="io-description">
+                                <b>Throws :</b>
+                                <ul>
+                                        <li><p>Error si los campos no cumplen el contrato.</p>
+</li>
+                                </ul>
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validarUrlRemota"></a>
+                    <span class="name">
+                        <span ><b>validarUrlRemota</b></span>
+                        <a href="#validarUrlRemota"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>validarUrlRemota(texto: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Comprueba que el texto sea una URL https válida (la que se publica en GitHub Pages).</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>texto</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>URL escrita por la persona.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>La URL limpia.</p>
+
+                            </div>
+                            <div class="io-description">
+                                <b>Throws :</b>
+                                <ul>
+                                        <li><p>Error si no es una URL https válida.</p>
+</li>
+                                </ul>
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
     <h3>src/app/services/cuentas.service.ts</h3>
     <section data-compodoc="block-methods">
     <h3></h3>    <table class="table table-sm table-bordered">
