@@ -1,0 +1,163 @@
+MESAVERSO - LIBRERÍAS Y TECNOLOGÍAS
+====================================
+
+Proyecto: MesaVerso (mesaverso-s7)
+Versión del proyecto: 7.0.0
+Estudiante: Catalina Palma Melillan
+
+
+TECNOLOGÍAS Y FRAMEWORKS PRINCIPALES
+------------------------------------
+
+- Angular 21.2.1
+  Framework principal para la aplicación web de una sola página, componentes
+  standalone, rutas, formularios reactivos y gestión de estado.
+
+- TypeScript 5.9.3
+  Lenguaje de programación utilizado para implementar componentes, servicios,
+  modelos, validadores y pruebas del proyecto.
+
+- HTML5 y CSS
+  Lenguaje de estructura y estilos de la interfaz. El diseño utiliza CSS propio
+  y clases de Bootstrap.
+
+- JSON Server 0.17.4
+  API REST local utilizada para gestionar el catálogo de juegos mediante
+  operaciones GET, POST, PUT y DELETE.
+
+- LocalStorage
+  Almacenamiento del navegador utilizado para cuentas, perfiles, usuarios,
+  carritos, pedidos y registros de demostración.
+
+- SessionStorage
+  Almacenamiento temporal de la sesión activa durante la pestaña del navegador.
+
+
+DEPENDENCIAS DE EJECUCIÓN
+-------------------------
+
+- @angular/common 21.2.1
+  Servicios y directivas comunes de Angular, incluyendo utilidades HTTP
+  y módulos comunes utilizados por los componentes.
+
+- @angular/compiler 21.2.1
+  Compilador de plantillas y código Angular durante la construcción.
+
+- @angular/core 21.2.1
+  Núcleo de Angular: componentes, servicios, inyección de dependencias,
+  señales, ciclo de vida y ejecución de la aplicación.
+
+- @angular/forms 21.2.1
+  Formularios reactivos, validaciones y controles usados en registro,
+  perfil, login, carrito y administración.
+
+- @angular/platform-browser 21.2.1
+  Integración de Angular con el navegador y arranque de la aplicación.
+
+- @angular/router 21.2.1
+  Enrutamiento de la aplicación Angular y navegación entre páginas.
+
+- Bootstrap 5.3.6
+  Estilos de componentes, cuadrícula, utilidades y modal de confirmación.
+
+- RxJS 7.8.2
+  Programación reactiva para Observables y solicitudes HTTP del catálogo.
+
+- tslib 2.9.1
+  Helpers de TypeScript usados por el código compilado de Angular.
+
+- zone.js 0.16.3
+  Detección de cambios de Angular basada en zonas de ejecución.
+
+
+DEPENDENCIAS DE DESARROLLO
+--------------------------
+
+- @angular/build 21.2.1
+  Builder de Angular utilizado por la configuración de compilación y pruebas.
+
+- @angular/cli 21.2.1
+  Línea de comandos Angular utilizada por los scripts start, build y test.
+
+- @angular/compiler-cli 21.2.1
+  Compilador Angular para TypeScript, comprobación de plantillas y build.
+
+- @compodoc/compodoc 2.0.0
+  Generación de documentación técnica del proyecto mediante npm run doc.
+
+- @types/jasmine 5.1.15
+  Definiciones de tipos TypeScript para las pruebas Jasmine.
+
+- jasmine-core 5.7.1
+  Framework de pruebas unitarias utilizado por la suite Jasmine.
+
+- json-server 0.17.4
+  Servidor REST local utilizado por el script npm run api y por el contenedor
+  de API de Docker.
+
+- karma 6.4.4
+  Ejecutor de pruebas unitarias en navegador.
+
+- karma-chrome-launcher 3.2.0
+  Lanzador de Chrome y ChromeHeadless para Karma.
+
+- karma-coverage 2.2.1
+  Generación de reportes de cobertura durante las pruebas Karma.
+
+- karma-jasmine 5.1.0
+  Adaptador entre Karma y Jasmine.
+
+- karma-jasmine-html-reporter 2.1.0
+  Reporte HTML de los resultados Jasmine dentro de Karma.
+
+
+HERRAMIENTAS DE PRUEBAS UNITARIAS
+---------------------------------
+
+- Jasmine 5.7.1
+  Escritura y ejecución de casos de prueba unitarios.
+
+- Karma 6.4.4
+  Ejecución de pruebas en ChromeHeadless y ChromeHeadlessCI.
+
+- karma-chrome-launcher 3.2.0
+  Inicio de ChromeHeadless para validar la suite.
+
+- karma-coverage 2.2.1
+  Recolección de información de cobertura.
+
+
+HERRAMIENTAS DE DOCUMENTACIÓN
+-----------------------------
+
+- Compodoc 2.0.0
+  Generación de documentación técnica, métodos, servicios, componentes,
+  dependencias y cobertura desde el código TypeScript.
+
+
+TECNOLOGÍAS DE DESPLIEGUE LOCAL MEDIANTE DOCKER
+-----------------------------------------------
+
+- Docker Compose
+  Orquestación local de los servicios web y API. La versión de Compose no está
+  declarada explícitamente en docker-compose.yml.
+
+- Dockerfile
+  Construcción multietapa del frontend: compilación Angular con Node 22 Alpine
+  y entrega del resultado mediante Nginx Alpine.
+
+- Dockerfile.api
+  Construcción del servicio REST con Node 22 Alpine e instalación de
+  json-server 0.17.4.
+
+- Node.js 22 Alpine
+  Imagen base utilizada para compilar Angular y ejecutar JSON Server.
+
+- Nginx Alpine
+  Servidor web del frontend compilado y proxy inverso de /api hacia JSON Server.
+
+- Docker Compose imágenes locales
+  mesaverso-api:1.0 para la API y mesaverso-web:1.0 para el frontend.
+
+- Volumen local ./data:/data
+  Conserva los cambios de data/db.json realizados por JSON Server.
