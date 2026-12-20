@@ -56,7 +56,8 @@
                 </td>
                 <td>
                   <button class="btn-mini" type="button" (click)="editar(juego)" [disabled]="guardando">Editar</button>
-                  <button class="btn-mini peligro" type="button" (click)="eliminarJuego(juego.id)" [disabled]="guardando">Eliminar</button>
+                  <button class="btn-mini peligro" type="button" data-testid="btn-eliminar-juego"
+                    (click)="solicitarEliminarJuego(juego)" [disabled]="guardando">Eliminar</button>
                 </td>
               </tr>
             </tbody>
@@ -166,4 +167,70 @@
       <a routerLink="/login">Ir a ingresar</a>
     </div>
   </ng-template>
+
+  <ng-container *ngIf="juegoPendienteEliminar as juego">
+    <div class="modal modal-confirmacion fade show d-block" tabindex="-1" role="dialog" aria-modal="true"
+      aria-labelledby="titulo-eliminar-producto" aria-describedby="mensaje-eliminar-producto"
+      (keydown.escape)="cancelarEliminarJuego()">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content register-panel">
+          <div class="modal-header border-0">
+            <h2 class="modal-title section-label" id="titulo-eliminar-producto">Eliminar producto</h2>
+          </div>
+          <div class="modal-body">
+            <p class="modal-confirmacion-nombre"><strong>{{juego.nombre}}</strong></p>
+            <p class="modal-confirmacion-mensaje" id="mensaje-eliminar-producto">
+              ¿Estás seguro de que deseas eliminar este producto del catálogo? Esta acción no se puede deshacer
+            </p>
+            <p class="form-status error modal-confirmacion-error" *ngIf="modalError" role="alert">{{modalError}}</p>
+          </div>
+          <div class="modal-footer border-0 modal-confirmacion-footer">
+            <button class="cta cta-secondary modal-confirmacion-boton modal-confirmacion-cancelar"
+              type="button" data-testid="btn-cancelar-eliminacion"
+              (click)="cancelarEliminarJuego()" [disabled]="modalEliminando" autofocus>Cancelar</button>
+            <button class="btn-mini peligro modal-confirmacion-boton modal-confirmacion-eliminar"
+              type="button" data-testid="btn-confirmar-eliminacion"
+              (click)="confirmarEliminacion()" [disabled]="modalEliminando">
+              {{modalEliminando ? 'Eliminando…' : 'Eliminar'}}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop fade show" aria-hidden="true"></div>
+  </ng-container>
+
+  <ng-container *ngIf="cuentaPendienteEliminar as cuenta">
+    <div class="modal modal-confirmacion fade show d-block" tabindex="-1" role="dialog" aria-modal="true"
+      aria-labelledby="titulo-eliminar-cuenta" aria-describedby="mensaje-eliminar-cuenta"
+      (keydown.escape)="cancelarEliminarCuenta()">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content register-panel">
+          <div class="modal-header border-0">
+            <h2 class="modal-title section-label" id="titulo-eliminar-cuenta">Eliminar cuenta</h2>
+          </div>
+          <div class="modal-body">
+            <p class="modal-confirmacion-nombre"><strong>{{cuenta.nombre}}</strong></p>
+            <p class="modal-confirmacion-mensaje" id="mensaje-eliminar-cuenta">
+              ¿Estás seguro de que deseas eliminar esta cuenta? Esta acción no se puede deshacer
+            </p>
+            <p class="form-status error modal-confirmacion-error" *ngIf="modalCuentaError" role="alert">
+              {{modalCuentaError}}
+            </p>
+          </div>
+          <div class="modal-footer border-0 modal-confirmacion-footer">
+            <button class="cta cta-secondary modal-confirmacion-boton modal-confirmacion-cancelar"
+              type="button" data-testid="btn-cancelar-cuenta"
+              (click)="cancelarEliminarCuenta()" [disabled]="modalCuentaEliminando" autofocus>Cancelar</button>
+            <button class="btn-mini peligro modal-confirmacion-boton modal-confirmacion-eliminar"
+              type="button" data-testid="btn-confirmar-cuenta"
+              (click)="confirmarEliminacionCuenta()" [disabled]="modalCuentaEliminando">
+              {{modalCuentaEliminando ? 'Eliminando…' : 'Eliminar'}}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop fade show" aria-hidden="true"></div>
+  </ng-container>
 </div>

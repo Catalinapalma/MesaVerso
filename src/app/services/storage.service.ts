@@ -1,7 +1,10 @@
 import { Injectable } from '@angular/core';
 
-/** S4 · Reemplaza las funciones leer() y guardar() de js/datos-s3.js.
- * Guarda SOLO datos ficticios bajo el prefijo mv_s4_ (para reconocerlos en F12). */
+/**
+ * Acceso centralizado a LocalStorage para datos ficticios de MesaVerso.
+ * Guarda únicamente claves bajo el prefijo `mv_s4_` y permite limpiar
+ * carritos, cuentas, perfiles y registros de correos eliminados.
+ */
 @Injectable({ providedIn: 'root' })
 export class StorageService {
   private readonly prefijo = 'mv_s4_';
@@ -25,9 +28,11 @@ export class StorageService {
     localStorage.setItem(this.prefijo + clave, JSON.stringify(valor));
   }
 
-  /** Borra todos los cambios de demostración (no usa localStorage.clear(), que borraría datos ajenos). */
+  /** Borra todos los cambios de demostración.
+   * No usa `localStorage.clear()`, porque podría borrar datos ajenos.
+   * @returns Nada; elimina las claves de demostración conocidas. */
   restablecer(): void {
-    ['carrito', 'pedidos', 'clientes', 'usuarios', 'ultimoPedido', 'cuentas']
+    ['carrito', 'carritos', 'pedidos', 'clientes', 'usuarios', 'ultimoPedido', 'cuentas', 'correosEliminados']
       .forEach(clave => localStorage.removeItem(this.prefijo + clave));
   }
 }

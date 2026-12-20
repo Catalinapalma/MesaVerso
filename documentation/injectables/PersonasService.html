@@ -152,7 +152,9 @@
                 <h3>Description</h3>
             </p>
             <p class="comment">
-                <p>S4 · Clientes, usuarios y perfil. Reemplaza perfil-s3.js y los mantenedores del admin.</p>
+                <p>Clientes, usuarios y perfiles.
+Usa el correo normalizado como identificador común y mantiene sincronizadas
+las fichas de cliente y usuario.</p>
 
             </p>
 
@@ -217,6 +219,10 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#eliminarPorCorreo" >eliminarPorCorreo</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#eliminarUsuario" >eliminarUsuario</a>
                             </li>
                             <li>
@@ -269,15 +275,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="38"
-                                    class="link-to-prism">src/app/services/personas.service.ts:38</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="65"
+                                    class="link-to-prism">src/app/services/personas.service.ts:65</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Crea un cliente nuevo (ficha de cliente + ficha de usuario).</p>
+                        <div class="io-description"><p>Crea un cliente nuevo con fichas normalizadas de cliente y usuario.</p>
 </div>
 
                             <div class="io-description">
@@ -289,6 +295,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -303,6 +310,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Datos personales del cliente, incluido el correo.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -312,7 +323,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Nada; guarda ambas fichas en LocalStorage.</p>
+
                             </div>
                 </td>
             </tr>
@@ -338,8 +350,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="11"
-                                    class="link-to-prism">src/app/services/personas.service.ts:11</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="15"
+                                    class="link-to-prism">src/app/services/personas.service.ts:15</a></div>
                         </td>
                     </tr>
 
@@ -375,14 +387,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="48"
-                                    class="link-to-prism">src/app/services/personas.service.ts:48</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="96"
+                                    class="link-to-prism">src/app/services/personas.service.ts:96</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Elimina solo la ficha de cliente por ID.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -393,6 +407,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -407,6 +422,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Identificador de la ficha.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -416,7 +435,83 @@
 
                         </div>
                             <div class="io-description">
+                                <p>Nada.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="eliminarPorCorreo"></a>
+                    <span class="name">
+                        <span ><b>eliminarPorCorreo</b></span>
+                        <a href="#eliminarPorCorreo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>eliminarPorCorreo(correo: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="85"
+                                    class="link-to-prism">src/app/services/personas.service.ts:85</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Elimina las fichas de cliente y usuario asociadas a un correo.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
                                 
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>correo</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Correo normalizado.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Nada; conserva las cuentas administrativas.</p>
+
                             </div>
                 </td>
             </tr>
@@ -442,14 +537,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="52"
-                                    class="link-to-prism">src/app/services/personas.service.ts:52</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="103"
+                                    class="link-to-prism">src/app/services/personas.service.ts:103</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Elimina una ficha de usuario por ID, protegiendo administradores.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -460,6 +557,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -474,6 +572,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Identificador de la ficha.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -483,7 +585,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Nada.</p>
+
                             </div>
                 </td>
             </tr>
@@ -509,15 +612,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="26"
-                                    class="link-to-prism">src/app/services/personas.service.ts:26</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="34"
+                                    class="link-to-prism">src/app/services/personas.service.ts:34</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Actualiza el perfil. findIndex() busca la ficha; si no existe, la crea.</p>
+                        <div class="io-description"><p>Actualiza el perfil y la ficha de usuario asociada.
+findIndex() busca la ficha; si no existe, la crea.</p>
 </div>
 
                             <div class="io-description">
@@ -600,8 +704,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="15"
-                                    class="link-to-prism">src/app/services/personas.service.ts:15</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="21"
+                                    class="link-to-prism">src/app/services/personas.service.ts:21</a></div>
                         </td>
                     </tr>
 
@@ -620,6 +724,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -634,6 +739,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Correo normalizado de la cuenta.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -643,7 +752,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Nombre, teléfono y dirección disponibles.</p>
+
                             </div>
                 </td>
             </tr>
@@ -669,8 +779,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="12"
-                                    class="link-to-prism">src/app/services/personas.service.ts:12</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="16"
+                                    class="link-to-prism">src/app/services/personas.service.ts:16</a></div>
                         </td>
                     </tr>
 
@@ -719,7 +829,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/services/personas.service.ts:9</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/services/personas.service.ts:13</a></div>
                         </td>
                     </tr>
 
@@ -737,7 +847,11 @@ import { CLIENTES_INICIALES, USUARIOS_INICIALES } from &#x27;../data/datos-inici
 import { Cliente, Usuario } from &#x27;../models/usuario&#x27;;
 import { StorageService } from &#x27;./storage.service&#x27;;
 
-/** S4 · Clientes, usuarios y perfil. Reemplaza perfil-s3.js y los mantenedores del admin. */
+/**
+ * Clientes, usuarios y perfiles.
+ * Usa el correo normalizado como identificador común y mantiene sincronizadas
+ * las fichas de cliente y usuario.
+ */
 @Injectable({ providedIn: &#x27;root&#x27; })
 export class PersonasService {
   private readonly storage &#x3D; inject(StorageService);
@@ -745,44 +859,91 @@ export class PersonasService {
   clientes(): Cliente[] { return this.storage.leer&lt;Cliente[]&gt;(&#x27;clientes&#x27;, CLIENTES_INICIALES); }
   usuarios(): Usuario[] { return this.storage.leer&lt;Usuario[]&gt;(&#x27;usuarios&#x27;, USUARIOS_INICIALES); }
 
-  /** Datos del perfil de un correo: primero busca en clientes, luego en usuarios. */
+  /** Datos del perfil de un correo: primero busca en clientes, luego en usuarios.
+   * @param correo Correo normalizado de la cuenta.
+   * @returns Nombre, teléfono y dirección disponibles. */
   perfil(correo: string): { nombre: string; telefono: string; direccion: string } {
-    const cliente &#x3D; this.clientes().find(c &#x3D;&gt; c.correo &#x3D;&#x3D;&#x3D; correo);
+    const buscado &#x3D; correo.trim().toLowerCase();
+    const cliente &#x3D; this.clientes().find(c &#x3D;&gt; c.correo.toLowerCase() &#x3D;&#x3D;&#x3D; buscado);
     if (cliente) return { nombre: cliente.nombre, telefono: cliente.telefono, direccion: cliente.direccion };
-    const usuario &#x3D; this.usuarios().find(u &#x3D;&gt; u.correo &#x3D;&#x3D;&#x3D; correo);
+    const usuario &#x3D; this.usuarios().find(u &#x3D;&gt; u.correo.toLowerCase() &#x3D;&#x3D;&#x3D; buscado);
     return { nombre: usuario?.nombre ?? &#x27;&#x27;, telefono: &#x27;&#x27;, direccion: &#x27;&#x27; };
   }
 
-  /** Actualiza el perfil. findIndex() busca la ficha; si no existe, la crea.
+  /** Actualiza el perfil y la ficha de usuario asociada.
+   * findIndex() busca la ficha; si no existe, la crea.
    * @param correo Correo que identifica al cliente.
    * @param datos Nombre, teléfono y dirección nuevos.
    * @returns Nada; guarda los cambios en localStorage. */
   guardarPerfil(correo: string, datos: { nombre: string; telefono: string; direccion: string }): void {
+    const buscado &#x3D; correo.trim().toLowerCase();
+    const nombre &#x3D; datos.nombre.trim();
     const lista &#x3D; this.clientes();
-    const posicion &#x3D; lista.findIndex(c &#x3D;&gt; c.correo &#x3D;&#x3D;&#x3D; correo);
+    const posicion &#x3D; lista.findIndex(c &#x3D;&gt; c.correo.toLowerCase() &#x3D;&#x3D;&#x3D; buscado);
     if (posicion &gt;&#x3D; 0) {
-      lista[posicion] &#x3D; { ...lista[posicion], ...datos };
+      lista[posicion] &#x3D; { ...lista[posicion], ...datos, nombre };
     } else {
-      lista.push({ id: Math.max(0, ...lista.map(c &#x3D;&gt; c.id)) + 1, correo, ...datos });
+      lista.push({ id: Math.max(0, ...lista.map(c &#x3D;&gt; c.id)) + 1, correo: buscado, ...datos, nombre });
     }
     this.storage.guardar(&#x27;clientes&#x27;, lista);
+
+    const usuarios &#x3D; this.usuarios();
+    const usuarioPosicion &#x3D; usuarios.findIndex(u &#x3D;&gt; u.correo.toLowerCase() &#x3D;&#x3D;&#x3D; buscado);
+    if (usuarioPosicion &gt;&#x3D; 0) {
+      usuarios[usuarioPosicion] &#x3D; { ...usuarios[usuarioPosicion], nombre };
+    } else {
+      usuarios.push({
+        id: Math.max(0, ...usuarios.map(u &#x3D;&gt; u.id)) + 1,
+        nombre,
+        usuario: buscado.split(&#x27;@&#x27;)[0],
+        correo: buscado,
+        rol: &#x27;cliente&#x27;
+      });
+    }
+    this.storage.guardar(&#x27;usuarios&#x27;, usuarios);
   }
 
-  /** Crea un cliente nuevo (ficha de cliente + ficha de usuario). */
+  /** Crea un cliente nuevo con fichas normalizadas de cliente y usuario.
+   * @param datos Datos personales del cliente, incluido el correo.
+   * @returns Nada; guarda ambas fichas en LocalStorage. */
   agregarCliente(datos: Omit&lt;Cliente, &#x27;id&#x27;&gt;): void {
+    const correo &#x3D; datos.correo.trim().toLowerCase();
+    const nombre &#x3D; datos.nombre.trim();
     const lista &#x3D; this.clientes();
-    this.storage.guardar(&#x27;clientes&#x27;, [...lista, { ...datos, id: Math.max(0, ...lista.map(c &#x3D;&gt; c.id)) + 1 }]);
+    this.storage.guardar(&#x27;clientes&#x27;, [...lista, {
+      ...datos,
+      correo,
+      nombre,
+      id: Math.max(0, ...lista.map(c &#x3D;&gt; c.id)) + 1
+    }]);
     const usuarios &#x3D; this.usuarios();
     this.storage.guardar(&#x27;usuarios&#x27;, [...usuarios, {
       id: Math.max(0, ...usuarios.map(u &#x3D;&gt; u.id)) + 1,
-      nombre: datos.nombre, usuario: datos.correo.split(&#x27;@&#x27;)[0], correo: datos.correo, rol: &#x27;cliente&#x27;
+      nombre, usuario: correo.split(&#x27;@&#x27;)[0], correo, rol: &#x27;cliente&#x27;
     }]);
   }
 
+  /** Elimina las fichas de cliente y usuario asociadas a un correo.
+   * @param correo Correo normalizado.
+   * @returns Nada; conserva las cuentas administrativas. */
+  eliminarPorCorreo(correo: string): void {
+    const buscado &#x3D; correo.trim().toLowerCase();
+    this.storage.guardar(&#x27;clientes&#x27;, this.clientes().filter(c &#x3D;&gt; c.correo.toLowerCase() !&#x3D;&#x3D; buscado));
+    this.storage.guardar(&#x27;usuarios&#x27;, this.usuarios().filter(u &#x3D;&gt;
+      u.correo.toLowerCase() !&#x3D;&#x3D; buscado || u.rol &#x3D;&#x3D;&#x3D; &#x27;administrador&#x27;
+    ));
+  }
+
+  /** Elimina solo la ficha de cliente por ID.
+   * @param id Identificador de la ficha.
+   * @returns Nada. */
   eliminarCliente(id: number): void {
     this.storage.guardar(&#x27;clientes&#x27;, this.clientes().filter(c &#x3D;&gt; c.id !&#x3D;&#x3D; id));
   }
 
+  /** Elimina una ficha de usuario por ID, protegiendo administradores.
+   * @param id Identificador de la ficha.
+   * @returns Nada. */
   eliminarUsuario(id: number): void {
     // Protección de demo: el administrador no puede eliminarse a sí mismo.
     this.storage.guardar(&#x27;usuarios&#x27;, this.usuarios().filter(u &#x3D;&gt; u.rol &#x3D;&#x3D;&#x3D; &#x27;administrador&#x27; || u.id !&#x3D;&#x3D; id));

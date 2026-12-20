@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html class="no-js" lang="">
     <head>
         <meta charset="utf-8">
@@ -154,6 +154,8 @@
         <p>S4 · Panel del administrador con pestañas. Cada pestaña es un bloque *ngIf;
 cada tabla es un *ngFor. Los mantenedores de S3 (crear, editar, eliminar) se conservan.
 Este panel administra productos, inventario, clientes, usuarios y pedidos.
+Las eliminaciones destructivas usan confirmación modal: el producto conserva el
+flujo DELETE existente y la cuenta elimina sus fichas, cuenta y carrito.
 Las escrituras del catálogo esperan la confirmación de JSON Server y muestran
 estados de carga o errores sin cambiar el diseño de las pestañas.</p>
 
@@ -282,6 +284,16 @@ estados de carga o errores sin cambiar el diseño de las pestañas.</p>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#cuentaPendienteEliminar" >cuentaPendienteEliminar</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#cuentas" >cuentas</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#editandoId" >editandoId</a>
                             </li>
                             <li>
@@ -305,7 +317,27 @@ estados de carga o errores sin cambiar el diseño de las pestañas.</p>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#juegoPendienteEliminar" >juegoPendienteEliminar</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#mensaje" >mensaje</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#modalCuentaEliminando" >modalCuentaEliminando</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#modalCuentaError" >modalCuentaError</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#modalEliminando" >modalEliminando</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#modalError" >modalError</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
@@ -367,6 +399,22 @@ estados de carga o errores sin cambiar el diseño de las pestañas.</p>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#cancelarEliminarCuenta" >cancelarEliminarCuenta</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#cancelarEliminarJuego" >cancelarEliminarJuego</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#confirmarEliminacion" >confirmarEliminacion</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#confirmarEliminacionCuenta" >confirmarEliminacionCuenta</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#editar" >editar</a>
                             </li>
                             <li>
@@ -417,6 +465,14 @@ estados de carga o errores sin cambiar el diseño de las pestañas.</p>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#solicitarEliminarCuenta" >solicitarEliminarCuenta</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#solicitarEliminarJuego" >solicitarEliminarJuego</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#stock" >stock</a>
                             </li>
                         </ul>
@@ -454,7 +510,7 @@ estados de carga o errores sin cambiar el diseño de las pestañas.</p>
 
 
     <section data-compodoc="block-methods">
-    
+
     <h3 id="methods">
         Methods
     </h3>
@@ -478,8 +534,8 @@ estados de carga o errores sin cambiar el diseño de las pestañas.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="95"
-                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:95</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="111"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:111</a></div>
                         </td>
                     </tr>
 
@@ -491,7 +547,7 @@ estados de carga o errores sin cambiar el diseño de las pestañas.</p>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
-                                
+
                                 <table class="params">
                                     <thead>
                                         <tr>
@@ -537,6 +593,180 @@ estados de carga o errores sin cambiar el diseño de las pestañas.</p>
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="cancelarEliminarCuenta"></a>
+                    <span class="name">
+                        <span ><b>cancelarEliminarCuenta</b></span>
+                        <a href="#cancelarEliminarCuenta"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cancelarEliminarCuenta()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="291"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:291</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Cancela la eliminación de cuenta sin modificar datos.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Nada; solo puede cerrar cuando no hay eliminación en curso.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancelarEliminarJuego"></a>
+                    <span class="name">
+                        <span ><b>cancelarEliminarJuego</b></span>
+                        <a href="#cancelarEliminarJuego"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cancelarEliminarJuego()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="145"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:145</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Cancela la eliminación y cierra el modal sin enviar una solicitud.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Nada; solo puede cerrar cuando no hay una eliminación en curso.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirmarEliminacion"></a>
+                    <span class="name">
+                        <span ><b>confirmarEliminacion</b></span>
+                        <a href="#confirmarEliminacion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>confirmarEliminacion()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="154"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:154</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Confirma la eliminación pendiente y ejecuta una única solicitud DELETE.
+El guardado de estado impide repetir la solicitud mientras está activa.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Nada; evita solicitudes duplicadas mientras la petición está activa.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirmarEliminacionCuenta"></a>
+                    <span class="name">
+                        <span ><b>confirmarEliminacionCuenta</b></span>
+                        <a href="#confirmarEliminacionCuenta"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>confirmarEliminacionCuenta()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="300"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:300</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Confirma y ejecuta una única eliminación completa de cuenta.
+Elimina cuenta, cliente, usuario y carrito, pero conserva pedidos históricos.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Nada; conserva pedidos y actualiza las tablas después del éxito.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="editar"></a>
                     <span class="name">
                         <span ><b>editar</b></span>
@@ -553,8 +783,8 @@ estados de carga o errores sin cambiar el diseño de las pestañas.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="185"
-                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:185</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="235"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:235</a></div>
                         </td>
                     </tr>
 
@@ -567,7 +797,7 @@ El valor <code>null</code> de oferta se presenta como campo vacío para mantener
 
                             <div class="io-description">
                                 <b>Parameters :</b>
-                                
+
                                 <table class="params">
                                     <thead>
                                         <tr>
@@ -629,20 +859,21 @@ El valor <code>null</code> de oferta se presenta como campo vacío para mantener
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="208"
-                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:208</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="259"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:259</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Elimina la ficha de un cliente.</p>
+                        <div class="io-description"><p>Abre la confirmación de eliminación de la cuenta asociada a un cliente.
+El cliente y el usuario se eliminan mediante la misma cuenta común.</p>
 </div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
-                                
+
                                 <table class="params">
                                     <thead>
                                         <tr>
@@ -677,7 +908,7 @@ El valor <code>null</code> de oferta se presenta como campo vacío para mantener
 
                         </div>
                             <div class="io-description">
-                                <p>Nada; refresca la tabla.</p>
+                                <p>Nada; abre el modal con el correo y nombre del cliente.</p>
 
                             </div>
                 </td>
@@ -704,21 +935,21 @@ El valor <code>null</code> de oferta se presenta como campo vacío para mantener
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="121"
-                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:121</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="164"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:164</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Elimina un juego del catálogo mediante DELETE.
+                        <div class="io-description"><p>Elimina un juego del catálogo mediante DELETE tras la confirmación.
 Si falla, presenta el error y recarga el catálogo.</p>
 </div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
-                                
+
                                 <table class="params">
                                     <thead>
                                         <tr>
@@ -781,20 +1012,21 @@ Si falla, presenta el error y recarga el catálogo.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="213"
-                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:213</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="268"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:268</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Elimina una ficha de usuario (el administrador no puede eliminarse).</p>
+                        <div class="io-description"><p>Abre la confirmación de eliminación de la cuenta asociada a un usuario.
+El flujo es común con el mantenedor de clientes.</p>
 </div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
-                                
+
                                 <table class="params">
                                     <thead>
                                         <tr>
@@ -829,7 +1061,7 @@ Si falla, presenta el error y recarga el catálogo.</p>
 
                         </div>
                             <div class="io-description">
-                                <p>Nada; refresca la tabla.</p>
+                                <p>Nada; abre el modal con el correo y nombre del usuario.</p>
 
                             </div>
                 </td>
@@ -856,8 +1088,8 @@ Si falla, presenta el error y recarga el catálogo.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="143"
-                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:143</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="193"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:193</a></div>
                         </td>
                     </tr>
 
@@ -899,8 +1131,8 @@ el panel mientras se recarga el catálogo.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="200"
-                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:200</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="250"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:250</a></div>
                         </td>
                     </tr>
 
@@ -938,8 +1170,8 @@ el panel mientras se recarga el catálogo.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="69"
-                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:69</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="85"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:85</a></div>
                         </td>
                     </tr>
 
@@ -951,7 +1183,7 @@ el panel mientras se recarga el catálogo.</p>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
-                                
+
                                 <table class="params">
                                     <thead>
                                         <tr>
@@ -1031,8 +1263,8 @@ el panel mientras se recarga el catálogo.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="246"
-                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:246</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="351"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:351</a></div>
                         </td>
                     </tr>
 
@@ -1044,7 +1276,7 @@ el panel mientras se recarga el catálogo.</p>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
-                                
+
                                 <table class="params">
                                     <thead>
                                         <tr>
@@ -1074,7 +1306,7 @@ el panel mientras se recarga el catálogo.</p>
 
                         </div>
                             <div class="io-description">
-                                
+
                             </div>
                 </td>
             </tr>
@@ -1100,8 +1332,8 @@ el panel mientras se recarga el catálogo.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="82"
-                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:82</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="98"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:98</a></div>
                         </td>
                     </tr>
 
@@ -1141,8 +1373,8 @@ el panel mientras se recarga el catálogo.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="239"
-                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:239</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="344"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:344</a></div>
                         </td>
                     </tr>
 
@@ -1180,8 +1412,8 @@ el panel mientras se recarga el catálogo.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="86"
-                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:86</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="102"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:102</a></div>
                         </td>
                     </tr>
 
@@ -1223,8 +1455,8 @@ el panel mientras se recarga el catálogo.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="219"
-                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:219</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="324"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:324</a></div>
                         </td>
                     </tr>
 
@@ -1252,6 +1484,174 @@ después de que la sincronización del catálogo termina correctamente.</p>
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="solicitarEliminarCuenta"></a>
+                    <span class="name">
+                        <span ><b>solicitarEliminarCuenta</b></span>
+                        <a href="#solicitarEliminarCuenta"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>solicitarEliminarCuenta(correo: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, nombre: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="278"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:278</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Selecciona una cuenta para pedir confirmación antes de eliminar sus datos.
+Protege al administrador activo y normaliza el correo común.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>correo</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Correo normalizado de la cuenta.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>nombre</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Nombre visible de la cuenta.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Nada; evita abrir el modal si está procesándose.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="solicitarEliminarJuego"></a>
+                    <span class="name">
+                        <span ><b>solicitarEliminarJuego</b></span>
+                        <a href="#solicitarEliminarJuego"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>solicitarEliminarJuego(juego: <a href="../interfaces/Juego.html" target="_self">Juego</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="137"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:137</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Abre la confirmación de eliminación para el juego seleccionado.
+No inicia ninguna solicitud HTTP.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>juego</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Juego.html" target="_self" >Juego</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Producto que se mostrará en el modal.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Nada; guarda el producto pendiente y limpia errores anteriores.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="stock"></a>
                     <span class="name">
                         <span ><b>stock</b></span>
@@ -1268,8 +1668,8 @@ después de que la sincronización del catálogo termina correctamente.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="102"
-                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:102</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/app/pages/admin/admin.component.ts:118</a></div>
                         </td>
                     </tr>
 
@@ -1282,7 +1682,7 @@ Si falla, muestra el error y vuelve a consultar el catálogo.</p>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
-                                
+
                                 <table class="params">
                                     <thead>
                                         <tr>
@@ -1344,7 +1744,7 @@ Si falla, muestra el error y vuelve a consultar el catálogo.</p>
 </section>
 
     <section data-compodoc="block-properties">
-    
+
     <h3 id="inputs">
         Properties
     </h3>
@@ -1373,7 +1773,7 @@ Si falla, muestra el error y vuelve a consultar el catálogo.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/pages/admin/admin.component.ts:29</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/pages/admin/admin.component.ts:32</a></div>
                         </td>
                     </tr>
 
@@ -1404,7 +1804,77 @@ Si falla, muestra el error y vuelve a consultar el catálogo.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/pages/admin/admin.component.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/pages/admin/admin.component.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cuentaPendienteEliminar"></a>
+                    <span class="name">
+                        <span ><b>cuentaPendienteEliminar</b></span>
+                        <a href="#cuentaPendienteEliminar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>literal type | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/pages/admin/admin.component.ts:54</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Cuenta seleccionada para confirmar su eliminación completa.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cuentas"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>cuentas</b></span>
+                        <a href="#cuentas"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(CuentasService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/pages/admin/admin.component.ts:36</a></div>
                         </td>
                     </tr>
 
@@ -1435,7 +1905,7 @@ Si falla, muestra el error y vuelve a consultar el catálogo.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/pages/admin/admin.component.ts:44</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/app/pages/admin/admin.component.ts:60</a></div>
                         </td>
                     </tr>
 
@@ -1472,7 +1942,7 @@ Si falla, muestra el error y vuelve a consultar el catálogo.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/pages/admin/admin.component.ts:41</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/pages/admin/admin.component.ts:45</a></div>
                         </td>
                     </tr>
 
@@ -1505,7 +1975,7 @@ Si falla, muestra el error y vuelve a consultar el catálogo.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/pages/admin/admin.component.ts:46</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">src/app/pages/admin/admin.component.ts:62</a></div>
                         </td>
                     </tr>
 
@@ -1545,7 +2015,7 @@ Si falla, muestra el error y vuelve a consultar el catálogo.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/pages/admin/admin.component.ts:53</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/pages/admin/admin.component.ts:69</a></div>
                         </td>
                     </tr>
 
@@ -1584,10 +2054,47 @@ También se utiliza para edición y mantiene las validaciones de sus campos.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/pages/admin/admin.component.ts:42</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/pages/admin/admin.component.ts:46</a></div>
                         </td>
                     </tr>
 
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="juegoPendienteEliminar"></a>
+                    <span class="name">
+                        <span ><b>juegoPendienteEliminar</b></span>
+                        <a href="#juegoPendienteEliminar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Juego.html" target="_self" >Juego | null</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/pages/admin/admin.component.ts:48</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Producto seleccionado para pedir confirmación antes de eliminarlo.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1615,10 +2122,158 @@ También se utiliza para edición y mantiene las validaciones de sus campos.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/pages/admin/admin.component.ts:40</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/pages/admin/admin.component.ts:44</a></div>
                         </td>
                     </tr>
 
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="modalCuentaEliminando"></a>
+                    <span class="name">
+                        <span ><b>modalCuentaEliminando</b></span>
+                        <a href="#modalCuentaEliminando"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/pages/admin/admin.component.ts:56</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indica si la eliminación de cuenta está procesándose.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="modalCuentaError"></a>
+                    <span class="name">
+                        <span ><b>modalCuentaError</b></span>
+                        <a href="#modalCuentaError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/pages/admin/admin.component.ts:58</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error mostrado dentro del modal de cuenta.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="modalEliminando"></a>
+                    <span class="name">
+                        <span ><b>modalEliminando</b></span>
+                        <a href="#modalEliminando"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/pages/admin/admin.component.ts:50</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indica si la eliminación confirmada está esperando la respuesta de JSON Server.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="modalError"></a>
+                    <span class="name">
+                        <span ><b>modalError</b></span>
+                        <a href="#modalError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/pages/admin/admin.component.ts:52</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error mostrado dentro del modal para permitir reintentar la eliminación.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -1646,7 +2301,7 @@ También se utiliza para edición y mantiene las validaciones de sus campos.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/pages/admin/admin.component.ts:39</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/pages/admin/admin.component.ts:43</a></div>
                         </td>
                     </tr>
 
@@ -1679,7 +2334,7 @@ También se utiliza para edición y mantiene las validaciones de sus campos.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/pages/admin/admin.component.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/pages/admin/admin.component.ts:37</a></div>
                         </td>
                     </tr>
 
@@ -1712,7 +2367,7 @@ También se utiliza para edición y mantiene las validaciones de sus campos.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/pages/admin/admin.component.ts:32</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/pages/admin/admin.component.ts:35</a></div>
                         </td>
                     </tr>
 
@@ -1744,7 +2399,7 @@ También se utiliza para edición y mantiene las validaciones de sus campos.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/pages/admin/admin.component.ts:30</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/pages/admin/admin.component.ts:33</a></div>
                         </td>
                     </tr>
 
@@ -1776,7 +2431,7 @@ También se utiliza para edición y mantiene las validaciones de sus campos.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/pages/admin/admin.component.ts:31</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/pages/admin/admin.component.ts:34</a></div>
                         </td>
                     </tr>
 
@@ -1809,7 +2464,7 @@ También se utiliza para edición y mantiene las validaciones de sus campos.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/pages/admin/admin.component.ts:34</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/pages/admin/admin.component.ts:38</a></div>
                         </td>
                     </tr>
 
@@ -1840,7 +2495,7 @@ También se utiliza para edición y mantiene las validaciones de sus campos.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/pages/admin/admin.component.ts:38</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/pages/admin/admin.component.ts:42</a></div>
                         </td>
                     </tr>
 
@@ -1871,7 +2526,7 @@ También se utiliza para edición y mantiene las validaciones de sus campos.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/pages/admin/admin.component.ts:36</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/pages/admin/admin.component.ts:40</a></div>
                         </td>
                     </tr>
 
@@ -1900,7 +2555,7 @@ También se utiliza para edición y mantiene las validaciones de sus campos.</p>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">src/app/pages/admin/admin.component.ts:77</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="93" class="link-to-prism">src/app/pages/admin/admin.component.ts:93</a></div>
                                 </td>
                             </tr>
                     <tr>
@@ -1932,6 +2587,7 @@ import { IMAGEN_JUEGO_PREDETERMINADA, Juego } from &#x27;../../models/juego&#x27
 import { Cliente, Usuario } from &#x27;../../models/usuario&#x27;;
 import { Pedido } from &#x27;../../models/pedido&#x27;;
 import { CatalogoService } from &#x27;../../services/catalogo.service&#x27;;
+import { CuentasService } from &#x27;../../services/cuentas.service&#x27;;
 import { PedidosService } from &#x27;../../services/pedidos.service&#x27;;
 import { PersonasService } from &#x27;../../services/personas.service&#x27;;
 import { SesionService } from &#x27;../../services/sesion.service&#x27;;
@@ -1941,6 +2597,8 @@ import { StorageService } from &#x27;../../services/storage.service&#x27;;
  * S4 · Panel del administrador con pestañas. Cada pestaña es un bloque *ngIf;
  * cada tabla es un *ngFor. Los mantenedores de S3 (crear, editar, eliminar) se conservan.
  * Este panel administra productos, inventario, clientes, usuarios y pedidos.
+ * Las eliminaciones destructivas usan confirmación modal: el producto conserva el
+ * flujo DELETE existente y la cuenta elimina sus fichas, cuenta y carrito.
  * Las escrituras del catálogo esperan la confirmación de JSON Server y muestran
  * estados de carga o errores sin cambiar el diseño de las pestañas.
  */
@@ -1955,6 +2613,7 @@ export class AdminComponent implements OnInit {
   readonly productos &#x3D; this.catalogo.juegos;
   readonly sesion &#x3D; inject(SesionService);
   private readonly personas &#x3D; inject(PersonasService);
+  private readonly cuentas &#x3D; inject(CuentasService);
   private readonly pedidosSrv &#x3D; inject(PedidosService);
   private readonly storage &#x3D; inject(StorageService);
 
@@ -1965,6 +2624,18 @@ export class AdminComponent implements OnInit {
   mensaje &#x3D; &#x27;&#x27;;
   error &#x3D; &#x27;&#x27;;
   guardando &#x3D; false;
+  /** Producto seleccionado para pedir confirmación antes de eliminarlo. */
+  juegoPendienteEliminar: Juego | null &#x3D; null;
+  /** Indica si la eliminación confirmada está esperando la respuesta de JSON Server. */
+  modalEliminando &#x3D; false;
+  /** Error mostrado dentro del modal para permitir reintentar la eliminación. */
+  modalError &#x3D; &#x27;&#x27;;
+  /** Cuenta seleccionada para confirmar su eliminación completa. */
+  cuentaPendienteEliminar: { correo: string; nombre: string } | null &#x3D; null;
+  /** Indica si la eliminación de cuenta está procesándose. */
+  modalCuentaEliminando &#x3D; false;
+  /** Error mostrado dentro del modal de cuenta. */
+  modalCuentaError &#x3D; &#x27;&#x27;;
   /** ID del juego que se está editando; null cuando se agrega uno nuevo. */
   editandoId: number | null &#x3D; null;
 
@@ -2039,7 +2710,34 @@ export class AdminComponent implements OnInit {
     });
   }
 
-  /** Elimina un juego del catálogo mediante DELETE.
+  /** Abre la confirmación de eliminación para el juego seleccionado.
+   * No inicia ninguna solicitud HTTP.
+   * @param juego Producto que se mostrará en el modal.
+   * @returns Nada; guarda el producto pendiente y limpia errores anteriores. */
+  solicitarEliminarJuego(juego: Juego): void {
+    if (this.modalEliminando) return;
+    this.juegoPendienteEliminar &#x3D; juego;
+    this.modalError &#x3D; &#x27;&#x27;;
+  }
+
+  /** Cancela la eliminación y cierra el modal sin enviar una solicitud.
+   * @returns Nada; solo puede cerrar cuando no hay una eliminación en curso. */
+  cancelarEliminarJuego(): void {
+    if (this.modalEliminando) return;
+    this.juegoPendienteEliminar &#x3D; null;
+    this.modalError &#x3D; &#x27;&#x27;;
+  }
+
+  /** Confirma la eliminación pendiente y ejecuta una única solicitud DELETE.
+   * El guardado de estado impide repetir la solicitud mientras está activa.
+   * @returns Nada; evita solicitudes duplicadas mientras la petición está activa. */
+  confirmarEliminacion(): void {
+    if (this.modalEliminando || !this.juegoPendienteEliminar) return;
+    this.modalEliminando &#x3D; true;
+    this.eliminarJuego(this.juegoPendienteEliminar.id);
+  }
+
+  /** Elimina un juego del catálogo mediante DELETE tras la confirmación.
    * @param id Identificador del juego.
    * @returns Nada; informa éxito solo después de la respuesta HTTP.
    * Si falla, presenta el error y recarga el catálogo. */
@@ -2048,10 +2746,17 @@ export class AdminComponent implements OnInit {
     this.error &#x3D; &#x27;&#x27;;
     this.guardando &#x3D; true;
     this.catalogo.eliminar(id).subscribe({
-      next: () &#x3D;&gt; { this.mensaje &#x3D; &#x27;Juego eliminado del catálogo.&#x27;; },
+      next: () &#x3D;&gt; {
+        this.mensaje &#x3D; &#x27;Juego eliminado del catálogo.&#x27;;
+        this.juegoPendienteEliminar &#x3D; null;
+        this.modalEliminando &#x3D; false;
+        this.modalError &#x3D; &#x27;&#x27;;
+      },
       error: error &#x3D;&gt; {
         this.guardando &#x3D; false;
         this.error &#x3D; this.mensajeDeError(error);
+        this.modalEliminando &#x3D; false;
+        this.modalError &#x3D; &#x60;No se pudo eliminar el producto. ${this.mensajeDeError(error)} Puedes intentarlo nuevamente.&#x60;;
         this.recargarCatalogo();
       },
       complete: () &#x3D;&gt; { this.guardando &#x3D; false; }
@@ -2127,15 +2832,70 @@ export class AdminComponent implements OnInit {
     this.formulario.reset();
   }
 
-  /** Elimina la ficha de un cliente.
+  /** Abre la confirmación de eliminación de la cuenta asociada a un cliente.
+   * El cliente y el usuario se eliminan mediante la misma cuenta común.
    * @param id Identificador del cliente.
-   * @returns Nada; refresca la tabla. */
-  eliminarCliente(id: number): void { this.personas.eliminarCliente(id); this.refrescar(); }
+   * @returns Nada; abre el modal con el correo y nombre del cliente. */
+  eliminarCliente(id: number): void {
+    const cliente &#x3D; this.clientes.find(c &#x3D;&gt; c.id &#x3D;&#x3D;&#x3D; id);
+    if (cliente) this.solicitarEliminarCuenta(cliente.correo, cliente.nombre);
+  }
 
-  /** Elimina una ficha de usuario (el administrador no puede eliminarse).
+  /** Abre la confirmación de eliminación de la cuenta asociada a un usuario.
+   * El flujo es común con el mantenedor de clientes.
    * @param id Identificador del usuario.
-   * @returns Nada; refresca la tabla. */
-  eliminarUsuario(id: number): void { this.personas.eliminarUsuario(id); this.refrescar(); }
+   * @returns Nada; abre el modal con el correo y nombre del usuario. */
+  eliminarUsuario(id: number): void {
+    const usuario &#x3D; this.usuarios.find(u &#x3D;&gt; u.id &#x3D;&#x3D;&#x3D; id);
+    if (usuario) this.solicitarEliminarCuenta(usuario.correo, usuario.nombre);
+  }
+
+  /** Selecciona una cuenta para pedir confirmación antes de eliminar sus datos.
+   * Protege al administrador activo y normaliza el correo común.
+   * @param correo Correo normalizado de la cuenta.
+   * @param nombre Nombre visible de la cuenta.
+   * @returns Nada; evita abrir el modal si está procesándose. */
+  solicitarEliminarCuenta(correo: string, nombre: string): void {
+    if (this.modalCuentaEliminando) return;
+    const normalizado &#x3D; correo.trim().toLowerCase();
+    if (normalizado &#x3D;&#x3D;&#x3D; this.sesion.correo.trim().toLowerCase()) {
+      this.error &#x3D; &#x27;No puedes eliminar la cuenta del administrador activo.&#x27;;
+      return;
+    }
+    this.cuentaPendienteEliminar &#x3D; { correo: normalizado, nombre };
+    this.modalCuentaError &#x3D; &#x27;&#x27;;
+  }
+
+  /** Cancela la eliminación de cuenta sin modificar datos.
+   * @returns Nada; solo puede cerrar cuando no hay eliminación en curso. */
+  cancelarEliminarCuenta(): void {
+    if (this.modalCuentaEliminando) return;
+    this.cuentaPendienteEliminar &#x3D; null;
+    this.modalCuentaError &#x3D; &#x27;&#x27;;
+  }
+
+  /** Confirma y ejecuta una única eliminación completa de cuenta.
+   * Elimina cuenta, cliente, usuario y carrito, pero conserva pedidos históricos.
+   * @returns Nada; conserva pedidos y actualiza las tablas después del éxito. */
+  confirmarEliminacionCuenta(): void {
+    if (this.modalCuentaEliminando || !this.cuentaPendienteEliminar) return;
+    this.modalCuentaEliminando &#x3D; true;
+    this.guardando &#x3D; true;
+    const correo &#x3D; this.cuentaPendienteEliminar.correo;
+    const eliminada &#x3D; this.cuentas.eliminarCuenta(correo);
+    if (!eliminada) {
+      this.modalCuentaEliminando &#x3D; false;
+      this.guardando &#x3D; false;
+      this.modalCuentaError &#x3D; &#x27;No se pudo eliminar la cuenta. La cuenta administrativa está protegida o ya no existe.&#x27;;
+      return;
+    }
+    this.mensaje &#x3D; &#x27;Cuenta eliminada. Los pedidos históricos se conservaron.&#x27;;
+    this.cuentaPendienteEliminar &#x3D; null;
+    this.modalCuentaEliminando &#x3D; false;
+    this.modalCuentaError &#x3D; &#x27;&#x27;;
+    this.guardando &#x3D; false;
+    this.refrescar();
+  }
 
   /** Borra los cambios de demostración y vuelve a los datos iniciales.
    * Restaura el catálogo por REST y limpia los datos locales de demostración solo
@@ -2234,7 +2994,8 @@ export class AdminComponent implements OnInit {
                 &lt;/td&gt;
                 &lt;td&gt;
                   &lt;button class&#x3D;&quot;btn-mini&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;editar(juego)&quot; [disabled]&#x3D;&quot;guardando&quot;&gt;Editar&lt;/button&gt;
-                  &lt;button class&#x3D;&quot;btn-mini peligro&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;eliminarJuego(juego.id)&quot; [disabled]&#x3D;&quot;guardando&quot;&gt;Eliminar&lt;/button&gt;
+                  &lt;button class&#x3D;&quot;btn-mini peligro&quot; type&#x3D;&quot;button&quot; data-testid&#x3D;&quot;btn-eliminar-juego&quot;
+                    (click)&#x3D;&quot;solicitarEliminarJuego(juego)&quot; [disabled]&#x3D;&quot;guardando&quot;&gt;Eliminar&lt;/button&gt;
                 &lt;/td&gt;
               &lt;/tr&gt;
             &lt;/tbody&gt;
@@ -2344,6 +3105,72 @@ export class AdminComponent implements OnInit {
       &lt;a routerLink&#x3D;&quot;/login&quot;&gt;Ir a ingresar&lt;/a&gt;
     &lt;/div&gt;
   &lt;/ng-template&gt;
+
+  &lt;ng-container *ngIf&#x3D;&quot;juegoPendienteEliminar as juego&quot;&gt;
+    &lt;div class&#x3D;&quot;modal modal-confirmacion fade show d-block&quot; tabindex&#x3D;&quot;-1&quot; role&#x3D;&quot;dialog&quot; aria-modal&#x3D;&quot;true&quot;
+      aria-labelledby&#x3D;&quot;titulo-eliminar-producto&quot; aria-describedby&#x3D;&quot;mensaje-eliminar-producto&quot;
+      (keydown.escape)&#x3D;&quot;cancelarEliminarJuego()&quot;&gt;
+      &lt;div class&#x3D;&quot;modal-dialog modal-dialog-centered&quot;&gt;
+        &lt;div class&#x3D;&quot;modal-content register-panel&quot;&gt;
+          &lt;div class&#x3D;&quot;modal-header border-0&quot;&gt;
+            &lt;h2 class&#x3D;&quot;modal-title section-label&quot; id&#x3D;&quot;titulo-eliminar-producto&quot;&gt;Eliminar producto&lt;/h2&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;modal-body&quot;&gt;
+            &lt;p class&#x3D;&quot;modal-confirmacion-nombre&quot;&gt;&lt;strong&gt;{{juego.nombre}}&lt;/strong&gt;&lt;/p&gt;
+            &lt;p class&#x3D;&quot;modal-confirmacion-mensaje&quot; id&#x3D;&quot;mensaje-eliminar-producto&quot;&gt;
+              ¿Estás seguro de que deseas eliminar este producto del catálogo? Esta acción no se puede deshacer
+            &lt;/p&gt;
+            &lt;p class&#x3D;&quot;form-status error modal-confirmacion-error&quot; *ngIf&#x3D;&quot;modalError&quot; role&#x3D;&quot;alert&quot;&gt;{{modalError}}&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;modal-footer border-0 modal-confirmacion-footer&quot;&gt;
+            &lt;button class&#x3D;&quot;cta cta-secondary modal-confirmacion-boton modal-confirmacion-cancelar&quot;
+              type&#x3D;&quot;button&quot; data-testid&#x3D;&quot;btn-cancelar-eliminacion&quot;
+              (click)&#x3D;&quot;cancelarEliminarJuego()&quot; [disabled]&#x3D;&quot;modalEliminando&quot; autofocus&gt;Cancelar&lt;/button&gt;
+            &lt;button class&#x3D;&quot;btn-mini peligro modal-confirmacion-boton modal-confirmacion-eliminar&quot;
+              type&#x3D;&quot;button&quot; data-testid&#x3D;&quot;btn-confirmar-eliminacion&quot;
+              (click)&#x3D;&quot;confirmarEliminacion()&quot; [disabled]&#x3D;&quot;modalEliminando&quot;&gt;
+              {{modalEliminando ? &#x27;Eliminando…&#x27; : &#x27;Eliminar&#x27;}}
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;modal-backdrop fade show&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;/ng-container&gt;
+
+  &lt;ng-container *ngIf&#x3D;&quot;cuentaPendienteEliminar as cuenta&quot;&gt;
+    &lt;div class&#x3D;&quot;modal modal-confirmacion fade show d-block&quot; tabindex&#x3D;&quot;-1&quot; role&#x3D;&quot;dialog&quot; aria-modal&#x3D;&quot;true&quot;
+      aria-labelledby&#x3D;&quot;titulo-eliminar-cuenta&quot; aria-describedby&#x3D;&quot;mensaje-eliminar-cuenta&quot;
+      (keydown.escape)&#x3D;&quot;cancelarEliminarCuenta()&quot;&gt;
+      &lt;div class&#x3D;&quot;modal-dialog modal-dialog-centered&quot;&gt;
+        &lt;div class&#x3D;&quot;modal-content register-panel&quot;&gt;
+          &lt;div class&#x3D;&quot;modal-header border-0&quot;&gt;
+            &lt;h2 class&#x3D;&quot;modal-title section-label&quot; id&#x3D;&quot;titulo-eliminar-cuenta&quot;&gt;Eliminar cuenta&lt;/h2&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;modal-body&quot;&gt;
+            &lt;p class&#x3D;&quot;modal-confirmacion-nombre&quot;&gt;&lt;strong&gt;{{cuenta.nombre}}&lt;/strong&gt;&lt;/p&gt;
+            &lt;p class&#x3D;&quot;modal-confirmacion-mensaje&quot; id&#x3D;&quot;mensaje-eliminar-cuenta&quot;&gt;
+              ¿Estás seguro de que deseas eliminar esta cuenta? Esta acción no se puede deshacer
+            &lt;/p&gt;
+            &lt;p class&#x3D;&quot;form-status error modal-confirmacion-error&quot; *ngIf&#x3D;&quot;modalCuentaError&quot; role&#x3D;&quot;alert&quot;&gt;
+              {{modalCuentaError}}
+            &lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;modal-footer border-0 modal-confirmacion-footer&quot;&gt;
+            &lt;button class&#x3D;&quot;cta cta-secondary modal-confirmacion-boton modal-confirmacion-cancelar&quot;
+              type&#x3D;&quot;button&quot; data-testid&#x3D;&quot;btn-cancelar-cuenta&quot;
+              (click)&#x3D;&quot;cancelarEliminarCuenta()&quot; [disabled]&#x3D;&quot;modalCuentaEliminando&quot; autofocus&gt;Cancelar&lt;/button&gt;
+            &lt;button class&#x3D;&quot;btn-mini peligro modal-confirmacion-boton modal-confirmacion-eliminar&quot;
+              type&#x3D;&quot;button&quot; data-testid&#x3D;&quot;btn-confirmar-cuenta&quot;
+              (click)&#x3D;&quot;confirmarEliminacionCuenta()&quot; [disabled]&#x3D;&quot;modalCuentaEliminando&quot;&gt;
+              {{modalCuentaEliminando ? &#x27;Eliminando…&#x27; : &#x27;Eliminar&#x27;}}
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;modal-backdrop fade show&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;/ng-container&gt;
 &lt;/div&gt;
 </code></pre>
     </div>
@@ -2367,14 +3194,14 @@ export class AdminComponent implements OnInit {
         </div>
     </div>
 
-    
+
 </div>
 
 <script src="../js/libs/vis-network.min.js"></script>
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div class="shell">  <p class="breadcrumb">    <a routerLink="/">Tienda</a>    <span aria-hidden="true">›</span>    Administración  </p>  <ng-container *ngIf="sesion.esAdmin; else sinAcceso">    <div class="category-header">      <div>        <span class="eyebrow">GESTIÓN MESAVERSO</span>        <h1>Panel de administración</h1>        <p>Administra el catálogo, las cuentas y los pedidos de demostración.</p>      </div>      <span class="big-symbol" aria-hidden="true">⚙</span>    </div>    <p class="notice-demo" *ngIf="mensaje" role="status">{{mensaje}}</p>    <p class="notice-demo" *ngIf="error" role="alert">{{error}}</p>    <ul class="nav nav-tabs admin-tabs mb-4" role="tablist" aria-label="Secciones de administración">      <li class="nav-item" role="presentation">        <button class="nav-link" [class.active]="vista === \'productos\'" type="button" role="tab"          [attr.aria-selected]="vista === \'productos\'" (click)="cambiarVista(\'productos\')">Productos</button>      </li>      <li class="nav-item" role="presentation">        <button class="nav-link" [class.active]="vista === \'clientes\'" type="button" role="tab"          [attr.aria-selected]="vista === \'clientes\'" (click)="cambiarVista(\'clientes\')">Clientes</button>      </li>      <li class="nav-item" role="presentation">        <button class="nav-link" [class.active]="vista === \'usuarios\'" type="button" role="tab"          [attr.aria-selected]="vista === \'usuarios\'" (click)="cambiarVista(\'usuarios\')">Usuarios</button>      </li>      <li class="nav-item" role="presentation">        <button class="nav-link" [class.active]="vista === \'pedidos\'" type="button" role="tab"          [attr.aria-selected]="vista === \'pedidos\'" (click)="cambiarVista(\'pedidos\')">Pedidos</button>      </li>    </ul>    <!-- PRODUCTOS: tabla con *ngFor, control de stock y formulario de alta -->    <div *ngIf="vista === \'productos\'">      <div class="register-panel">        <h2 class="section-label">PRODUCTOS E INVENTARIO</h2>        <div class="table-wrap">          <table class="mv-table">            <thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th></th></tr></thead>            <tbody>              <tr *ngFor="let juego of productos()">                <td>{{juego.id}}</td>                <td>{{juego.nombre}}</td>                <td>{{juego.categoria}}</td>                <td>{{catalogo.moneda(catalogo.precioFinal(juego))}}</td>                <td>                  <button class="btn-mini" type="button" (click)="stock(juego, -1)" [disabled]="guardando || juego.stock <= 0">−</button>                  <strong>{{juego.stock}}</strong>                  <button class="btn-mini" type="button" (click)="stock(juego, 1)" [disabled]="guardando">+</button>                </td>                <td>                  <button class="btn-mini" type="button" (click)="editar(juego)" [disabled]="guardando">Editar</button>                  <button class="btn-mini peligro" type="button" (click)="eliminarJuego(juego.id)" [disabled]="guardando">Eliminar</button>                </td>              </tr>            </tbody>          </table>        </div>      </div>      <form [formGroup]="formulario" (ngSubmit)="guardarJuego()" class="register-panel mt-4" novalidate>        <h2 class="section-label">{{ editandoId !== null ? \'EDITAR JUEGO\' : \'AGREGAR JUEGO\' }}</h2>        <label class="form-label" for="nNombre">Nombre *</label>        <input id="nNombre" class="form-control mb-1" formControlName="nombre">        <small class="field-error" *ngIf="mensajeDe(\'nombre\', \'El nombre\') as m">{{m}}</small>        <label class="form-label" for="nCat">Categoría *</label>        <select id="nCat" class="form-select mb-2" formControlName="categoria">          <option *ngFor="let c of catalogo.categorias" [value]="c.nombre">{{c.nombre}}</option>        </select>        <label class="form-label" for="nPrecio">Precio normal *</label>        <input id="nPrecio" class="form-control mb-1" type="number" formControlName="precio">        <small class="field-error" *ngIf="mensajeDe(\'precio\', \'El precio\') as m">{{m}}</small>        <label class="form-label" for="nOferta">Precio de oferta (vacío = sin oferta)</label>        <input id="nOferta" class="form-control mb-1" type="number" formControlName="precioOferta">        <small class="field-error" *ngIf="formulario.hasError(\'ofertaInvalida\') && formulario.controls.precioOferta.touched">          El precio de oferta debe ser un entero mayor que cero y menor que el precio normal.        </small>        <label class="form-label" for="nStock">Stock *</label>        <input id="nStock" class="form-control mb-1" type="number" formControlName="stock">        <small class="field-error" *ngIf="mensajeDe(\'stock\', \'El stock\') as m">{{m}}</small>        <label class="form-label" for="nImagen">Imagen (URL o ruta local, opcional)</label>        <input id="nImagen" class="form-control mb-1" type="text" formControlName="imagen"          placeholder="https://.../juego.jpg o img/catan.png" autocomplete="off">        <small class="field-error" *ngIf="mensajeDe(\'imagen\', \'La imagen\') as m">{{m}}</small>        <div class="image-preview mb-3">          <img [src]="vistaPreviaImagen" alt="Vista previa de la imagen del juego"            (error)="catalogo.manejarErrorImagen($event)">        </div>        <label class="form-label" for="nDesc">Descripción *</label>        <input id="nDesc" class="form-control mb-3" formControlName="descripcion">        <small class="field-error" *ngIf="mensajeDe(\'descripcion\', \'La descripción\') as m">{{m}}</small>        <div class="form-buttons">          <button class="cta border-0" type="submit" [disabled]="guardando">{{ editandoId !== null ? \'Guardar cambios\' : \'Guardar juego\' }}</button>          <button class="cta cta-secondary" type="button" (click)="limpiarJuego()" [disabled]="guardando">Limpiar</button>        </div>      </form>    </div>    <!-- CLIENTES -->    <div class="register-panel" *ngIf="vista === \'clientes\'">      <h2 class="section-label">CLIENTES</h2>      <div class="table-wrap">        <table class="mv-table">          <thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th></th></tr></thead>          <tbody>            <tr *ngFor="let c of clientes">              <td>{{c.id}}</td><td>{{c.nombre}}</td><td>{{c.correo}}</td><td>{{c.telefono}}</td>              <td><button class="btn-mini peligro" type="button" (click)="eliminarCliente(c.id)">Eliminar</button></td>            </tr>          </tbody>        </table>      </div>    </div>    <!-- USUARIOS: el administrador no puede eliminarse a sí mismo -->    <div class="register-panel" *ngIf="vista === \'usuarios\'">      <h2 class="section-label">USUARIOS</h2>      <div class="table-wrap">        <table class="mv-table">          <thead><tr><th>ID</th><th>Nombre</th><th>Usuario</th><th>Rol</th><th></th></tr></thead>          <tbody>            <tr *ngFor="let u of usuarios">              <td>{{u.id}}</td><td>{{u.nombre}}</td><td>{{u.usuario}}</td>              <td><span class="tag-rol" [class.administrador]="u.rol === \'administrador\'">{{u.rol}}</span></td>              <td><button class="btn-mini peligro" type="button" *ngIf="u.rol !== \'administrador\'" (click)="eliminarUsuario(u.id)">Eliminar</button></td>            </tr>          </tbody>        </table>      </div>    </div>    <!-- PEDIDOS: solo lectura -->    <div class="register-panel" *ngIf="vista === \'pedidos\'">      <h2 class="section-label">PEDIDOS</h2>      <div class="table-wrap">        <table class="mv-table">          <thead><tr><th>N.º</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th></tr></thead>          <tbody>            <tr *ngFor="let p of pedidos">              <td>{{p.id}}</td><td>{{p.cliente}}</td><td>{{p.fecha}}</td><td>{{catalogo.moneda(p.total)}}</td><td>{{p.estado}}</td>            </tr>          </tbody>        </table>      </div>    </div>    <button class="cta cta-secondary mt-4" type="button" (click)="restablecer()" [disabled]="guardando">Restablecer catálogo y datos de demostración</button>  </ng-container>  <ng-template #sinAcceso>    <div class="register-panel">      <p>Esta página es solo para el administrador.</p>      <a routerLink="/login">Ir a ingresar</a>    </div>  </ng-template></div></div>'
+        var COMPONENT_TEMPLATE = '<div><div class="shell">  <p class="breadcrumb">    <a routerLink="/">Tienda</a>    <span aria-hidden="true">›</span>    Administración  </p>  <ng-container *ngIf="sesion.esAdmin; else sinAcceso">    <div class="category-header">      <div>        <span class="eyebrow">GESTIÓN MESAVERSO</span>        <h1>Panel de administración</h1>        <p>Administra el catálogo, las cuentas y los pedidos de demostración.</p>      </div>      <span class="big-symbol" aria-hidden="true">⚙</span>    </div>    <p class="notice-demo" *ngIf="mensaje" role="status">{{mensaje}}</p>    <p class="notice-demo" *ngIf="error" role="alert">{{error}}</p>    <ul class="nav nav-tabs admin-tabs mb-4" role="tablist" aria-label="Secciones de administración">      <li class="nav-item" role="presentation">        <button class="nav-link" [class.active]="vista === \'productos\'" type="button" role="tab"          [attr.aria-selected]="vista === \'productos\'" (click)="cambiarVista(\'productos\')">Productos</button>      </li>      <li class="nav-item" role="presentation">        <button class="nav-link" [class.active]="vista === \'clientes\'" type="button" role="tab"          [attr.aria-selected]="vista === \'clientes\'" (click)="cambiarVista(\'clientes\')">Clientes</button>      </li>      <li class="nav-item" role="presentation">        <button class="nav-link" [class.active]="vista === \'usuarios\'" type="button" role="tab"          [attr.aria-selected]="vista === \'usuarios\'" (click)="cambiarVista(\'usuarios\')">Usuarios</button>      </li>      <li class="nav-item" role="presentation">        <button class="nav-link" [class.active]="vista === \'pedidos\'" type="button" role="tab"          [attr.aria-selected]="vista === \'pedidos\'" (click)="cambiarVista(\'pedidos\')">Pedidos</button>      </li>    </ul>    <!-- PRODUCTOS: tabla con *ngFor, control de stock y formulario de alta -->    <div *ngIf="vista === \'productos\'">      <div class="register-panel">        <h2 class="section-label">PRODUCTOS E INVENTARIO</h2>        <div class="table-wrap">          <table class="mv-table">            <thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th></th></tr></thead>            <tbody>              <tr *ngFor="let juego of productos()">                <td>{{juego.id}}</td>                <td>{{juego.nombre}}</td>                <td>{{juego.categoria}}</td>                <td>{{catalogo.moneda(catalogo.precioFinal(juego))}}</td>                <td>                  <button class="btn-mini" type="button" (click)="stock(juego, -1)" [disabled]="guardando || juego.stock <= 0">−</button>                  <strong>{{juego.stock}}</strong>                  <button class="btn-mini" type="button" (click)="stock(juego, 1)" [disabled]="guardando">+</button>                </td>                <td>                  <button class="btn-mini" type="button" (click)="editar(juego)" [disabled]="guardando">Editar</button>                  <button class="btn-mini peligro" type="button" data-testid="btn-eliminar-juego"                    (click)="solicitarEliminarJuego(juego)" [disabled]="guardando">Eliminar</button>                </td>              </tr>            </tbody>          </table>        </div>      </div>      <form [formGroup]="formulario" (ngSubmit)="guardarJuego()" class="register-panel mt-4" novalidate>        <h2 class="section-label">{{ editandoId !== null ? \'EDITAR JUEGO\' : \'AGREGAR JUEGO\' }}</h2>        <label class="form-label" for="nNombre">Nombre *</label>        <input id="nNombre" class="form-control mb-1" formControlName="nombre">        <small class="field-error" *ngIf="mensajeDe(\'nombre\', \'El nombre\') as m">{{m}}</small>        <label class="form-label" for="nCat">Categoría *</label>        <select id="nCat" class="form-select mb-2" formControlName="categoria">          <option *ngFor="let c of catalogo.categorias" [value]="c.nombre">{{c.nombre}}</option>        </select>        <label class="form-label" for="nPrecio">Precio normal *</label>        <input id="nPrecio" class="form-control mb-1" type="number" formControlName="precio">        <small class="field-error" *ngIf="mensajeDe(\'precio\', \'El precio\') as m">{{m}}</small>        <label class="form-label" for="nOferta">Precio de oferta (vacío = sin oferta)</label>        <input id="nOferta" class="form-control mb-1" type="number" formControlName="precioOferta">        <small class="field-error" *ngIf="formulario.hasError(\'ofertaInvalida\') && formulario.controls.precioOferta.touched">          El precio de oferta debe ser un entero mayor que cero y menor que el precio normal.        </small>        <label class="form-label" for="nStock">Stock *</label>        <input id="nStock" class="form-control mb-1" type="number" formControlName="stock">        <small class="field-error" *ngIf="mensajeDe(\'stock\', \'El stock\') as m">{{m}}</small>        <label class="form-label" for="nImagen">Imagen (URL o ruta local, opcional)</label>        <input id="nImagen" class="form-control mb-1" type="text" formControlName="imagen"          placeholder="https://.../juego.jpg o img/catan.png" autocomplete="off">        <small class="field-error" *ngIf="mensajeDe(\'imagen\', \'La imagen\') as m">{{m}}</small>        <div class="image-preview mb-3">          <img [src]="vistaPreviaImagen" alt="Vista previa de la imagen del juego"            (error)="catalogo.manejarErrorImagen($event)">        </div>        <label class="form-label" for="nDesc">Descripción *</label>        <input id="nDesc" class="form-control mb-3" formControlName="descripcion">        <small class="field-error" *ngIf="mensajeDe(\'descripcion\', \'La descripción\') as m">{{m}}</small>        <div class="form-buttons">          <button class="cta border-0" type="submit" [disabled]="guardando">{{ editandoId !== null ? \'Guardar cambios\' : \'Guardar juego\' }}</button>          <button class="cta cta-secondary" type="button" (click)="limpiarJuego()" [disabled]="guardando">Limpiar</button>        </div>      </form>    </div>    <!-- CLIENTES -->    <div class="register-panel" *ngIf="vista === \'clientes\'">      <h2 class="section-label">CLIENTES</h2>      <div class="table-wrap">        <table class="mv-table">          <thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th></th></tr></thead>          <tbody>            <tr *ngFor="let c of clientes">              <td>{{c.id}}</td><td>{{c.nombre}}</td><td>{{c.correo}}</td><td>{{c.telefono}}</td>              <td><button class="btn-mini peligro" type="button" (click)="eliminarCliente(c.id)">Eliminar</button></td>            </tr>          </tbody>        </table>      </div>    </div>    <!-- USUARIOS: el administrador no puede eliminarse a sí mismo -->    <div class="register-panel" *ngIf="vista === \'usuarios\'">      <h2 class="section-label">USUARIOS</h2>      <div class="table-wrap">        <table class="mv-table">          <thead><tr><th>ID</th><th>Nombre</th><th>Usuario</th><th>Rol</th><th></th></tr></thead>          <tbody>            <tr *ngFor="let u of usuarios">              <td>{{u.id}}</td><td>{{u.nombre}}</td><td>{{u.usuario}}</td>              <td><span class="tag-rol" [class.administrador]="u.rol === \'administrador\'">{{u.rol}}</span></td>              <td><button class="btn-mini peligro" type="button" *ngIf="u.rol !== \'administrador\'" (click)="eliminarUsuario(u.id)">Eliminar</button></td>            </tr>          </tbody>        </table>      </div>    </div>    <!-- PEDIDOS: solo lectura -->    <div class="register-panel" *ngIf="vista === \'pedidos\'">      <h2 class="section-label">PEDIDOS</h2>      <div class="table-wrap">        <table class="mv-table">          <thead><tr><th>N.º</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th></tr></thead>          <tbody>            <tr *ngFor="let p of pedidos">              <td>{{p.id}}</td><td>{{p.cliente}}</td><td>{{p.fecha}}</td><td>{{catalogo.moneda(p.total)}}</td><td>{{p.estado}}</td>            </tr>          </tbody>        </table>      </div>    </div>    <button class="cta cta-secondary mt-4" type="button" (click)="restablecer()" [disabled]="guardando">Restablecer catálogo y datos de demostración</button>  </ng-container>  <ng-template #sinAcceso>    <div class="register-panel">      <p>Esta página es solo para el administrador.</p>      <a routerLink="/login">Ir a ingresar</a>    </div>  </ng-template>  <ng-container *ngIf="juegoPendienteEliminar as juego">    <div class="modal modal-confirmacion fade show d-block" tabindex="-1" role="dialog" aria-modal="true"      aria-labelledby="titulo-eliminar-producto" aria-describedby="mensaje-eliminar-producto"      (keydown.escape)="cancelarEliminarJuego()">      <div class="modal-dialog modal-dialog-centered">        <div class="modal-content register-panel">          <div class="modal-header border-0">            <h2 class="modal-title section-label" id="titulo-eliminar-producto">Eliminar producto</h2>          </div>          <div class="modal-body">            <p class="modal-confirmacion-nombre"><strong>{{juego.nombre}}</strong></p>            <p class="modal-confirmacion-mensaje" id="mensaje-eliminar-producto">              ¿Estás seguro de que deseas eliminar este producto del catálogo? Esta acción no se puede deshacer            </p>            <p class="form-status error modal-confirmacion-error" *ngIf="modalError" role="alert">{{modalError}}</p>          </div>          <div class="modal-footer border-0 modal-confirmacion-footer">            <button class="cta cta-secondary modal-confirmacion-boton modal-confirmacion-cancelar"              type="button" data-testid="btn-cancelar-eliminacion"              (click)="cancelarEliminarJuego()" [disabled]="modalEliminando" autofocus>Cancelar</button>            <button class="btn-mini peligro modal-confirmacion-boton modal-confirmacion-eliminar"              type="button" data-testid="btn-confirmar-eliminacion"              (click)="confirmarEliminacion()" [disabled]="modalEliminando">              {{modalEliminando ? \'Eliminando…\' : \'Eliminar\'}}            </button>          </div>        </div>      </div>    </div>    <div class="modal-backdrop fade show" aria-hidden="true"></div>  </ng-container>  <ng-container *ngIf="cuentaPendienteEliminar as cuenta">    <div class="modal modal-confirmacion fade show d-block" tabindex="-1" role="dialog" aria-modal="true"      aria-labelledby="titulo-eliminar-cuenta" aria-describedby="mensaje-eliminar-cuenta"      (keydown.escape)="cancelarEliminarCuenta()">      <div class="modal-dialog modal-dialog-centered">        <div class="modal-content register-panel">          <div class="modal-header border-0">            <h2 class="modal-title section-label" id="titulo-eliminar-cuenta">Eliminar cuenta</h2>          </div>          <div class="modal-body">            <p class="modal-confirmacion-nombre"><strong>{{cuenta.nombre}}</strong></p>            <p class="modal-confirmacion-mensaje" id="mensaje-eliminar-cuenta">              ¿Estás seguro de que deseas eliminar esta cuenta? Esta acción no se puede deshacer            </p>            <p class="form-status error modal-confirmacion-error" *ngIf="modalCuentaError" role="alert">              {{modalCuentaError}}            </p>          </div>          <div class="modal-footer border-0 modal-confirmacion-footer">            <button class="cta cta-secondary modal-confirmacion-boton modal-confirmacion-cancelar"              type="button" data-testid="btn-cancelar-cuenta"              (click)="cancelarEliminarCuenta()" [disabled]="modalCuentaEliminando" autofocus>Cancelar</button>            <button class="btn-mini peligro modal-confirmacion-boton modal-confirmacion-eliminar"              type="button" data-testid="btn-confirmar-cuenta"              (click)="confirmarEliminacionCuenta()" [disabled]="modalCuentaEliminando">              {{modalCuentaEliminando ? \'Eliminando…\' : \'Eliminar\'}}            </button>          </div>        </div>      </div>    </div>    <div class="modal-backdrop fade show" aria-hidden="true"></div>  </ng-container></div></div>'
     var COMPONENTS = [{'name': 'AdminComponent', 'selector': 'app-admin'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'CarritoComponent', 'selector': 'app-carrito'},{'name': 'CatalogoJsonComponent', 'selector': 'app-catalogo-json'},{'name': 'CategoriaComponent', 'selector': 'app-categoria'},{'name': 'CategoriasComponent', 'selector': 'app-categorias'},{'name': 'ConfirmacionComponent', 'selector': 'app-confirmacion'},{'name': 'DetalleComponent', 'selector': 'app-detalle'},{'name': 'EncabezadoComponent', 'selector': 'app-encabezado'},{'name': 'HistorialComponent', 'selector': 'app-historial'},{'name': 'InicioComponent', 'selector': 'app-inicio'},{'name': 'JuegoTarjetaComponent', 'selector': 'app-juego-tarjeta'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'NoEncontradoComponent', 'selector': 'app-no-encontrado'},{'name': 'OfertasComponent', 'selector': 'app-ofertas'},{'name': 'PerfilComponent', 'selector': 'app-perfil'},{'name': 'RecuperarComponent', 'selector': 'app-recuperar'},{'name': 'RegistroComponent', 'selector': 'app-registro'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'AdminComponent'};

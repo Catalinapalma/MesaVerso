@@ -1526,6 +1526,61 @@ button.cta-secondary {
     color: #fff;
 }
 
+/* Confirmación de eliminación: estilos aislados al modal de administración. */
+.modal-confirmacion .modal-confirmacion-nombre {
+    color: #fff;
+    font-weight: 700;
+}
+
+.modal-confirmacion .modal-confirmacion-mensaje {
+    color: #cbd5df;
+}
+
+.modal-confirmacion .modal-confirmacion-error {
+    color: #ffc2c2;
+}
+
+.modal-confirmacion .modal-confirmacion-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.modal-confirmacion .modal-confirmacion-boton {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    height: 40px;
+    margin: 0;
+    padding: 0 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+}
+
+.modal-confirmacion .modal-confirmacion-cancelar {
+    background: #30475f;
+    border: 1px solid #54718b;
+    color: #fff;
+}
+
+.modal-confirmacion .modal-confirmacion-eliminar {
+    background: #b93b45;
+    border: 1px solid #ff6b6b;
+    color: #fff;
+}
+
+.modal-confirmacion .modal-confirmacion-eliminar:hover {
+    background: #ff6b6b;
+    color: #fff;
+}
+
 .tag-rol {
     display: inline-block;
     padding: 2px 8px;

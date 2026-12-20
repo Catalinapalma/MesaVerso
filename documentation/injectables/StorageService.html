@@ -152,8 +152,9 @@
                 <h3>Description</h3>
             </p>
             <p class="comment">
-                <p>S4 · Reemplaza las funciones leer() y guardar() de js/datos-s3.js.
-Guarda SOLO datos ficticios bajo el prefijo mv_s4_ (para reconocerlos en F12).</p>
+                <p>Acceso centralizado a LocalStorage para datos ficticios de MesaVerso.
+Guarda únicamente claves bajo el prefijo <code>mv_s4_</code> y permite limpiar
+carritos, cuentas, perfiles y registros de correos eliminados.</p>
 
             </p>
 
@@ -254,8 +255,8 @@ Guarda SOLO datos ficticios bajo el prefijo mv_s4_ (para reconocerlos en F12).</
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="24"
-                                    class="link-to-prism">src/app/services/storage.service.ts:24</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="27"
+                                    class="link-to-prism">src/app/services/storage.service.ts:27</a></div>
                         </td>
                     </tr>
 
@@ -343,8 +344,8 @@ Guarda SOLO datos ficticios bajo el prefijo mv_s4_ (para reconocerlos en F12).</
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="10"
-                                    class="link-to-prism">src/app/services/storage.service.ts:10</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="13"
+                                    class="link-to-prism">src/app/services/storage.service.ts:13</a></div>
                         </td>
                     </tr>
 
@@ -432,21 +433,26 @@ Guarda SOLO datos ficticios bajo el prefijo mv_s4_ (para reconocerlos en F12).</
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="29"
-                                    class="link-to-prism">src/app/services/storage.service.ts:29</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="34"
+                                    class="link-to-prism">src/app/services/storage.service.ts:34</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Borra todos los cambios de demostración (no usa localStorage.clear(), que borraría datos ajenos).</p>
+                        <div class="io-description"><p>Borra todos los cambios de demostración.
+No usa <code>localStorage.clear()</code>, porque podría borrar datos ajenos.</p>
 </div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>Nada; elimina las claves de demostración conocidas.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -484,7 +490,7 @@ Guarda SOLO datos ficticios bajo el prefijo mv_s4_ (para reconocerlos en F12).</
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="7" class="link-to-prism">src/app/services/storage.service.ts:7</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/services/storage.service.ts:10</a></div>
                         </td>
                     </tr>
 
@@ -499,8 +505,11 @@ Guarda SOLO datos ficticios bajo el prefijo mv_s4_ (para reconocerlos en F12).</
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
 
-/** S4 · Reemplaza las funciones leer() y guardar() de js/datos-s3.js.
- * Guarda SOLO datos ficticios bajo el prefijo mv_s4_ (para reconocerlos en F12). */
+/**
+ * Acceso centralizado a LocalStorage para datos ficticios de MesaVerso.
+ * Guarda únicamente claves bajo el prefijo &#x60;mv_s4_&#x60; y permite limpiar
+ * carritos, cuentas, perfiles y registros de correos eliminados.
+ */
 @Injectable({ providedIn: &#x27;root&#x27; })
 export class StorageService {
   private readonly prefijo &#x3D; &#x27;mv_s4_&#x27;;
@@ -524,9 +533,11 @@ export class StorageService {
     localStorage.setItem(this.prefijo + clave, JSON.stringify(valor));
   }
 
-  /** Borra todos los cambios de demostración (no usa localStorage.clear(), que borraría datos ajenos). */
+  /** Borra todos los cambios de demostración.
+   * No usa &#x60;localStorage.clear()&#x60;, porque podría borrar datos ajenos.
+   * @returns Nada; elimina las claves de demostración conocidas. */
   restablecer(): void {
-    [&#x27;carrito&#x27;, &#x27;pedidos&#x27;, &#x27;clientes&#x27;, &#x27;usuarios&#x27;, &#x27;ultimoPedido&#x27;, &#x27;cuentas&#x27;]
+    [&#x27;carrito&#x27;, &#x27;carritos&#x27;, &#x27;pedidos&#x27;, &#x27;clientes&#x27;, &#x27;usuarios&#x27;, &#x27;ultimoPedido&#x27;, &#x27;cuentas&#x27;, &#x27;correosEliminados&#x27;]
       .forEach(clave &#x3D;&gt; localStorage.removeItem(this.prefijo + clave));
   }
 }

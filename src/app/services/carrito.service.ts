@@ -2,24 +2,38 @@ import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { CatalogoService } from './catalogo.service';
 import { PedidosService } from './pedidos.service';
+import { SesionService } from './sesion.service';
 import { StorageService } from './storage.service';
 import { Juego } from '../models/juego';
 import { ItemCarrito, Pedido } from '../models/pedido';
 
-/** S4 · Migra carrito-s3.js. Ya no se pintan filas con createElement():
- * el servicio calcula las líneas y la página las dibuja con *ngFor. */
+/**
+ * Gestiona el carrito de la tienda.
+ * Cada cliente autenticado usa una entrada de `mv_s4_carritos` indexada por su
+ * correo normalizado; invitados y administradores no tienen acceso al carrito.
+ * Las operaciones conservan las validaciones de stock y el flujo de compra.
+ */
 @Injectable({ providedIn: 'root' })
 export class CarritoService {
   private readonly storage = inject(StorageService);
   private readonly catalogo = inject(CatalogoService);
   private readonly pedidos = inject(PedidosService);
+  private readonly sesion = inject(SesionService);
 
-  items(): ItemCarrito[] { return this.storage.leer<ItemCarrito[]>('carrito', []); }
+  /** Devuelve el carrito del cliente activo.
+   * @returns Líneas del carrito; una lista vacía para invitado o administrador. */
+  items(): ItemCarrito[] {
+    const correo = this.correoCliente();
+    if (!correo) return [];
+    const carritos = this.storage.leer<Record<string, ItemCarrito[]>>('carritos', {});
+    return Array.isArray(carritos[correo]) ? carritos[correo] : [];
+  }
 
-  /** Unidades totales (para el contador del menú). reduce() suma las cantidades. */
+  /** Unidades totales del cliente activo para el contador del menú. */
   get cantidad(): number { return this.items().reduce((suma, i) => suma + i.cantidad, 0); }
 
-  /** Líneas listas para mostrar: juego, cantidad y subtotal. */
+  /** Líneas listas para mostrar con juego, cantidad y subtotal.
+   * @returns Líneas resueltas desde el catálogo compartido. */
   lineas(): { id: number; juego: Juego | null; cantidad: number; subtotal: number }[] {
     return this.items()
       .map(item => {
@@ -35,8 +49,11 @@ export class CarritoService {
 
   total(): number { return this.lineas().reduce((suma, linea) => suma + linea.subtotal, 0); }
 
-  /** Agrega una unidad respetando el stock. Devuelve false si no se pudo. */
+  /** Agrega una unidad al carrito del cliente activo respetando el stock.
+   * @param id Identificador del juego.
+   * @returns true si se agregó; false si no hay cliente activo o no hay stock. */
   agregar(id: number): boolean {
+    if (!this.correoCliente()) return false;
     const juego = this.catalogo.porId(id);
     if (!juego || juego.stock <= 0) return false;
     const lista = this.items();
@@ -47,12 +64,17 @@ export class CarritoService {
     } else {
       lista.push({ id, cantidad: 1 });
     }
-    this.storage.guardar('carrito', lista);
+    this.guardarItems(lista);
     return true;
   }
 
-  /** Cambia la cantidad (+1 o -1). Si llega a cero, el juego sale del carrito. */
+  /** Cambia la cantidad del cliente activo (+1 o -1).
+   * Si llega a cero, el juego sale del carrito.
+   * @param id Identificador del juego.
+   * @param delta Cambio de cantidad.
+   * @returns Nada; no modifica datos si no hay cliente activo. */
   cambiar(id: number, delta: number): void {
+    if (!this.correoCliente()) return;
     const juego = this.catalogo.porId(id);
     if (delta > 0 && !juego) return;
     const lista = this.items()
@@ -60,12 +82,23 @@ export class CarritoService {
         ? { ...i, cantidad: juego ? Math.min(i.cantidad + delta, juego.stock) : i.cantidad + delta }
         : i)
       .filter(i => i.cantidad > 0);
-    this.storage.guardar('carrito', lista);
+    this.guardarItems(lista);
   }
 
-  quitar(id: number): void { this.storage.guardar('carrito', this.items().filter(i => i.id !== id)); }
+  /** Quita una línea del carrito del cliente activo.
+   * @param id Identificador del juego.
+   * @returns Nada; no modifica datos si no hay cliente activo. */
+  quitar(id: number): void {
+    if (!this.correoCliente()) return;
+    this.guardarItems(this.items().filter(i => i.id !== id));
+  }
 
-  vaciar(): void { this.storage.guardar('carrito', [] as ItemCarrito[]); }
+  /** Vacía solo el carrito del cliente activo.
+   * @returns Nada; no modifica datos si no hay cliente activo. */
+  vaciar(): void {
+    if (!this.correoCliente()) return;
+    this.guardarItems([]);
+  }
 
   /** Revisa si alguna línea pide más unidades de las que quedan en stock.
    * @returns Nombre del primer juego sin stock suficiente, o null si todo está disponible. */
@@ -89,6 +122,7 @@ export class CarritoService {
    * no se puede recuperar el catálogo.
    */
   async confirmar(correo: string, despacho: string, pago: string): Promise<Pedido> {
+    if (!this.sesion.esCliente) throw new Error('Debes iniciar sesión como cliente para confirmar la compra.');
     if (!this.items().length) throw new Error('El carrito está vacío.');
 
     await firstValueFrom(this.catalogo.cargar());
@@ -145,5 +179,24 @@ export class CarritoService {
     });
     this.vaciar();
     return pedido;
+  }
+
+  /** Obtiene el correo normalizado del cliente activo.
+   * @returns Correo normalizado, o null si no hay cliente autenticado. */
+  private correoCliente(): string | null {
+    if (!this.sesion.esCliente) return null;
+    const correo = this.sesion.correo.trim().toLowerCase();
+    return correo || null;
+  }
+
+  /** Guarda la lista únicamente en la entrada del cliente activo.
+   * @param items Líneas que reemplazarán el carrito del cliente activo.
+   * @returns Nada; no escribe si no hay cliente autenticado. */
+  private guardarItems(items: ItemCarrito[]): void {
+    const correo = this.correoCliente();
+    if (!correo) return;
+    const carritos = this.storage.leer<Record<string, ItemCarrito[]>>('carritos', {});
+    carritos[correo] = items;
+    this.storage.guardar('carritos', carritos);
   }
 }

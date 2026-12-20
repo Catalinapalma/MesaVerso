@@ -6,8 +6,12 @@ import { CUENTAS_DEMO } from '../../data/datos-iniciales';
 import { SesionService } from '../../services/sesion.service';
 import { mensajeError } from '../../validadores';
 
-/** S5 · Inicio de sesión con FORMULARIO REACTIVO. Ambos campos son obligatorios
- * y el correo debe tener formato válido. Acepta las cuentas de demostración y las cuentas registradas. */
+/**
+ * Inicio de sesión con formulario reactivo.
+ * Ambos campos son obligatorios y el correo debe tener formato válido.
+ * Todas las fallas de autenticación muestran el mismo mensaje genérico para no
+ * revelar si el correo existe, está eliminado o la contraseña es incorrecta.
+ */
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -60,7 +64,7 @@ export class LoginComponent {
     const { correo, clave } = this.formulario.getRawValue();
     if (!(await this.sesion.entrar(correo, clave))) {
       this.alerta = '';
-      this.mensaje = 'Correo o contraseña no coinciden con una cuenta de prueba.';
+      this.mensaje = 'El correo electrónico o la contraseña son incorrectos.';
       return;
     }
     // El administrador va al panel; el cliente, a la tienda.

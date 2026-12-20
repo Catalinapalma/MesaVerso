@@ -7,6 +7,7 @@ import { IMAGEN_JUEGO_PREDETERMINADA, Juego } from '../../models/juego';
 import { Cliente, Usuario } from '../../models/usuario';
 import { Pedido } from '../../models/pedido';
 import { CatalogoService } from '../../services/catalogo.service';
+import { CuentasService } from '../../services/cuentas.service';
 import { PedidosService } from '../../services/pedidos.service';
 import { PersonasService } from '../../services/personas.service';
 import { SesionService } from '../../services/sesion.service';
@@ -16,6 +17,8 @@ import { StorageService } from '../../services/storage.service';
  * S4 · Panel del administrador con pestañas. Cada pestaña es un bloque *ngIf;
  * cada tabla es un *ngFor. Los mantenedores de S3 (crear, editar, eliminar) se conservan.
  * Este panel administra productos, inventario, clientes, usuarios y pedidos.
+ * Las eliminaciones destructivas usan confirmación modal: el producto conserva el
+ * flujo DELETE existente y la cuenta elimina sus fichas, cuenta y carrito.
  * Las escrituras del catálogo esperan la confirmación de JSON Server y muestran
  * estados de carga o errores sin cambiar el diseño de las pestañas.
  */
@@ -30,6 +33,7 @@ export class AdminComponent implements OnInit {
   readonly productos = this.catalogo.juegos;
   readonly sesion = inject(SesionService);
   private readonly personas = inject(PersonasService);
+  private readonly cuentas = inject(CuentasService);
   private readonly pedidosSrv = inject(PedidosService);
   private readonly storage = inject(StorageService);
 
@@ -40,6 +44,18 @@ export class AdminComponent implements OnInit {
   mensaje = '';
   error = '';
   guardando = false;
+  /** Producto seleccionado para pedir confirmación antes de eliminarlo. */
+  juegoPendienteEliminar: Juego | null = null;
+  /** Indica si la eliminación confirmada está esperando la respuesta de JSON Server. */
+  modalEliminando = false;
+  /** Error mostrado dentro del modal para permitir reintentar la eliminación. */
+  modalError = '';
+  /** Cuenta seleccionada para confirmar su eliminación completa. */
+  cuentaPendienteEliminar: { correo: string; nombre: string } | null = null;
+  /** Indica si la eliminación de cuenta está procesándose. */
+  modalCuentaEliminando = false;
+  /** Error mostrado dentro del modal de cuenta. */
+  modalCuentaError = '';
   /** ID del juego que se está editando; null cuando se agrega uno nuevo. */
   editandoId: number | null = null;
 
@@ -114,7 +130,34 @@ export class AdminComponent implements OnInit {
     });
   }
 
-  /** Elimina un juego del catálogo mediante DELETE.
+  /** Abre la confirmación de eliminación para el juego seleccionado.
+   * No inicia ninguna solicitud HTTP.
+   * @param juego Producto que se mostrará en el modal.
+   * @returns Nada; guarda el producto pendiente y limpia errores anteriores. */
+  solicitarEliminarJuego(juego: Juego): void {
+    if (this.modalEliminando) return;
+    this.juegoPendienteEliminar = juego;
+    this.modalError = '';
+  }
+
+  /** Cancela la eliminación y cierra el modal sin enviar una solicitud.
+   * @returns Nada; solo puede cerrar cuando no hay una eliminación en curso. */
+  cancelarEliminarJuego(): void {
+    if (this.modalEliminando) return;
+    this.juegoPendienteEliminar = null;
+    this.modalError = '';
+  }
+
+  /** Confirma la eliminación pendiente y ejecuta una única solicitud DELETE.
+   * El guardado de estado impide repetir la solicitud mientras está activa.
+   * @returns Nada; evita solicitudes duplicadas mientras la petición está activa. */
+  confirmarEliminacion(): void {
+    if (this.modalEliminando || !this.juegoPendienteEliminar) return;
+    this.modalEliminando = true;
+    this.eliminarJuego(this.juegoPendienteEliminar.id);
+  }
+
+  /** Elimina un juego del catálogo mediante DELETE tras la confirmación.
    * @param id Identificador del juego.
    * @returns Nada; informa éxito solo después de la respuesta HTTP.
    * Si falla, presenta el error y recarga el catálogo. */
@@ -123,10 +166,17 @@ export class AdminComponent implements OnInit {
     this.error = '';
     this.guardando = true;
     this.catalogo.eliminar(id).subscribe({
-      next: () => { this.mensaje = 'Juego eliminado del catálogo.'; },
+      next: () => {
+        this.mensaje = 'Juego eliminado del catálogo.';
+        this.juegoPendienteEliminar = null;
+        this.modalEliminando = false;
+        this.modalError = '';
+      },
       error: error => {
         this.guardando = false;
         this.error = this.mensajeDeError(error);
+        this.modalEliminando = false;
+        this.modalError = `No se pudo eliminar el producto. ${this.mensajeDeError(error)} Puedes intentarlo nuevamente.`;
         this.recargarCatalogo();
       },
       complete: () => { this.guardando = false; }
@@ -202,15 +252,70 @@ export class AdminComponent implements OnInit {
     this.formulario.reset();
   }
 
-  /** Elimina la ficha de un cliente.
+  /** Abre la confirmación de eliminación de la cuenta asociada a un cliente.
+   * El cliente y el usuario se eliminan mediante la misma cuenta común.
    * @param id Identificador del cliente.
-   * @returns Nada; refresca la tabla. */
-  eliminarCliente(id: number): void { this.personas.eliminarCliente(id); this.refrescar(); }
+   * @returns Nada; abre el modal con el correo y nombre del cliente. */
+  eliminarCliente(id: number): void {
+    const cliente = this.clientes.find(c => c.id === id);
+    if (cliente) this.solicitarEliminarCuenta(cliente.correo, cliente.nombre);
+  }
 
-  /** Elimina una ficha de usuario (el administrador no puede eliminarse).
+  /** Abre la confirmación de eliminación de la cuenta asociada a un usuario.
+   * El flujo es común con el mantenedor de clientes.
    * @param id Identificador del usuario.
-   * @returns Nada; refresca la tabla. */
-  eliminarUsuario(id: number): void { this.personas.eliminarUsuario(id); this.refrescar(); }
+   * @returns Nada; abre el modal con el correo y nombre del usuario. */
+  eliminarUsuario(id: number): void {
+    const usuario = this.usuarios.find(u => u.id === id);
+    if (usuario) this.solicitarEliminarCuenta(usuario.correo, usuario.nombre);
+  }
+
+  /** Selecciona una cuenta para pedir confirmación antes de eliminar sus datos.
+   * Protege al administrador activo y normaliza el correo común.
+   * @param correo Correo normalizado de la cuenta.
+   * @param nombre Nombre visible de la cuenta.
+   * @returns Nada; evita abrir el modal si está procesándose. */
+  solicitarEliminarCuenta(correo: string, nombre: string): void {
+    if (this.modalCuentaEliminando) return;
+    const normalizado = correo.trim().toLowerCase();
+    if (normalizado === this.sesion.correo.trim().toLowerCase()) {
+      this.error = 'No puedes eliminar la cuenta del administrador activo.';
+      return;
+    }
+    this.cuentaPendienteEliminar = { correo: normalizado, nombre };
+    this.modalCuentaError = '';
+  }
+
+  /** Cancela la eliminación de cuenta sin modificar datos.
+   * @returns Nada; solo puede cerrar cuando no hay eliminación en curso. */
+  cancelarEliminarCuenta(): void {
+    if (this.modalCuentaEliminando) return;
+    this.cuentaPendienteEliminar = null;
+    this.modalCuentaError = '';
+  }
+
+  /** Confirma y ejecuta una única eliminación completa de cuenta.
+   * Elimina cuenta, cliente, usuario y carrito, pero conserva pedidos históricos.
+   * @returns Nada; conserva pedidos y actualiza las tablas después del éxito. */
+  confirmarEliminacionCuenta(): void {
+    if (this.modalCuentaEliminando || !this.cuentaPendienteEliminar) return;
+    this.modalCuentaEliminando = true;
+    this.guardando = true;
+    const correo = this.cuentaPendienteEliminar.correo;
+    const eliminada = this.cuentas.eliminarCuenta(correo);
+    if (!eliminada) {
+      this.modalCuentaEliminando = false;
+      this.guardando = false;
+      this.modalCuentaError = 'No se pudo eliminar la cuenta. La cuenta administrativa está protegida o ya no existe.';
+      return;
+    }
+    this.mensaje = 'Cuenta eliminada. Los pedidos históricos se conservaron.';
+    this.cuentaPendienteEliminar = null;
+    this.modalCuentaEliminando = false;
+    this.modalCuentaError = '';
+    this.guardando = false;
+    this.refrescar();
+  }
 
   /** Borra los cambios de demostración y vuelve a los datos iniciales.
    * Restaura el catálogo por REST y limpia los datos locales de demostración solo

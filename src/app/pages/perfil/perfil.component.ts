@@ -7,9 +7,12 @@ import { PersonasService } from '../../services/personas.service';
 import { SesionService } from '../../services/sesion.service';
 import { clavesCoinciden, mensajeError } from '../../validadores';
 
-/** S5 · Perfil con FORMULARIO REACTIVO. El nombre es obligatorio;
+/**
+ * Perfil con formulario reactivo. El nombre es obligatorio;
  * teléfono y dirección de despacho son opcionales.
- * S6 · Cambio de clave solo para cuentas registradas (las demo tienen clave fija). */
+ * Los datos personales se sincronizan entre cliente, usuario, cuenta y sesión.
+ * El cambio de clave solo está disponible para cuentas registradas.
+ */
 @Component({
   selector: 'app-perfil',
   standalone: true,
@@ -76,13 +79,15 @@ export class PerfilComponent implements OnInit {
     return this.claves.hasError('clavesDistintas') && this.claves.controls.repeticion.touched;
   }
 
-  /** Evento Guardar: valida el nombre y guarda los datos del perfil.
+  /** Evento Guardar: valida el nombre y sincroniza los datos del perfil.
+   * Actualiza cliente, usuario, cuenta registrada y sesión activa.
    * @returns Nada; actualiza el mensaje de la pantalla. */
   guardar(): void {
     this.formulario.markAllAsTouched();
     if (this.formulario.invalid) { this.mensaje = ''; return; }
     const datos = this.formulario.getRawValue();
     this.personas.guardarPerfil(this.sesion.correo, datos);
+    this.cuentas.actualizarNombre(this.sesion.correo, datos.nombre);
     this.sesion.cambiarNombre(datos.nombre);
     this.mensaje = 'Perfil actualizado (simulado).';
   }

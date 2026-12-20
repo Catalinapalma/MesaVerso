@@ -2,14 +2,16 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { PersonasService } from '../../services/personas.service';
 import { CuentasService } from '../../services/cuentas.service';
 import { clavesCoinciden, edadMinima13, mensajeError, noSoloEspacios } from '../../validadores';
 
-/** S5 · Registro con FORMULARIO REACTIVO (FormGroup + FormBuilder).
+/**
+ * Registro con formulario reactivo.
  * Reglas: campos obligatorios, correo válido, clave de 6 a 18 con mayúscula y número,
  * claves iguales, edad mínima de 13 años. La dirección es opcional.
- * La clave se guarda solo como hash con sal (ver CuentasService). */
+ * La clave se guarda solo como hash con sal y el registro crea de forma coherente
+ * las fichas de cuenta, cliente y usuario mediante `CuentasService`.
+ */
 @Component({
   selector: 'app-registro',
   standalone: true,
@@ -18,7 +20,6 @@ import { clavesCoinciden, edadMinima13, mensajeError, noSoloEspacios } from '../
 })
 export class RegistroComponent {
   private readonly fb = inject(FormBuilder);
-  private readonly personas = inject(PersonasService);
   private readonly cuentas = inject(CuentasService);
 
   mensaje = '';
@@ -77,10 +78,9 @@ export class RegistroComponent {
       return;
     }
     const nombre = datos.nombre.trim();
-    this.personas.agregarCliente({
+    await this.cuentas.registrarCliente({
       nombre, correo: datos.correo, telefono: datos.telefono, direccion: datos.direccion
-    });
-    await this.cuentas.registrar(datos.correo, nombre, datos.clave);
+    }, datos.clave);
     this.alerta = '';
     this.mensaje = `Cuenta creada para ${nombre}. Ya puedes iniciar sesión con tu correo y tu clave.`;
   }
